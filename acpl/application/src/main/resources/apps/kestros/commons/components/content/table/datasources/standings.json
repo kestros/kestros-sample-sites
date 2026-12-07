@@ -35,6 +35,20 @@
             "value": "rich-name"
           }
         }
+      },
+      "columns": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/textfield",
+        "label": "Columns, comma-separated, in order: pos, club, p, w, d, l, gf, ga, gd, pts (empty = all)",
+        "name": "columns",
+        "autofocus": false
+      },
+      "headers": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/textfield",
+        "label": "Column headers, comma-separated, one per column (empty = the column's standard header)",
+        "name": "headers",
+        "autofocus": false
       }
     }
   }
