@@ -4,5 +4,32 @@
   "group": "ACPL",
   "classPath": "io.kestros.samples.acpl.application.datasources.GroupedMatchListDataSource",
   "container": true,
-  "mode": "fixtures"
+  "mode": "fixtures",
+  "edit": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "kestros/cms2/dialog",
+    "content": {
+      "jcr:primaryType": "nt:unstructured",
+      "mode": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/selectfield",
+        "label": "Show",
+        "name": "mode",
+        "options": {
+          "jcr:primaryType": "nt:unstructured",
+          "results": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Results",
+            "value": "results"
+          },
+          "fixtures": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Fixtures",
+            "value": "fixtures",
+            "selected": true
+          }
+        }
+      }
+    }
+  }
 }
