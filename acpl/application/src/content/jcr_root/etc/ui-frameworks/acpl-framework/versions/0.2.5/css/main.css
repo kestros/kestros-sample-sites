@@ -250,7 +250,9 @@ body > .container { flex-grow: 0; }
 
 /* A6: standings zones — markers on rows, matching swatches in the legend */
 .standings-qualify { border-left: 4px solid var(--bulma-success) !important; }
+.league-qualify:where(.league-table *) { border-left: 4px solid var(--bulma-success) !important; }
 .standings-relegation { border-left: 4px solid var(--bulma-danger) !important; }
+.league-relegation:where(.league-table *) { border-left: 4px solid var(--bulma-danger) !important; }
 .table-borderless td.standings-qualify { border-left: 4px solid var(--bulma-success) !important; padding-left: .6rem; }
 .table-borderless td.standings-relegation { border-left: 4px solid var(--bulma-danger) !important; padding-left: .6rem; }
 
@@ -426,8 +428,11 @@ body { font-variant-numeric: tabular-nums lining-nums; }
 .table-acpl td a { color: var(--acpl-navy); font-weight: 500; }
 .table-acpl td a:hover { color: var(--acpl-sea); }
 tr.standings-qualify > td { background: hsla(173deg, 65%, 26%, .07); }
+tr.league-qualify:where(.league-table *) > td { background: hsla(173deg, 65%, 26%, .07); }
 tr.standings-relegation > td { background: hsla(354deg, 62%, 38%, .07); }
+tr.league-relegation:where(.league-table *) > td { background: hsla(354deg, 62%, 38%, .07); }
 tr.standings-qualify, tr.standings-relegation { border-left: 0; }
+tr.league-qualify:where(.league-table *), tr.league-relegation:where(.league-table *) { border-left: 0; }
 td.standings-qualify { background: hsla(173deg, 65%, 26%, .12) !important; border-left: 0 !important; }
 td.standings-relegation { background: hsla(354deg, 62%, 38%, .12) !important; border-left: 0 !important; }
 
@@ -494,7 +499,9 @@ td.standings-relegation { background: hsla(354deg, 62%, 38%, .12) !important; bo
 
 /* ---- standings: washes fully replace the edge ticks ---- */
 .standings-qualify { border-left: 0 !important; }
+.league-qualify:where(.league-table *) { border-left: 0 !important; }
 .standings-relegation { border-left: 0 !important; }
+.league-relegation:where(.league-table *) { border-left: 0 !important; }
 td.standings-qualify { border-left: 0 !important; }
 td.standings-relegation { border-left: 0 !important; }
 
@@ -572,3 +579,7 @@ a.result-score-box:hover, .score-link:hover { color: var(--acpl-sea) !important;
 
 /* stat labels keep their natural case (xG stays xG) */
 .stat-bar-label { text-transform: none; }
+
+/* League table variation (D-CMS-107): the club cell the league data sources mark. These are the
+   three utilities the table used to put on the cell (d-flex, align-items-center, gap-2). */
+.league-club:where(.league-table *) { display: flex !important; align-items: center !important; gap: .5rem !important; }

@@ -12,8 +12,18 @@ import javax.annotation.Nullable;
  * value map (the same path the cell text uses) and can be read by the layout as
  * {@code properties.label} / {@code properties.linkClass} / {@code properties.slug} /
  * {@code properties.base}.
+ *
+ * <p>The data source decides how a club cell looks, not the table node (D-CMS-107): it always
+ * renders through the {@code club} layout and carries the fixed class {@code league-club}, which
+ * the ACPL framework's League table variation styles.
  */
 public class SyntheticClubCell extends SyntheticTableCell {
+
+  /** The table-cell layout every club cell renders through. */
+  public static final String LAYOUT = "club";
+
+  /** The fixed class every club cell carries. */
+  public static final String CELL_CLASS = "league-club";
 
   private final String slug;
   private final String label;
@@ -46,5 +56,14 @@ public class SyntheticClubCell extends SyntheticTableCell {
 
   public String getBase() {
     return base;
+  }
+
+  @Override
+  public String getLayout() {
+    return LAYOUT;
+  }
+
+  public String getCellClass() {
+    return CELL_CLASS;
   }
 }
