@@ -15,9 +15,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Compact match list for the home widgets ({@code mode="results"} or {@code "fixtures"}, optional
- * {@code limit}). Thin adapter over {@link ScheduleService}; rows are {@link SyntheticMatchCard}s
- * rendered by the {@code result-row} / {@code fixture-row} card layouts.
+ * Compact match list for the home widgets: recent results or upcoming fixtures, as the picked data
+ * source's {@code mode} says ("ACPL Recent Results" or "ACPL Upcoming Fixtures"), with an optional
+ * {@code limit} on the component. Thin adapter over {@link ScheduleService}; rows are
+ * {@link SyntheticMatchCard}s rendered by the {@code result-row} / {@code fixture-row} card layouts.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class MatchListDataSource extends AbstractLeagueCardListDataSource {
@@ -35,7 +36,8 @@ public class MatchListDataSource extends AbstractLeagueCardListDataSource {
     if (scheduleService == null) {
       return cards;
     }
-    final boolean fixtures = "fixtures".equals(getResource().getValueMap().get("mode", "results"));
+    final boolean fixtures =
+        "fixtures".equals(DataSourceSettings.get(getResource(), "mode", "results"));
     final int limit = getResource().getValueMap().get("limit", 0);
     final boolean chip = "true".equals(getResource().getValueMap().get("chip", ""));
     final String layout = chip ? "score-chip" : (fixtures ? "fixture-row" : "result-row");

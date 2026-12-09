@@ -37,19 +37,19 @@
 
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <h variations="[mb-3]" headingText="Upcoming Fixtures" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <matches kes:datasource="fixtures" mode="fixtures" limit="6" layout="match-list" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                        <matches kes:datasource="fixtures" limit="6" layout="match-list" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                         <all variations="[d-inline-block,mt-3]" href="/content/sites/acpl-p4-bootstrap-versions/schedule.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Full schedule"/>
                     </column-1>
 
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <h variations="[mb-3]" headingText="Top of the Table" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <table variations="[table-sm,standings-widget]" kes:datasource="standings" limit="5" columns="pos,club,p,pts" headers="#,Club,P,Pts" clubDisplay="name" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                        <table variations="[table-sm,standings-widget]" kes:datasource="standings" limit="5" columns="mini" clubDisplay="name" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                         <all variations="[d-inline-block,mt-3]" href="/content/sites/acpl-p4-bootstrap-versions/standings.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Full standings"/>
                     </column-2>
 
                     <column-3 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <h variations="[mb-3]" headingText="Recent Results" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <matches kes:datasource="results" mode="results" limit="6" layout="match-list" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                        <matches kes:datasource="results" limit="6" layout="match-list" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                         <all variations="[d-inline-block,mt-3]" href="/content/sites/acpl-p4-bootstrap-versions/results.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Matchweek 17 results"/>
                     </column-3>
 

@@ -15,7 +15,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Results / fixtures grouped by matchweek ({@code mode} property), ascending. Thin adapter over
+ * Results or fixtures grouped by matchweek, ascending, as the picked data source's {@code mode}
+ * says ("ACPL Results by Matchweek" or "ACPL Fixtures by Matchweek"). Thin adapter over
  * {@link ScheduleService}; each group is a {@link SyntheticMatchweekGroup} rendered by the
  * {@code results-group} / {@code fixtures-group} card layouts.
  */
@@ -36,7 +37,8 @@ public class GroupedMatchListDataSource extends AbstractLeagueCardListDataSource
     if (scheduleService == null) {
       return groups;
     }
-    final boolean fixtures = "fixtures".equals(getResource().getValueMap().get("mode", "results"));
+    final boolean fixtures =
+        "fixtures".equals(DataSourceSettings.get(getResource(), "mode", "results"));
     final String layout = fixtures ? "fixtures-group" : "results-group";
     final List<Map<String, Object>> weeks = fixtures
         ? scheduleService.getFixturesByMatchweek(contextPath())

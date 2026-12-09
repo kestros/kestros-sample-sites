@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          jcr:primaryType="nt:unstructured">
+    <default
+        jcr:primaryType="nt:unstructured"
+        jcr:title="ACPL Played Matchweeks"
+        group="ACPL"
+        classPath="io.kestros.samples.acpl.application.components.MatchFilterComponent"
+        container="{Boolean}false"
+        mode="results"/>
+    <upcoming-matchweeks
+        jcr:primaryType="nt:unstructured"
+        jcr:title="ACPL Upcoming Matchweeks"
+        group="ACPL"
+        classPath="io.kestros.samples.acpl.application.components.MatchFilterComponent"
+        container="{Boolean}false"
+        mode="fixtures"/>
+</jcr:root>

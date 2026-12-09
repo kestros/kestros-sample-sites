@@ -22,8 +22,9 @@ import org.slf4j.LoggerFactory;
 
 /**
  * League standings table. Thin adapter over {@link StandingsService}; the node configures
- * {@code columns} / {@code headers} / {@code limit} / {@code zones} / {@code clubDisplay}, the
- * service supplies the data (rows, zone classification, rich club-cell fields).
+ * {@code columns} (a preset: {@code full}, {@code compact} or {@code mini}) / {@code limit} /
+ * {@code zones} / {@code clubDisplay}, the service supplies the data (rows, zone classification,
+ * rich club-cell fields). Each column always carries its standard heading.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
@@ -35,21 +36,32 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
       {"pos", "club", "p", "w", "d", "l", "gf", "ga", "gd", "pts"};
   private static final String[] ALL_HEADERS =
       {"#", "Club", "P", "W", "D", "L", "GF", "GA", "GD", "Pts"};
+  private static final String[] COMPACT_COLUMNS = {"pos", "club", "p", "w", "d", "l", "gd", "pts"};
+  private static final String[] MINI_COLUMNS = {"pos", "club", "p", "pts"};
 
   @OSGiService
   @Optional
   private StandingsService standingsService;
 
   private String[] getColumnKeys() {
-    final String cols = getResource().getValueMap().get("columns", String.class);
-    return cols != null && !cols.isEmpty() ? cols.split("\\s*,\\s*") : ALL_COLUMNS;
+    return columnsFor(getResource().getValueMap().get("columns", ""));
+  }
+
+  /**
+   * Column keys of a Columns preset: {@code compact} drops goals for and against, {@code mini}
+   * keeps position, club, played and points; anything else is the full table.
+   */
+  static String[] columnsFor(final String preset) {
+    if ("compact".equals(preset)) {
+      return COMPACT_COLUMNS.clone();
+    }
+    if ("mini".equals(preset)) {
+      return MINI_COLUMNS.clone();
+    }
+    return ALL_COLUMNS.clone();
   }
 
   private String[] getHeaderLabels() {
-    final String hdrs = getResource().getValueMap().get("headers", String.class);
-    if (hdrs != null && !hdrs.isEmpty()) {
-      return hdrs.split("\\s*,\\s*");
-    }
     final String[] cols = getColumnKeys();
     final String[] out = new String[cols.length];
     for (int i = 0; i < cols.length; i++) {
