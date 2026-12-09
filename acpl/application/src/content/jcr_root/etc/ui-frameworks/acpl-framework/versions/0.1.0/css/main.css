@@ -118,7 +118,9 @@
 
 /* ---- standings row highlighting ---- */
 .standings-qualify { border-left: 6px solid #1B6E3A !important; }
+.league-qualify:where(.league-table *) { border-left: 6px solid #1B6E3A !important; }
 .standings-relegation { border-left: 6px solid var(--acpl-crimson) !important; }
+.league-relegation:where(.league-table *) { border-left: 6px solid var(--acpl-crimson) !important; }
 
 /* ---- home "Top of the Table" mini widget: harmonize with the card-list widgets ---- */
 .standings-widget thead th {
@@ -660,3 +662,7 @@ td a.text-decoration-none, .card-footer a { color: var(--acpl-crimson); }
 
 /* ---- focus visibility ---- */
 a:focus-visible, .btn:focus-visible { outline: 3px solid var(--acpl-gold); outline-offset: 1px; }
+
+/* League table variation (D-CMS-107): the club cell the league data sources mark. These are the
+   three utilities the table used to put on the cell (d-flex, align-items-center, gap-2). */
+.league-club:where(.league-table *) { display: flex !important; align-items: center !important; gap: .5rem !important; }

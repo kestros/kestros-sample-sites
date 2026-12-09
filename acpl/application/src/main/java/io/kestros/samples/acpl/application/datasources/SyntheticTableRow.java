@@ -14,13 +14,34 @@ import javax.annotation.Nullable;
 public class SyntheticTableRow extends BaseContainerSyntheticResource implements KestrosTableRow {
 
   private final List<KestrosTableCell> cells;
+  private final String rowClass;
 
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
       @Nonnull BaseSlingModelDataSource dataSource,
       @Nonnull String resourcePrefix,
       @Nullable String forcedResourceName) throws ComponentConfigurationException {
+    this(cells, dataSource, resourcePrefix, forcedResourceName, null);
+  }
+
+  /**
+   * Row the data source marks with a fixed class of its own (e.g. {@code league-qualify}). The
+   * ACPL framework's row layout renders it next to the row's variations; only the framework's
+   * League table variation styles it (D-CMS-107).
+   */
+  public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
+      @Nonnull BaseSlingModelDataSource dataSource,
+      @Nonnull String resourcePrefix,
+      @Nullable String forcedResourceName,
+      @Nullable String rowClass) throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
     this.cells = cells;
+    this.rowClass = rowClass;
+  }
+
+  /** The fixed class the data source marks this row with, or null. */
+  @Nullable
+  public String getRowClass() {
+    return rowClass;
   }
 
   @Nonnull
