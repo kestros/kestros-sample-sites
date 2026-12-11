@@ -24,12 +24,12 @@
   <parent>
     <groupId>io.kestros.cms.sample-sites</groupId>
     <artifactId>northstar-financial-site</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
   </parent>
 
   <groupId>io.kestros.cms.sample-sites</groupId>
   <artifactId>northstar-financial-site-app</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>0.0.2-SNAPSHOT</version>
 
   <name>Northstar Financial Site - Application</name>
   <description>Application bundle for the Northstar Financial sample site</description>

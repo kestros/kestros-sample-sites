@@ -25,12 +25,12 @@
     <parent>
         <groupId>io.kestros.cms.sample-sites</groupId>
         <artifactId>launchpad-io-site</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.2-SNAPSHOT</version>
     </parent>
 
     <groupId>io.kestros.cms.sample-sites</groupId>
     <artifactId>launchpad-io-site-content</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 
     <name>Launchpad.io Site - Content</name>
     <description>Content bundle for the Launchpad.io sample site</description>
