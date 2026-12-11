@@ -12,7 +12,7 @@
 
     <groupId>io.kestros.samples</groupId>
     <artifactId>league-demo</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.0.2-SNAPSHOT</version>
 
     <name>League Demo — Datasources</name>
     <description>League demo sample site datasources</description>

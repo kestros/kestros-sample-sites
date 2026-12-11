@@ -24,7 +24,7 @@
     <parent>
         <groupId>io.kestros.cms.sample-sites</groupId>
         <artifactId>northstar-financial-site</artifactId>
-        <version>0.0.1-SNAPSHOT</version>
+        <version>0.0.2-SNAPSHOT</version>
     </parent>
 
     <groupId>io.kestros.cms.sample-sites</groupId>
