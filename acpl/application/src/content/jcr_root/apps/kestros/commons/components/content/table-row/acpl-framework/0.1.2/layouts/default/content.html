@@ -1,5 +1,5 @@
 <sly data-sly-use.tableRow="${'io.kestros.cms.components.basic.core.content.table.TableRowDataSourceComponent'}"/>
 
-<tr class="${tableRow.inlineVariations}" data-sly-list.cell="${tableRow.cells}">
+<tr class="${properties.rowClass && tableRow.inlineVariations ? '{0} {1}' : (properties.rowClass ? '{0}' : '{1}') @ format=[properties.rowClass, tableRow.inlineVariations]}" data-sly-list.cell="${tableRow.cells}">
     <sly data-sly-resource="${cell}"/>
 </tr>

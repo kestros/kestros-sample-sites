@@ -3,5 +3,39 @@
   "jcr:title": "ACPL League Leaders",
   "group": "ACPL",
   "classPath": "io.kestros.samples.acpl.application.datasources.LeagueLeadersTableDataSource",
-  "container": true
+  "container": true,
+  "edit": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "kestros/cms2/dialog",
+    "content": {
+      "jcr:primaryType": "nt:unstructured",
+      "stat": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/selectfield",
+        "label": "Stat",
+        "name": "stat",
+        "options": {
+          "jcr:primaryType": "nt:unstructured",
+          "goals": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Goals",
+            "value": "goals",
+            "selected": true
+          },
+          "assists": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Assists",
+            "value": "assists"
+          }
+        }
+      },
+      "limit": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/textfield",
+        "label": "Row limit (empty = 10)",
+        "name": "limit",
+        "autofocus": false
+      }
+    }
+  }
 }
