@@ -3,5 +3,19 @@
   "jcr:title": "ACPL Related Stories",
   "group": "ACPL",
   "classPath": "io.kestros.samples.acpl.application.datasources.RelatedStoriesDataSource",
-  "container": true
+  "container": true,
+  "edit": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "kestros/cms2/dialog",
+    "content": {
+      "jcr:primaryType": "nt:unstructured",
+      "limit": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/textfield",
+        "label": "Story limit (empty = 3)",
+        "name": "limit",
+        "autofocus": false
+      }
+    }
+  }
 }

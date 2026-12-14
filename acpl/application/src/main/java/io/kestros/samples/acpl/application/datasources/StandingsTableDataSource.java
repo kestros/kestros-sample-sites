@@ -22,8 +22,11 @@ import org.slf4j.LoggerFactory;
 
 /**
  * League standings table. Thin adapter over {@link StandingsService}; the node configures
- * {@code columns} / {@code headers} / {@code limit} / {@code zones} / {@code clubDisplay}, the
- * service supplies the data (rows, zone classification, rich club-cell fields).
+ * {@code columns} (a preset: {@code full}, {@code compact} or {@code mini}) / {@code limit} /
+ * {@code zones} / {@code clubDisplay}, the service supplies the data (rows, zone classification,
+ * rich club-cell fields). Each column always carries its standard heading. The table marks its own
+ * zone rows and club cells with fixed classes; how they look is the ACPL framework's League table
+ * variation (D-CMS-107).
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
@@ -35,21 +38,37 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
       {"pos", "club", "p", "w", "d", "l", "gf", "ga", "gd", "pts"};
   private static final String[] ALL_HEADERS =
       {"#", "Club", "P", "W", "D", "L", "GF", "GA", "GD", "Pts"};
+  private static final String[] COMPACT_COLUMNS = {"pos", "club", "p", "w", "d", "l", "gd", "pts"};
+  private static final String[] MINI_COLUMNS = {"pos", "club", "p", "pts"};
+
+  /** Fixed class on a qualifying-zone row. */
+  static final String QUALIFY_CLASS = "league-qualify";
+  /** Fixed class on a relegation-zone row. */
+  static final String RELEGATION_CLASS = "league-relegation";
 
   @OSGiService
   @Optional
   private StandingsService standingsService;
 
   private String[] getColumnKeys() {
-    final String cols = getResource().getValueMap().get("columns", String.class);
-    return cols != null && !cols.isEmpty() ? cols.split("\\s*,\\s*") : ALL_COLUMNS;
+    return columnsFor(getResource().getValueMap().get("columns", ""));
+  }
+
+  /**
+   * Column keys of a Columns preset: {@code compact} drops goals for and against, {@code mini}
+   * keeps position, club, played and points; anything else is the full table.
+   */
+  static String[] columnsFor(final String preset) {
+    if ("compact".equals(preset)) {
+      return COMPACT_COLUMNS.clone();
+    }
+    if ("mini".equals(preset)) {
+      return MINI_COLUMNS.clone();
+    }
+    return ALL_COLUMNS.clone();
   }
 
   private String[] getHeaderLabels() {
-    final String hdrs = getResource().getValueMap().get("headers", String.class);
-    if (hdrs != null && !hdrs.isEmpty()) {
-      return hdrs.split("\\s*,\\s*");
-    }
     final String[] cols = getColumnKeys();
     final String[] out = new String[cols.length];
     for (int i = 0; i < cols.length; i++) {
@@ -115,8 +134,8 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
             cells.add(dataCell);
           }
         }
-        rows.add(new SyntheticTableRow(cells, this,
-            rowPrefix(zones, String.valueOf(row.get("pos"))), "r-" + i));
+        rows.add(new SyntheticTableRow(cells, this, "tableRow", "r-" + i,
+            rowClass(zones, String.valueOf(row.get("pos")))));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);
@@ -148,25 +167,38 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
     return standingsService.getStandingsRows(limit);
   }
 
-  /** Zone → row prefix, so the table node can style qualify/relegation rows via variations. */
-  private String rowPrefix(final boolean zones, final String pos) {
+  /**
+   * Zone → the fixed class the row is marked with: {@code league-qualify} or
+   * {@code league-relegation}, null for any other row. Only the ACPL framework's League table
+   * variation styles them (D-CMS-107); there is no per-row style setting on the table.
+   */
+  private String rowClass(final boolean zones, final String pos) {
     if (!zones || standingsService == null) {
-      return "tableRow";
+      return null;
     }
     int p;
     try {
       p = Integer.parseInt(pos);
     } catch (final NumberFormatException e) {
-      return "tableRow";
+      return null;
     }
-    switch (standingsService.getZone(p)) {
-      case "qualify":
-        return "qualifyRow";
-      case "relegation":
-        return "relegationRow";
-      default:
-        return "tableRow";
+    return classForZone(standingsService.getZone(p));
+  }
+
+  /**
+   * The fixed class a row in a standings zone carries.
+   *
+   * @param zone the zone the standings service gives a position.
+   * @return {@code league-qualify}, {@code league-relegation}, or null for any other zone.
+   */
+  static String classForZone(final String zone) {
+    if ("qualify".equals(zone)) {
+      return QUALIFY_CLASS;
     }
+    if ("relegation".equals(zone)) {
+      return RELEGATION_CLASS;
+    }
+    return null;
   }
 
   @Nonnull
@@ -188,6 +220,6 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
       return cell(cell.get("label"), row, col);
     }
     return new SyntheticClubCell(cell.get("slug"), cell.get("label"), cell.get("linkClass"),
-        cell.get("base"), this, "clubCell", "c-" + row + "-" + col);
+        cell.get("base"), this, "tableCell", "c-" + row + "-" + col);
   }
 }

@@ -250,7 +250,9 @@ body > .container { flex-grow: 0; }
 
 /* A6: standings zones — markers on rows, matching swatches in the legend */
 .standings-qualify { border-left: 4px solid var(--bulma-success) !important; }
+.league-qualify:where(.league-table *) { border-left: 4px solid var(--bulma-success) !important; }
 .standings-relegation { border-left: 4px solid var(--bulma-danger) !important; }
+.league-relegation:where(.league-table *) { border-left: 4px solid var(--bulma-danger) !important; }
 .table-borderless td.standings-qualify { border-left: 4px solid var(--bulma-success) !important; padding-left: .6rem; }
 .table-borderless td.standings-relegation { border-left: 4px solid var(--bulma-danger) !important; padding-left: .6rem; }
 
@@ -402,3 +404,7 @@ body > .container { flex-grow: 0; }
   .hero-headline { font-size: 1.6rem; }
 }
 .player-portrait { max-width: 260px; }
+
+/* League table variation (D-CMS-107): the club cell the league data sources mark. These are the
+   three utilities the table used to put on the cell (d-flex, align-items-center, gap-2). */
+.league-club:where(.league-table *) { display: flex !important; align-items: center !important; gap: .5rem !important; }

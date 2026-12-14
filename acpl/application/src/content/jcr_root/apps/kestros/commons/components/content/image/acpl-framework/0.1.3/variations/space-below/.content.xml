@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Space below"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <mb-4 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Large space below"
+         jcr:description="Adds a 1.5rem gap below."
+         inline="true"/>
+    <mb-2 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Small space below"
+         jcr:description="Adds a 0.5rem gap below."
+         inline="true"/>
+</jcr:root>
