@@ -7,6 +7,6 @@
           mutuallyExclusive="{Boolean}false">
     <mb-0 jcr:primaryType="kes:ComponentVariation"
          jcr:title="No space below"
-         jcr:description="Removes the outer gap below."
+         jcr:description="Removes the gap under this component."
          inline="true"/>
 </jcr:root>

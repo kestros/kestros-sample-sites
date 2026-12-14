@@ -9,10 +9,6 @@
                jcr:title="League table look"
                jcr:description="ACPL's colours and spacing for tables."
                inline="true"/>
-    <standings-widget jcr:primaryType="kes:ComponentVariation"
-                     jcr:title="Home-page standings"
-                     jcr:description="Compact look for the short home-page table."
-                     inline="true"/>
     <table jcr:primaryType="kes:ComponentVariation"
           jcr:title="Standard table look"
           jcr:description="Row lines and cell padding; most tables need it."

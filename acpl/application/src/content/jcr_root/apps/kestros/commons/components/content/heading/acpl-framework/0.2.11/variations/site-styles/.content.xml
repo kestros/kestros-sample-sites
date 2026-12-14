@@ -17,4 +17,8 @@
                   jcr:title="Hero headline"
                   jcr:description="Large headline over the home-page hero image."
                   inline="true"/>
+    <team-name jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Team name"
+              jcr:description="Team name style on the team page."
+              inline="true"/>
 </jcr:root>

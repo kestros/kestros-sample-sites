@@ -25,4 +25,12 @@
               jcr:title="Extra-large club crest"
               jcr:description="Shows a club crest at its largest size."
               inline="true"/>
+    <player-portrait jcr:primaryType="kes:ComponentVariation"
+                    jcr:title="Player photo"
+                    jcr:description="The large photo on a player page."
+                    inline="true"/>
+    <squad-portrait jcr:primaryType="kes:ComponentVariation"
+                   jcr:title="Squad photo"
+                   jcr:description="A player's photo in the squad list."
+                   inline="true"/>
 </jcr:root>

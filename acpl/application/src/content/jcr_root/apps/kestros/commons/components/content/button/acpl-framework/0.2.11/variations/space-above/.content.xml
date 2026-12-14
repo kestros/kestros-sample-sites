@@ -7,6 +7,6 @@
           mutuallyExclusive="{Boolean}false">
     <mt-3 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Medium space above"
-         jcr:description="Adds a 1rem gap above, outside the component."
+         jcr:description="Adds a 1rem gap above."
          inline="true"/>
 </jcr:root>

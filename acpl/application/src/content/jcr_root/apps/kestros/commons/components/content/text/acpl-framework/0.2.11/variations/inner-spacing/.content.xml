@@ -6,11 +6,11 @@
           jcr:description=""
           mutuallyExclusive="{Boolean}false">
     <px-3 jcr:primaryType="kes:ComponentVariation"
-         jcr:title="Medium padding left and right"
-         jcr:description="Adds 1rem of space inside, left and right."
+         jcr:title="Medium space, left and right"
+         jcr:description="Adds 1rem inside, left and right of the content."
          inline="true"/>
     <py-2 jcr:primaryType="kes:ComponentVariation"
-         jcr:title="Small padding top and bottom"
-         jcr:description="Adds 0.5rem of space inside, top and bottom."
+         jcr:title="Small space, top and bottom"
+         jcr:description="Adds 0.5rem inside, above and below the content."
          inline="true"/>
 </jcr:root>

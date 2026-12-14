@@ -9,4 +9,16 @@
           jcr:title="Small gaps between items"
           jcr:description="0.5rem between items in a row."
           inline="true"/>
+    <me-3 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Medium space on the right"
+         jcr:description="Adds a 1rem gap on the right."
+         inline="true"/>
+    <ms-3 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Medium space on the left"
+         jcr:description="Adds a 1rem gap on the left."
+         inline="true"/>
+    <me-1 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Extra-small space on the right"
+         jcr:description="Adds a 0.25rem gap on the right."
+         inline="true"/>
 </jcr:root>

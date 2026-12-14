@@ -7,10 +7,10 @@
           mutuallyExclusive="{Boolean}false">
     <mb-4 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Large space below"
-         jcr:description="Adds a 1.5rem gap below, outside the component."
+         jcr:description="Adds a 1.5rem gap below."
          inline="true"/>
     <mb-2 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Small space below"
-         jcr:description="Adds a 0.5rem gap below, outside the component."
+         jcr:description="Adds a 0.5rem gap below."
          inline="true"/>
 </jcr:root>

@@ -7,18 +7,18 @@
           mutuallyExclusive="{Boolean}false">
     <mt-1 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Extra-small space above"
-         jcr:description="Adds a 0.25rem gap above, outside the component."
+         jcr:description="Adds a 0.25rem gap above."
          inline="true"/>
     <mt-4 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Large space above"
-         jcr:description="Adds a 1.5rem gap above, outside the component."
+         jcr:description="Adds a 1.5rem gap above."
          inline="true"/>
     <mt-2 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Small space above"
-         jcr:description="Adds a 0.5rem gap above, outside the component."
+         jcr:description="Adds a 0.5rem gap above."
          inline="true"/>
     <mt-3 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Medium space above"
-         jcr:description="Adds a 1rem gap above, outside the component."
+         jcr:description="Adds a 1rem gap above."
          inline="true"/>
 </jcr:root>

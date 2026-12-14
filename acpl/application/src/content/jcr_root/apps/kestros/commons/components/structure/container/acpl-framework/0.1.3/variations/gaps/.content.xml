@@ -29,4 +29,16 @@
           jcr:title="Large gaps between items"
           jcr:description="1.5rem between items in a row."
           inline="true"/>
+    <my-4 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Large space above and below"
+         jcr:description="Adds a 1.5rem gap above and below."
+         inline="true"/>
+    <my-5 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Extra-large space above and below"
+         jcr:description="Adds a 3rem gap above and below."
+         inline="true"/>
+    <ms-2 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Small space on the left"
+         jcr:description="Adds a 0.5rem gap on the left."
+         inline="true"/>
 </jcr:root>
