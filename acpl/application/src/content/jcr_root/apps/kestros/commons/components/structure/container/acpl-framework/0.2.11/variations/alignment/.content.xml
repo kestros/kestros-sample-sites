@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Alignment"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <justify-content-center jcr:primaryType="kes:ComponentVariation"
+                           jcr:title="Centre items across"
+                           jcr:description="Centres the items inside along the row."
+                           inline="true"/>
+    <text-center jcr:primaryType="kes:ComponentVariation"
+                jcr:title="Centre text"
+                jcr:description="Centres the text."
+                inline="true"/>
+    <justify-content-between jcr:primaryType="kes:ComponentVariation"
+                            jcr:title="Spread items to the edges"
+                            jcr:description="Pushes the first and last items to the edges."
+                            inline="true"/>
+    <align-items-center jcr:primaryType="kes:ComponentVariation"
+                       jcr:title="Centre items vertically"
+                       jcr:description="Lines up items inside on their middle."
+                       inline="true"/>
+    <align-items-end jcr:primaryType="kes:ComponentVariation"
+                    jcr:title="Align items to the bottom"
+                    jcr:description="Lines up items inside on their bottom edge."
+                    inline="true"/>
+    <text-md-end jcr:primaryType="kes:ComponentVariation"
+                jcr:title="Right-align text from tablets up"
+                jcr:description="Right-aligns text on tablets and wider screens."
+                inline="true"/>
+    <text-md-start jcr:primaryType="kes:ComponentVariation"
+                  jcr:title="Left-align text from tablets up"
+                  jcr:description="Left-aligns text on tablets and wider screens."
+                  inline="true"/>
+</jcr:root>

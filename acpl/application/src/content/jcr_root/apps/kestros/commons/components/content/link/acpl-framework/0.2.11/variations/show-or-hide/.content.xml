@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Show or hide"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <d-block jcr:primaryType="kes:ComponentVariation"
+            jcr:title="Shown on its own line"
+            jcr:description="Shows this as a full-width block."
+            inline="true"/>
+    <d-none jcr:primaryType="kes:ComponentVariation"
+           jcr:title="Hidden"
+           jcr:description="Hides this on every screen."
+           inline="true"/>
+    <d-sm-inline jcr:primaryType="kes:ComponentVariation"
+                jcr:title="Shown in line from small screens up"
+                jcr:description="Shows this in line on small screens and wider."
+                inline="true"/>
+    <d-inline jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Shown in line"
+             jcr:description="Shows this within the line of text."
+             inline="true"/>
+    <d-sm-none jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Hidden from small screens up"
+              jcr:description="Hides this on small screens and wider."
+              inline="true"/>
+</jcr:root>
