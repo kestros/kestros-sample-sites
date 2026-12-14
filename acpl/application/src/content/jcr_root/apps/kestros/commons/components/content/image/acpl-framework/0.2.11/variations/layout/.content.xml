@@ -9,4 +9,8 @@
                  jcr:title="Card top image"
                  jcr:description="An image across the top of a card."
                  inline="true"/>
+    <img-fluid jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Shrink to fit"
+              jcr:description="Scales the image down so it never overflows."
+              inline="true"/>
 </jcr:root>

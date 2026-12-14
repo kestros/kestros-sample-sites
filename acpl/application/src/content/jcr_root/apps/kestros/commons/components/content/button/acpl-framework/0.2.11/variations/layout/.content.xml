@@ -5,6 +5,14 @@
           jcr:title="Layout"
           jcr:description=""
           mutuallyExclusive="{Boolean}false">
+    <w-100 jcr:primaryType="kes:ComponentVariation"
+          jcr:title="Full width"
+          jcr:description="Stretches to the full width available."
+          inline="true"/>
+    <mt-3 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Medium space above"
+         jcr:description="Adds a 1rem gap above."
+         inline="true"/>
     <flex-shrink-0 jcr:primaryType="kes:ComponentVariation"
                   jcr:title="Never shrink"
                   jcr:description="Keeps its size when space is tight."
