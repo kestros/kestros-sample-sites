@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Match styles"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <club-name jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Club name on a match"
+              jcr:description="Club name style on the scoreboard."
+              inline="true"/>
+    <score-num jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Score number"
+              jcr:description="Big number style for a goal count."
+              inline="true"/>
+    <goal-min jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Goal minute"
+             jcr:description="The minute a goal was scored."
+             inline="true"/>
+</jcr:root>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Border and shadow"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <rounded jcr:primaryType="kes:ComponentVariation"
+            jcr:title="Rounded corners"
+            jcr:description="Softens the corners."
+            inline="true"/>
+    <shadow jcr:primaryType="kes:ComponentVariation"
+           jcr:title="Shadow"
+           jcr:description="A soft shadow under this component."
+           inline="true"/>
+</jcr:root>

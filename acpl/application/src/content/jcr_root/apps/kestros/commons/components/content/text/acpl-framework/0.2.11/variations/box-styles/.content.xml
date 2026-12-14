@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Box styles"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <card-text jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Card text"
+              jcr:description="Paragraph spacing for text inside a card."
+              inline="true"/>
+    <form-label jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Form label"
+               jcr:description="Label style for a form field."
+               inline="true"/>
+    <badge jcr:primaryType="kes:ComponentVariation"
+          jcr:title="Badge"
+          jcr:description="A small rounded label."
+          inline="true"/>
+</jcr:root>

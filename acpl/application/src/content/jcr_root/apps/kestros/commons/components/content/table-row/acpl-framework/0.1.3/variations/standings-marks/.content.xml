@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Standings marks"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <standings-qualify jcr:primaryType="kes:ComponentVariation"
+                      jcr:title="Qualifying place"
+                      jcr:description="Marks a team in a qualifying place."
+                      inline="true"/>
+    <standings-relegation jcr:primaryType="kes:ComponentVariation"
+                         jcr:title="Relegation place"
+                         jcr:description="Marks a team in a relegation place."
+                         inline="true"/>
+</jcr:root>

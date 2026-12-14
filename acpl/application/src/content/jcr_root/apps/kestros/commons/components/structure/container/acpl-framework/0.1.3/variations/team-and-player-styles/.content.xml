@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Team and player styles"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <player-stat-card jcr:primaryType="kes:ComponentVariation"
+                     jcr:title="Player stat card"
+                     jcr:description="The box holding one player statistic."
+                     inline="true"/>
+    <team-header jcr:primaryType="kes:ComponentVariation"
+                jcr:title="Team page header"
+                jcr:description="The banner at the top of a team page."
+                inline="true"/>
+</jcr:root>

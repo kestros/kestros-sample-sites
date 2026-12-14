@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Team and player styles"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <team-sub jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Team page subtitle"
+             jcr:description="The smaller line under the team name."
+             inline="true"/>
+    <player-stat-val jcr:primaryType="kes:ComponentVariation"
+                    jcr:title="Player stat number"
+                    jcr:description="The number in a player stat card."
+                    inline="true"/>
+    <player-stat-label jcr:primaryType="kes:ComponentVariation"
+                      jcr:title="Player stat label"
+                      jcr:description="The label under a player stat number."
+                      inline="true"/>
+    <squad-name jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Squad player name"
+               jcr:description="A player's name in the squad list."
+               inline="true"/>
+</jcr:root>

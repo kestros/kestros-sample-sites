@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Button size"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}true">
+    <btn-sm jcr:primaryType="kes:ComponentVariation"
+           jcr:title="Small button"
+           jcr:description="A smaller button."
+           inline="true"/>
+    <btn-lg jcr:primaryType="kes:ComponentVariation"
+           jcr:title="Large button"
+           jcr:description="A larger button."
+           inline="true"/>
+</jcr:root>
