@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Inner spacing"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <px-3 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Medium space, left and right"
+         jcr:description="Adds 1rem inside, left and right of the content."
+         inline="true"/>
+    <py-2 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Small space, top and bottom"
+         jcr:description="Adds 0.5rem inside, above and below the content."
+         inline="true"/>
+</jcr:root>

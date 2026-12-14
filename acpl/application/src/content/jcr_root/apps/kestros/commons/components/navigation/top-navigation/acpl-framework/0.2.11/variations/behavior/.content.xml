@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Behavior"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <fixed-top jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Pinned to top"
+              jcr:description="Stays at the top of the screen while scrolling."
+              inline="true"/>
+    <fixed-bottom jcr:primaryType="kes:ComponentVariation"
+                 jcr:title="Pinned to bottom"
+                 jcr:description="Stays at the bottom of the screen while scrolling."
+                 inline="true"/>
+    <sticky-top jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Sticks at top when scrolled"
+               jcr:description="Scrolls with the page, then sticks at the top."
+               inline="true"/>
+</jcr:root>
