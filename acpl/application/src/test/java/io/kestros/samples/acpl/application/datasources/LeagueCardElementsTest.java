@@ -49,7 +49,7 @@ public class LeagueCardElementsTest {
   private Logger logger;
 
   @Before
-  public void setUp() {
+  public void setUp() throws Exception {
     // BaseSyntheticResource throws ComponentConfigurationException if any of these is null, and
     // every factory below turns that exception into a null element - so an under-stubbed mock
     // would make the whole test pass for the wrong reason.
@@ -67,7 +67,7 @@ public class LeagueCardElementsTest {
     logger.detachAppender(appender);
   }
 
-  private BaseSlingModelDataSource workingDataSource() {
+  private BaseSlingModelDataSource workingDataSource() throws Exception {
     // Reuse the resource if it is already there: sling-mock refuses to create the same path twice,
     // and a test that builds both a working and a broken data source calls this method twice.
     Resource resource = context.resourceResolver().getResource(CARDS_PATH);
@@ -95,7 +95,7 @@ public class LeagueCardElementsTest {
    *
    * @return A data source that cannot build an element.
    */
-  private BaseSlingModelDataSource brokenDataSource() {
+  private BaseSlingModelDataSource brokenDataSource() throws Exception {
     final BaseSlingModelDataSource source = workingDataSource();
     when(source.getLayout(anyString())).thenReturn(null);
     return source;
@@ -180,7 +180,7 @@ public class LeagueCardElementsTest {
   }
 
   @Test
-  public void testHeadingThatCannotBeBuiltIsLogged() {
+  public void testHeadingThatCannotBeBuiltIsLogged() throws Exception {
     assertNull("the card still renders, it just has no heading",
         LeagueCardElements.heading("Ashford Town", brokenDataSource()));
 
@@ -193,7 +193,7 @@ public class LeagueCardElementsTest {
   }
 
   @Test
-  public void testImageThatCannotBeBuiltIsLogged() {
+  public void testImageThatCannotBeBuiltIsLogged() throws Exception {
     assertNull(LeagueCardElements.image("/content/acpl/img/ashford.png", "Ashford Town", null,
         brokenDataSource()));
 
@@ -205,7 +205,7 @@ public class LeagueCardElementsTest {
   }
 
   @Test
-  public void testButtonGroupThatCannotBeBuiltIsLogged() {
+  public void testButtonGroupThatCannotBeBuiltIsLogged() throws Exception {
     assertNull(LeagueCardElements.buttonGroup("Match centre", "/content/acpl/matches/m1.html",
         brokenDataSource()));
 

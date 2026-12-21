@@ -24,7 +24,7 @@ public class CardAssetRootTest {
   @Rule
   public SlingContext context = new SlingContext();
 
-  private BaseSlingModelDataSource dataSourceAt(final String path) {
+  private BaseSlingModelDataSource dataSourceAt(final String path) throws Exception {
     final Resource resource = context.create().resource(path);
     final BaseSlingModelDataSource source = mock(BaseSlingModelDataSource.class);
     when(source.getResourceResolver()).thenReturn(context.resourceResolver());
