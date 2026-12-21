@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Text"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <fs-6 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Normal-size text"
+         jcr:description="1rem, the size of body text."
+         inline="true"/>
+    <small jcr:primaryType="kes:ComponentVariation"
+          jcr:title="Smaller text"
+          jcr:description="About 85% of the normal text size."
+          inline="true"/>
+    <h6 jcr:primaryType="kes:ComponentVariation"
+       jcr:title="Smallest heading size"
+       jcr:description="Same size as the smallest heading."
+       inline="true"/>
+</jcr:root>
