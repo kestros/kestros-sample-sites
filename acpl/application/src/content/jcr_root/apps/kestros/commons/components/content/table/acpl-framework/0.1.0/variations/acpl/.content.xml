@@ -9,4 +9,5 @@
     <table jcr:primaryType="kes:ComponentVariation" jcr:title="table" inline="true"/>
     <text-center jcr:primaryType="kes:ComponentVariation" jcr:title="text-center" inline="true"/>
     <w-auto jcr:primaryType="kes:ComponentVariation" jcr:title="w-auto" inline="true"/>
+    <league-table jcr:primaryType="kes:ComponentVariation" jcr:title="League table" inline="true"/>
 </jcr:root>
