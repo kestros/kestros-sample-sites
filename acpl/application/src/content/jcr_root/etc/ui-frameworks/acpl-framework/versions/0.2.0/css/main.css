@@ -237,3 +237,7 @@ body > .container { flex-grow: 0; }
 @media (max-width: 1023px) {
   .navbar-menu.is-active { display: block; }
 }
+
+/* League table variation (D-CMS-107): the club cell the league data sources mark. These are the
+   three utilities the table used to put on the cell (d-flex, align-items-center, gap-2). */
+.league-club:where(.league-table *) { display: flex !important; align-items: center !important; gap: .5rem !important; }
