@@ -1,23 +1,36 @@
 package io.kestros.samples.acpl.application.components;
 
-import io.kestros.cms.sitebuilding.api.models.BaseComponent;
 import io.kestros.samples.acpl.api.services.ScheduleService;
+import io.kestros.samples.acpl.application.datasources.DataSourceSettings;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.Model;
 import org.apache.sling.models.annotations.Optional;
 import org.apache.sling.models.annotations.injectorspecific.OSGiService;
+import org.apache.sling.models.annotations.injectorspecific.Self;
 
 /**
  * Backing model for the ACPL {@code match-filter} component — dropdown options for the client-side
- * results/schedule filter. Thin adapter over {@link ScheduleService}; the node's {@code mode}
- * property scopes the matchweek options ("results" = played weeks, "fixtures" = upcoming).
+ * results/schedule filter. Thin adapter over {@link ScheduleService}. The matchweeks offered follow
+ * the data source the author picks: "ACPL Played Matchweeks" (the {@code default} data source) or
+ * "ACPL Upcoming Matchweeks", each naming its {@code mode}. It is also each of those data sources'
+ * class, so it adapts from the request as well as the resource.
  */
-@Model(adaptables = Resource.class)
-public class MatchFilterComponent extends BaseComponent {
+@Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
+public class MatchFilterComponent {
+
+  @Self
+  @Optional
+  private Resource resource;
+
+  @Self
+  @Optional
+  private SlingHttpServletRequest request;
 
   @OSGiService
   @Optional
@@ -29,13 +42,21 @@ public class MatchFilterComponent extends BaseComponent {
     return scheduleService == null ? new ArrayList<>() : scheduleService.getClubOptions();
   }
 
-  /** Matchweek options scoped by the node's {@code mode} property. */
+  /** Matchweek options scoped by the picked data source's {@code mode}. */
   @Nonnull
   public List<String> getMatchweeks() {
     if (scheduleService == null) {
       return new ArrayList<>();
     }
     return scheduleService.getMatchweekOptions(
-        getResource().getValueMap().get("mode", "results"));
+        DataSourceSettings.get(getResource(), "mode", "results"));
+  }
+
+  @Nullable
+  private Resource getResource() {
+    if (resource == null && request != null) {
+      return request.getResource();
+    }
+    return resource;
   }
 }

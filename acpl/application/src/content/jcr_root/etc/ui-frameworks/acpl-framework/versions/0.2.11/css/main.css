@@ -774,7 +774,9 @@ body { overflow-x: clip; }
 .table-striped > tbody > tr:nth-child(odd) > td,
 .table-striped > tbody > tr:nth-child(even) > td { background: transparent; }
 tr.standings-qualify > td { background: rgba(23,109,99,.10) !important; }
+tr.league-qualify:where(.league-table *) > td { background: rgba(23,109,99,.10) !important; }
 tr.standings-relegation > td { background: rgba(157,37,49,.10) !important; }
+tr.league-relegation:where(.league-table *) > td { background: rgba(157,37,49,.10) !important; }
 td.standings-qualify { background: rgba(23,109,99,.10) !important; border: 0 !important; padding-left: .8rem; }
 td.standings-relegation { background: rgba(157,37,49,.10) !important; border: 0 !important; padding-left: .8rem; }
 
@@ -1115,3 +1117,7 @@ html { overflow-x: hidden; }
   padding-bottom: 0;
   margin-bottom: .9rem;
 }
+
+/* League table variation (D-CMS-107): the club cell the league data sources mark. These are the
+   three utilities the table used to put on the cell (d-flex, align-items-center, gap-2). */
+.league-club:where(.league-table *) { display: flex !important; align-items: center !important; gap: .5rem !important; }
