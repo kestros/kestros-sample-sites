@@ -41,6 +41,16 @@
             "jcr:primaryType": "nt:unstructured",
             "text": "This page's club",
             "value": "page"
+          },
+          "home": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "This match's home club",
+            "value": "home"
+          },
+          "away": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "This match's away club",
+            "value": "away"
           }
         }
       },
@@ -61,6 +71,26 @@
             "jcr:primaryType": "nt:unstructured",
             "text": "Full",
             "value": "full"
+          }
+        }
+      },
+      "match": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/selectfield",
+        "label": "Match, on a page without one",
+        "name": "match",
+        "options": {
+          "jcr:primaryType": "nt:unstructured",
+          "featured": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Featured match",
+            "value": "",
+            "selected": true
+          },
+          "next": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Next match",
+            "value": "next"
           }
         }
       }

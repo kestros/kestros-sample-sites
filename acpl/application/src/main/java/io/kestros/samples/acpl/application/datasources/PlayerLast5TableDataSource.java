@@ -37,13 +37,7 @@ public class PlayerLast5TableDataSource extends BaseContainerSlingModelDataSourc
   private PlayerService playerService;
 
   private String getPlayerSlug() {
-    if (getRequest() != null && getRequest().getAttribute("player") != null) {
-      final String player = String.valueOf(getRequest().getAttribute("player"));
-      if (!player.isEmpty()) {
-        return player;
-      }
-    }
-    return getResource().getValueMap().get("player", "harborside-mateo-reyes");
+    return PagePlayer.of(getRequest(), getResource());
   }
 
   @Nonnull

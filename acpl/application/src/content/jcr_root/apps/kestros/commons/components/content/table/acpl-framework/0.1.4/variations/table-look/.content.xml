@@ -53,4 +53,20 @@
              jcr:title="Bold last column"
              jcr:description="Last column in bold."
              inline="true"/>
+    <event-table jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Events"
+             jcr:description="A minute first, then what happened, each on one line."
+             inline="true"/>
+    <fact-table jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Facts"
+             jcr:description="Two columns: a grey label, then its value."
+             inline="true"/>
+    <values-right jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Facts, values on the right"
+             jcr:description="With Facts: labels in capitals, values lined up on the right."
+             inline="true"/>
+    <even-columns jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Even columns"
+             jcr:description="Every column the same width, text centred."
+             inline="true"/>
 </jcr:root>

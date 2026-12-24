@@ -1,0 +1,30 @@
+<sly data-sly-use.header="${'io.kestros.samples.acpl.application.components.MatchHeaderComponent'}"/>
+<div class="scoreboard ${header.inlineVariations}">
+    <h1 data-sly-test="${header.titleElement}" data-sly-element="${header.titleElement.headingType}" class="visually-hidden">${header.titleElement.headingText}</h1>
+    <div class="container"><div class="row align-items-center g-3">
+        <div class="col-4 scoreboard-club">
+            <sly data-sly-test.club="${header.homeClub}">
+                <a href="${club.page}" class="scoreboard-link">
+                    <img src="${club.crest}" alt="" class="crest-xxl mb-2"/>
+                    <span class="scoreboard-name">${club.name}</span>
+                </a>
+                <p data-sly-test="${club.record}" class="scoreboard-line mb-0">${club.record}</p>
+            </sly>
+        </div>
+        <div class="col-4">
+            <p data-sly-test="${header.label}" class="${header.kickoff ? 'scoreboard-badge' : 'scoreboard-label'} mb-1">${header.label}</p>
+            <p data-sly-test="${header.homeScore}" class="scoreboard-score mb-0">${header.homeScore}<span class="scoreboard-dash">–</span>${header.awayScore}</p>
+            <p data-sly-test="${header.kickoff}" class="scoreboard-kickoff mb-0">${header.kickoff}</p>
+            <div class="mt-2"><p data-sly-repeat.line="${header.details}" class="scoreboard-line mb-0">${line}</p></div>
+        </div>
+        <div class="col-4 scoreboard-club">
+            <sly data-sly-test.club="${header.awayClub}">
+                <a href="${club.page}" class="scoreboard-link">
+                    <img src="${club.crest}" alt="" class="crest-xxl mb-2"/>
+                    <span class="scoreboard-name">${club.name}</span>
+                </a>
+                <p data-sly-test="${club.record}" class="scoreboard-line mb-0">${club.record}</p>
+            </sly>
+        </div>
+    </div></div>
+</div>

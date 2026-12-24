@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="nt:unstructured">
+    <default
+        jcr:primaryType="nt:unstructured"
+        jcr:title="ACPL Match"
+        group="ACPL"
+        classPath="io.kestros.samples.acpl.application.datasources.MatchHeaderDataSource"
+        container="{Boolean}true">
+        <edit jcr:primaryType="nt:unstructured" sling:resourceType="kestros/cms2/dialog">
+            <content jcr:primaryType="nt:unstructured">
+                <match
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="kestros/cms2/fields/general/selectfield"
+                    label="Match, on a page without one"
+                    name="match">
+                    <options jcr:primaryType="nt:unstructured">
+                        <featured jcr:primaryType="nt:unstructured" text="Featured match" value="" selected="{Boolean}true"/>
+                        <next jcr:primaryType="nt:unstructured" text="Next match" value="next"/>
+                    </options>
+                </match>
+            </content>
+        </edit>
+    </default>
+</jcr:root>

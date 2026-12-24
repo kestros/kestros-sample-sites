@@ -1,0 +1,10 @@
+<sly data-sly-use.header="${'io.kestros.samples.acpl.application.components.MatchHeaderComponent'}"/>
+<div class="${header.inlineVariations}">
+    <h1 data-sly-test="${header.titleElement}" data-sly-element="${header.titleElement.headingType}">${header.titleElement.headingText}</h1>
+    <p data-sly-test="${header.label}">${header.label}</p>
+    <p data-sly-test.club="${header.homeClub}"><a href="${club.page}">${club.name}</a> ${club.record}</p>
+    <p data-sly-test="${header.homeScore}">${header.homeScore} – ${header.awayScore}</p>
+    <p data-sly-test="${header.kickoff}">${header.kickoff}</p>
+    <p data-sly-test.club="${header.awayClub}"><a href="${club.page}">${club.name}</a> ${club.record}</p>
+    <p data-sly-repeat.line="${header.details}">${line}</p>
+</div>

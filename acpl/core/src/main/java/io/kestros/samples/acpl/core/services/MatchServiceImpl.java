@@ -5,6 +5,7 @@ import io.kestros.samples.acpl.api.services.MatchService;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import javax.annotation.Nonnull;
 import org.osgi.service.component.annotations.Component;
@@ -17,7 +18,14 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
   @Reference
   private LeagueDataService leagueDataService;
 
+  /** Asks for the next match to be played, in place of a match id. */
+  private static final String NEXT_MATCH = "next";
+
   private Map<String, Object> match(final String matchId) {
+    if (NEXT_MATCH.equals(matchId)) {
+      final List<Map<String, Object>> upcoming = leagueDataService.getUpcomingFixtures();
+      return upcoming.isEmpty() ? leagueDataService.getFeaturedMatch() : upcoming.get(0);
+    }
     return matchId == null || matchId.isEmpty()
         ? leagueDataService.getFeaturedMatch()
         : leagueDataService.getMatch(matchId);
@@ -80,6 +88,201 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
     return header;
   }
 
+  @Nonnull
+  @Override
+  public List<Map<String, String>> getMatchClubs(final String matchId,
+      final String contextPath) {
+    final List<Map<String, String>> clubs = new ArrayList<>();
+    final Map<String, Object> m = match(matchId);
+    if (m == null || m.isEmpty()) {
+      return clubs;
+    }
+    for (final String side : new String[] {"home", "away"}) {
+      final String slug = str(m.get(side));
+      final Map<String, String> club = new LinkedHashMap<>();
+      club.put("slug", slug);
+      club.put("name", leagueDataService.getClubName(slug));
+      club.put("record", record(slug));
+      club.put("crest", assetRoot(contextPath) + "/crests/" + slug + ".svg");
+      club.put("href", siteRoot(contextPath) + "/teams/" + slug + ".html");
+      clubs.add(club);
+    }
+    return clubs;
+  }
+
+  @Nonnull
+  @Override
+  public Map<String, Object> getMatchSummary(final String matchId) {
+    final Map<String, Object> summary = new LinkedHashMap<>();
+    final Map<String, Object> m = match(matchId);
+    if (m == null || m.isEmpty()) {
+      return summary;
+    }
+    final boolean played = Boolean.TRUE.equals(m.get("played"));
+    final String home = leagueDataService.getClubName(str(m.get("home")));
+    final String away = leagueDataService.getClubName(str(m.get("away")));
+    summary.put("label",
+        played ? "Full Time" : "Match Preview — Matchweek " + str(m.get("mw")));
+    if (played) {
+      summary.put("homeScore", str(m.get("hg")));
+      summary.put("awayScore", str(m.get("ag")));
+    } else {
+      summary.put("kickoff", str(m.get("kickoff")));
+    }
+    summary.put("title", home + " " + (played ? str(m.get("hg")) + "–" + str(m.get("ag")) : "vs")
+        + " " + away);
+    final List<String> lines = new ArrayList<>();
+    if (played) {
+      lines.add("ACPL Matchweek " + str(m.get("mw")));
+      lines.add(dayAndDate(m) + " · " + str(m.get("kickoff")));
+      lines.add(str(m.get("venue")));
+      lines.add(attendanceAndReferee(m));
+    } else {
+      lines.add(dayAndDate(m));
+      lines.add(str(m.get("venue")));
+    }
+    lines.removeIf(String::isEmpty);
+    summary.put("lines", lines);
+    return summary;
+  }
+
+  /** {@code Sat, 7 February 2026}. */
+  private static String dayAndDate(final Map<String, Object> m) {
+    final String date = formatDateLong(str(m.get("date")));
+    return str(m.get("day")).isEmpty() ? date : str(m.get("day")) + ", " + date;
+  }
+
+  private static String attendanceAndReferee(final Map<String, Object> m) {
+    final List<String> parts = new ArrayList<>();
+    if (asInt(m.get("attendance")) > 0) {
+      parts.add("Att: " + String.format("%,d", asInt(m.get("attendance"))));
+    }
+    if (!str(m.get("referee")).isEmpty()) {
+      parts.add("Ref: " + str(m.get("referee")));
+    }
+    return String.join(" · ", parts);
+  }
+
+  @Nonnull
+  @Override
+  public List<Map<String, String>> getMatchInfoRows(final String matchId) {
+    final List<Map<String, String>> rows = new ArrayList<>();
+    final Map<String, Object> m = match(matchId);
+    if (m == null || m.isEmpty()) {
+      return rows;
+    }
+    final boolean played = Boolean.TRUE.equals(m.get("played"));
+    addFact(rows, "Competition", "Atlantic Coast Premier League");
+    addFact(rows, "Matchweek", str(m.get("mw")));
+    addFact(rows, "Date", dayAndDate(m));
+    addFact(rows, "Kick-off", str(m.get("kickoff")));
+    addFact(rows, "Venue", str(m.get("venue")));
+    if (played && asInt(m.get("attendance")) > 0) {
+      addFact(rows, "Attendance", String.format("%,d", asInt(m.get("attendance"))));
+    }
+    addFact(rows, "Referee", str(m.get("referee")));
+    if (played) {
+      addFact(rows, "Weather", str(m.get("weather")));
+    }
+    return rows;
+  }
+
+  @Nonnull
+  @Override
+  public List<Map<String, String>> getPlayersToWatch(final String matchId,
+      final String contextPath) {
+    final List<Map<String, String>> rows = new ArrayList<>();
+    final Map<String, Object> m = match(matchId);
+    if (m == null || m.isEmpty()) {
+      return rows;
+    }
+    final String base = siteRoot(contextPath);
+    for (final String side : new String[] {"home", "away"}) {
+      final String club = str(m.get(side));
+      for (final Map<String, Object> player : leagueDataService.getTopScorers(club, 1)) {
+        final Map<?, ?> season = player.get("season") instanceof Map
+            ? (Map<?, ?>) player.get("season") : new LinkedHashMap<>();
+        final Map<String, String> row = new LinkedHashMap<>();
+        row.put("name", str(player.get("name")));
+        row.put("number", str(player.get("num")));
+        row.put("detail", leagueDataService.getClubName(club) + " · " + counted(season.get("goals"), "goal")
+            + ", " + counted(season.get("assists"), "assist") + " this season");
+        row.put("portrait", portraitFor(str(player.get("name")), contextPath));
+        row.put("href", base + "/players/" + str(player.get("slug")) + ".html");
+        row.put("base", base);
+        rows.add(row);
+      }
+    }
+    return rows;
+  }
+
+  @Nonnull
+  @Override
+  public String getMatchOutlook(final String matchId) {
+    final Map<String, Object> m = match(matchId);
+    if (m == null || m.isEmpty()) {
+      return "";
+    }
+    final String home = str(m.get("home"));
+    final String away = str(m.get("away"));
+    return clubInTable(home) + " host " + clubInTable(away) + " at " + str(m.get("venue"))
+        + " in Matchweek " + str(m.get("mw")) + ". Records so far: "
+        + leagueDataService.getClubShort(home) + " " + record(home) + ", "
+        + leagueDataService.getClubShort(away) + " " + record(away) + ".";
+  }
+
+  /** {@code Harborside United (1st, 40 pts)}. */
+  private String clubInTable(final String club) {
+    final Map<String, Object> standing = leagueDataService.getStanding(club);
+    return leagueDataService.getClubName(club) + (standing.isEmpty() ? ""
+        : " (" + ordinal(asInt(standing.get("pos"))) + ", " + str(standing.get("pts")) + " pts)");
+  }
+
+  /** Wins, draws and losses, {@code 10-2-5}; empty for a club without a standing. */
+  private String record(final String club) {
+    final Map<String, Object> standing = leagueDataService.getStanding(club);
+    return standing.isEmpty() ? "" : str(standing.get("w")) + "-" + str(standing.get("d")) + "-"
+        + str(standing.get("l"));
+  }
+
+  private static void addFact(final List<Map<String, String>> rows, final String label,
+      final String value) {
+    if (value.isEmpty()) {
+      return;
+    }
+    final Map<String, String> row = new LinkedHashMap<>();
+    row.put("label", label);
+    row.put("value", value);
+    rows.add(row);
+  }
+
+  @SuppressWarnings("unchecked")
+  @Nonnull
+  @Override
+  public List<Map<String, String>> getBookingRows(final String matchId, final String contextPath) {
+    final List<Map<String, String>> rows = new ArrayList<>();
+    final Map<String, Object> m = match(matchId);
+    if (m == null || !(m.get("cards") instanceof List)) {
+      return rows;
+    }
+    for (final Map<String, Object> booking : (List<Map<String, Object>>) m.get("cards")) {
+      final Map<String, String> row = new LinkedHashMap<>();
+      row.put("minute", str(booking.get("minute")));
+      row.put("player", str(booking.get("player")));
+      row.put("card", capitalized(str(booking.get("card"))));
+      row.put("teamSlug", str(booking.get("team")));
+      row.put("teamName", leagueDataService.getClubName(str(booking.get("team"))));
+      row.put("base", siteRoot(contextPath));
+      rows.add(row);
+    }
+    return rows;
+  }
+
+  private static String capitalized(final String text) {
+    return text.isEmpty() ? text : text.substring(0, 1).toUpperCase(Locale.ENGLISH)
+        + text.substring(1);
+  }
+
   @SuppressWarnings("unchecked")
   @Nonnull
   @Override
@@ -98,6 +301,8 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
       row.put("portrait", portraitFor(str(g.get("scorer")), contextPath));
       row.put("href", scorerSlug.isEmpty() ? "" : base + "/players/" + scorerSlug + ".html");
       row.put("teamSlug", str(g.get("team")));
+      row.put("teamName", leagueDataService.getClubName(str(g.get("team"))));
+      row.put("note", capitalized(str(g.get("note"))));
       row.put("side", str(g.get("team")).equals(str(m.get("home"))) ? "home" : "away");
       final int minute = asInt(g.get("minute"));
       row.put("leftPct", String.valueOf(Math.min(94, Math.max(6, Math.round(minute * 100f / 95f)))));
@@ -243,5 +448,11 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
       return "";
     }
     return clubColorOnLight(away);
+  }
+
+  /** "1 assist", "8 goals". */
+  private static String counted(final Object number, final String word) {
+    final int count = asInt(number);
+    return count + " " + word + (count == 1 ? "" : "s");
   }
 }

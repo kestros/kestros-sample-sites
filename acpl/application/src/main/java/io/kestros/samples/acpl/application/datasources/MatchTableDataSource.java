@@ -7,6 +7,7 @@ import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
+import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.ScheduleService;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +37,10 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
   @Optional
   private ScheduleService scheduleService;
 
+  @OSGiService
+  @Optional
+  private MatchService matchService;
+
   private boolean isFixtures() {
     return "fixtures".equals(DataSourceSettings.get(getResource(), "mode", "results"));
   }
@@ -46,12 +51,23 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
   }
 
   /**
-   * Whether the table lists the matches of the page's own club, in place of a whole matchweek.
+   * Whether the table lists the matches of one club, in place of a whole matchweek.
    *
-   * @return whether only the page's club counts.
+   * @return whether only one club counts.
    */
-  private boolean isPageClubOnly() {
-    return "page".equals(getResource().getValueMap().get("clubs", "all"));
+  private boolean isOneClubOnly() {
+    return !"all".equals(getResource().getValueMap().get("clubs", "all"));
+  }
+
+  /** The club whose matches are listed: the page's own, or one of the two of the page's match. */
+  @Nonnull
+  private String getClub() {
+    final String clubs = getResource().getValueMap().get("clubs", "all");
+    if ("home".equals(clubs) || "away".equals(clubs)) {
+      return PageMatch.club(PageMatch.of(getRequest(), getResource()), "away".equals(clubs),
+          matchService);
+    }
+    return PageClub.of(getRequest(), getResource());
   }
 
   /**
@@ -157,10 +173,10 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
     final int limit = getResource().getValueMap().get("limit", 0);
     final String matchweek = getResource().getValueMap().get("matchweek", "");
     final String path = getResource().getPath();
-    if (isPageClubOnly()) {
+    if (isOneClubOnly()) {
       return clubMatches(fixtures ? scheduleService.getFixturesByMatchweek(path)
               : scheduleService.getResultsByMatchweek(path),
-          PageClub.of(getRequest(), getResource()), limit);
+          getClub(), limit);
     }
     if (!full && matchweek.isBlank()) {
       return fixtures ? scheduleService.getUpcomingFixtureRows(path, limit)
@@ -175,8 +191,9 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
   @Nonnull
   private List<KestrosTableCell> shortCells(@Nonnull final Map<String, String> m,
       final boolean fixtures, final int row) throws ComponentConfigurationException {
-    final boolean oneClub = isPageClubOnly();
-    final String clubLabel = fixtures || oneClub ? "Name" : "Code";
+    final boolean oneClub = isOneClubOnly();
+    final String clubLabel = fixtures
+        || "page".equals(getResource().getValueMap().get("clubs", "all")) ? "Name" : "Code";
     final List<KestrosTableCell> cells = new ArrayList<>();
     cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("base"),
         false, this, "c-" + row + "-0"));

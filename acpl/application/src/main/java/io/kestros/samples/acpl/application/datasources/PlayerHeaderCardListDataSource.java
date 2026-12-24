@@ -36,7 +36,7 @@ public class PlayerHeaderCardListDataSource extends AbstractLeagueCardListDataSo
       return cards;
     }
     final Map<String, String> header =
-        playerService.getPlayerHeader(getParam("player", "harborside-mateo-reyes"), contextPath());
+        playerService.getPlayerHeader(PagePlayer.of(getRequest(), getResource()), contextPath());
     if (header.isEmpty()) {
       return cards;
     }

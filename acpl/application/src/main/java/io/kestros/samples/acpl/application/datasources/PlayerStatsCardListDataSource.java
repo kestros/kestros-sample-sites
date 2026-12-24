@@ -37,7 +37,7 @@ public class PlayerStatsCardListDataSource extends AbstractLeagueCardListDataSou
     }
     int i = 0;
     for (final Map<String, String> tile
-        : playerService.getPlayerStatTiles(getParam("player", "harborside-mateo-reyes"))) {
+        : playerService.getPlayerStatTiles(PagePlayer.of(getRequest(), getResource()))) {
       try {
         cards.add(new SyntheticStatCard(tile.get("value"), tile.get("label"),
             this, "card", "pstat-" + i));
