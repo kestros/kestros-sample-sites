@@ -34,7 +34,19 @@ public class SyntheticStatBarCard extends AbstractLeagueCard {
 
   @Override
   public String getLayout() {
-    return "stat-bar";
+    return LeagueCardElements.layout(getCardDataSource(), "stat-bar");
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return label;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return homeValue + " – " + awayValue;
   }
 
   public String getLabel() {

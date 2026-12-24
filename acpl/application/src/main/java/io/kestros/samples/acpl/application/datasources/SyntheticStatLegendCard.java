@@ -24,7 +24,13 @@ public class SyntheticStatLegendCard extends AbstractLeagueCard {
 
   @Override
   public String getLayout() {
-    return "stat-legend";
+    return LeagueCardElements.layout(getCardDataSource(), "stat-legend");
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return homeName + " v " + awayName;
   }
 
   public String getHomeName() {

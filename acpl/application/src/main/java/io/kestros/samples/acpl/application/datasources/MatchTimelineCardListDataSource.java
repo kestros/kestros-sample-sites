@@ -40,7 +40,7 @@ public class MatchTimelineCardListDataSource extends AbstractLeagueCardListDataS
         : matchService.getGoalRows(getParam("match", ""), contextPath())) {
       try {
         cards.add(new SyntheticGoalCard(g.get("minute"), g.get("scorer"), g.get("href"),
-            g.get("teamSlug"), g.get("assist"), g.get("base"), g.get("side"), this, "tl",
+            g.get("teamSlug"), g.get("assist"), g.get("base"), g.get("side"), this, "card",
             "tl-" + i).asTimelineDot(g.get("leftPct"), g.get("color")));
         i++;
       } catch (final Exception e) {

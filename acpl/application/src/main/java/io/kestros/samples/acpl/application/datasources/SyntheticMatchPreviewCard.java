@@ -1,29 +1,21 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
-import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
-import io.kestros.cms.components.basic.api.content.KestrosCard;
-import io.kestros.cms.components.basic.api.content.KestrosHeading;
-import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * Pre-match info block for an unplayed match, rendered by the {@code match-preview-info} card
  * layout. Backed directly by the display-ready map from
  * {@code MatchService.getPreviewInfo} — every map entry is exposed as a value-map property.
  */
-public class SyntheticMatchPreviewCard extends BaseContainerSyntheticResource implements KestrosCard {
-
-  /** Path of the data source rendering this card; decides its image root. */
-  private final String renderPath;
+public class SyntheticMatchPreviewCard extends AbstractLeagueCard {
 
   private final Map<String, String> info;
 
@@ -31,28 +23,41 @@ public class SyntheticMatchPreviewCard extends BaseContainerSyntheticResource im
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String resourcePrefix,
       @Nullable final String forcedResourceName) throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
-    this.renderPath = dataSource.getResource().getPath();
     this.info = info;
   }
 
   @Override
   public String getLayout() {
-    return "match-preview-info";
+    return LeagueCardElements.layout(getCardDataSource(), "match-preview-info");
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return getHomeName() + " v " + getAwayName();
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return Stream.of(getDate(), getKickoff(), getVenue()).filter(StringUtils::isNotBlank).collect(
+        Collectors.joining(" · "));
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return getPreviewHref();
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "Read the match preview";
   }
 
   public String getBase() {
     return info.getOrDefault("base", "");
-  }
-
-  /**
-   * Image root for this card's render, read by the card layouts as {@code properties.assetRoot}:
-   * the asset library, or its published copy when the card renders under {@code /public/} (#1623).
-   *
-   * @return Image root path.
-   */
-  @Nonnull
-  public String getAssetRoot() {
-    return AcplAssetPaths.root(renderPath);
   }
 
   public String getHomeSlug() {
@@ -105,35 +110,5 @@ public class SyntheticMatchPreviewCard extends BaseContainerSyntheticResource im
 
   public String getPreviewHref() {
     return info.getOrDefault("previewHref", "");
-  }
-
-  @Nullable
-  @Override
-  public KestrosHeading getTitleElement() {
-    return null;
-  }
-
-  @Nullable
-  @Override
-  public String getDescription() {
-    return null;
-  }
-
-  @Nullable
-  @Override
-  public KestrosImage getImageElement() {
-    return null;
-  }
-
-  @Nullable
-  @Override
-  public KestrosButtonGroup getButtonGroupElement() {
-    return null;
-  }
-
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    return Collections.emptyList();
   }
 }

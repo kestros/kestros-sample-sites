@@ -41,6 +41,21 @@ final class LeagueCardElements {
   }
 
   /**
+   * Card layout for a card that has a look of its own: the one the author picked on the list
+   * ({@code cardLayout}), else the card's own.
+   *
+   * @param dataSource data source the card was built by
+   * @param ownLayout layout used when the author picked none
+   * @return Layout name.
+   */
+  @Nonnull
+  static String layout(@Nonnull final BaseSlingModelDataSource dataSource,
+      @Nonnull final String ownLayout) {
+    return StringUtils.defaultIfBlank(
+        dataSource.getResource().getValueMap().get("cardLayout", String.class), ownLayout);
+  }
+
+  /**
    * Card title heading, or null when the card has no title text. Its level is the one authored on
    * the list ({@code headingType}, as for every other card list data source), else h3.
    *

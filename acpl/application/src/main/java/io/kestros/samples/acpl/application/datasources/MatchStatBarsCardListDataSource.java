@@ -40,7 +40,7 @@ public class MatchStatBarsCardListDataSource extends AbstractLeagueCardListDataS
     if (!header.isEmpty()) {
       try {
         cards.add(new SyntheticStatLegendCard(header.get("homeName"), header.get("awayName"),
-            this, "stat", "stat-legend"));
+            this, "card", "stat-legend"));
       } catch (final Exception e) {
         LOG.error("element could not be built: {}", e.getMessage(), e);
         // null-safe
@@ -50,7 +50,7 @@ public class MatchStatBarsCardListDataSource extends AbstractLeagueCardListDataS
     for (final Map<String, String> s : matchService.getMatchStatRows(getParam("match", ""))) {
       try {
         cards.add(new SyntheticStatBarCard(s.get("label"), s.get("h"), s.get("a"),
-            s.get("hPct"), s.get("aPct"), this, "stat", "stat-" + i)
+            s.get("hPct"), s.get("aPct"), this, "card", "stat-" + i)
             .withColors(s.get("homeColor"), s.get("awayColor")));
         i++;
       } catch (final Exception e) {

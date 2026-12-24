@@ -43,7 +43,7 @@ public class MatchHeaderCardListDataSource extends AbstractLeagueCardListDataSou
     try {
       cards.add(new SyntheticMatchHeaderCard(header.get("homeSlug"), header.get("homeName"),
           header.get("awaySlug"), header.get("awayName"), header.get("score"), header.get("meta"),
-          header.get("base"), this, "matchHeader", "match-header")
+          header.get("base"), this, "card", "match-header")
           .withReportHref(header.get("reportHref")));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
