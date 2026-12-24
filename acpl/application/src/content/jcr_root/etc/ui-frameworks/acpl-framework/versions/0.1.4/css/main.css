@@ -194,7 +194,6 @@
 .people-table td:first-child { font-weight: 700; color: #6c757d; }
 .people-table td:nth-child(3) { font-weight: 600; white-space: nowrap; }
 .people-table td img { width: 34px; height: 34px; max-width: none; border-radius: 50%; object-fit: cover; border: 1px solid rgba(0,0,0,.1); }
-.people-table p.tag-badge { display: inline-block; }
 
 .bold-last-column td:last-child { font-weight: 700; }
 
@@ -331,9 +330,17 @@
 .banner-header-line strong { color: #ffc107; }
 .banner-header-line p + strong::before { content: "\2014\00a0"; color: rgba(255,255,255,.65); font-weight: 400; }
 
+/* ---- card list: small cards share the full row ---- */
+@media (min-width: 992px) { .fill-row > .col { flex: 1 0 auto; } }
+
 /* ---- card: figure ---- */
 .figure-value { margin: 0; font-size: 2rem; font-weight: 900; line-height: 1; color: var(--acpl-navy); }
 .figure-label { margin: .2rem 0 0; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6c757d; }
+
+/* ---- card: profile ---- */
+.profile-header-img { width: 100%; max-width: 320px; }
+.profile-header-title { font-weight: 900; }
+.profile-header-badges p { margin: 0; }
 
 /* ---- card: image on top, featured ---- */
 .image-card { transition: box-shadow .2s; }
@@ -361,6 +368,7 @@ p.tag-badge {
   border: 1px solid var(--bs-border-color);
   border-radius: var(--bs-border-radius);
 }
+td p.tag-badge { display: inline-block; }
 
 /* ---- footer ---- */
 .acpl-footer {

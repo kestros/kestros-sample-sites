@@ -100,6 +100,24 @@ public class TeamPageElementsTest {
   }
 
   @Test
+  public void testPlayerHeaderIsABasicCard() throws Exception {
+    final SyntheticPlayerHeaderCard card = new SyntheticPlayerHeaderCard("Mateo Reyes",
+        "Riverside Town", SITE + "/teams/riverside.html", "#10", "CAM", "Age 26", "/p1.svg", SITE,
+        dataSource, "card", "player-header");
+
+    assertEquals("chosen", card.getLayout());
+    assertEquals("Mateo Reyes", card.getTitleElement().getHeadingText());
+    assertEquals("Age 26", card.getDescription());
+    assertEquals("/p1.svg", card.getImageElement().getImagePath());
+    assertNull("the portrait is on its own page already", card.getImageElement().getHref());
+    assertEquals("Riverside Town",
+        card.getButtonGroupElement().getButtonsElements().get(0).getText());
+    assertEquals(SITE + "/teams/riverside.html",
+        card.getButtonGroupElement().getButtonsElements().get(0).getHref());
+    assertEquals(List.of("#10", "CAM"), texts(card.getChildElements()));
+  }
+
+  @Test
   public void testPortraitAndPositionCells() throws Exception {
     final KestrosImage portrait = (KestrosImage) LeagueTableCells.image("/p1.svg", "Mateo Reyes",
         SITE + "/players/mateo-reyes.html", dataSource, "c").getCellContentElements().get(0);
