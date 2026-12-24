@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="kes:Page">
+    <jcr:content
+            jcr:primaryType="nt:unstructured"
+            jcr:title="Results: Matchweeks 6 to 11"
+            kes:template="/libs/kestros/commons/base-page-template"
+            kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
+            sling:resourceType="kestros/commons/components/kestros-base-page">
+        <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
+        <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+            <page-header layout="band" variations="[bg-primary,text-white,py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                <breadcrumbs jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/navigation/breadcrumbs"/>
+                <heading headingText="Results: Matchweeks 6 to 11" headingType="h1" variations="[h3,fw-bold,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+            </page-header>
+            <content variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                <match-filter jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-filter"/>
+                <heading-11 headingText="Matchweek 11" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                <matchweek-11 layout="panel" variations="[mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <table kes:datasource="results" matchweek="11" rowDetail="full" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" imageVariations="[crest-md]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                </matchweek-11>
+                <heading-10 headingText="Matchweek 10" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                <matchweek-10 layout="panel" variations="[mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <table kes:datasource="results" matchweek="10" rowDetail="full" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" imageVariations="[crest-md]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                </matchweek-10>
+                <heading-9 headingText="Matchweek 9" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                <matchweek-9 layout="panel" variations="[mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <table kes:datasource="results" matchweek="9" rowDetail="full" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" imageVariations="[crest-md]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                </matchweek-9>
+                <heading-8 headingText="Matchweek 8" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                <matchweek-8 layout="panel" variations="[mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <table kes:datasource="results" matchweek="8" rowDetail="full" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" imageVariations="[crest-md]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                </matchweek-8>
+                <heading-7 headingText="Matchweek 7" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                <matchweek-7 layout="panel" variations="[mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <table kes:datasource="results" matchweek="7" rowDetail="full" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" imageVariations="[crest-md]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                </matchweek-7>
+                <heading-6 headingText="Matchweek 6" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                <matchweek-6 layout="panel" variations="[mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <table kes:datasource="results" matchweek="6" rowDetail="full" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" imageVariations="[crest-md]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                </matchweek-6>
+                <newer-results href="/content/sites/acpl-p4-bootstrap-versions/results.html" text="← Newer results" variations="[btn-outline-primary,btn-sm,me-2]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
+                <earlier-results href="/content/sites/acpl-p4-bootstrap-versions/results/matchweeks-1-5.html" text="Earlier results →" variations="[btn-outline-primary,btn-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
+            </content>
+        </main>
+        <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
+    </jcr:content>
+</jcr:root>

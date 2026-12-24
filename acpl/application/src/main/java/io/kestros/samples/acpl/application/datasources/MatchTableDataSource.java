@@ -6,6 +6,7 @@ import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
+import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.samples.acpl.api.services.ScheduleService;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,21 +40,51 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
     return "fixtures".equals(DataSourceSettings.get(getResource(), "mode", "results"));
   }
 
+  /** Whether the author picked the Full rows, with records, dates and a preview button. */
+  private boolean isFull() {
+    return "full".equals(getResource().getValueMap().get("rowDetail", "short"));
+  }
+
   /**
    * Column headings of a match table.
    *
    * @param fixtures whether the table shows fixtures rather than results
-   * @return the three headings
+   * @param full whether the rows are the full ones
+   * @return the headings
    */
-  static String[] headingsFor(final boolean fixtures) {
+  static String[] headingsFor(final boolean fixtures, final boolean full) {
+    if (fixtures && full) {
+      return new String[] {"Home", "", "Away", "Kick-off", "Preview"};
+    }
     return new String[] {"Home", fixtures ? "Kick-off" : "Score", "Away"};
+  }
+
+  /**
+   * Matches of one matchweek.
+   *
+   * @param weeks matchweek groups, each with a "matchweek" title and its "matches"
+   * @param matchweek number of the matchweek, or blank for the first group: the newest results or
+   *     the next fixtures
+   * @return the matches; empty when there is no such matchweek
+   */
+  @SuppressWarnings("unchecked")
+  @Nonnull
+  static List<Map<String, String>> matchesOf(@Nonnull final List<Map<String, Object>> weeks,
+      @Nonnull final String matchweek) {
+    for (final Map<String, Object> week : weeks) {
+      if (matchweek.isBlank()
+          || ("Matchweek " + matchweek.trim()).equals(week.get("matchweek"))) {
+        return (List<Map<String, String>>) week.get("matches");
+      }
+    }
+    return new ArrayList<>();
   }
 
   @Nonnull
   @Override
   public List<KestrosTableHeader> getHeaderElements() {
     final List<KestrosTableHeader> headers = new ArrayList<>();
-    final String[] headings = headingsFor(isFixtures());
+    final String[] headings = headingsFor(isFixtures(), isFull());
     for (int i = 0; i < headings.length; i++) {
       try {
         headers.add(new SyntheticTableHeader(headings[i], this, "tableHeader", "h-" + i));
@@ -72,29 +103,71 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
       return rows;
     }
     final boolean fixtures = isFixtures();
-    final int limit = getResource().getValueMap().get("limit", 0);
-    final String path = getResource().getPath();
-    final List<Map<String, String>> matches = fixtures
-        ? scheduleService.getUpcomingFixtureRows(path, limit)
-        : scheduleService.getRecentResultRows(path, limit);
-    final String clubLabel = fixtures ? "Name" : "Code";
+    final boolean full = isFull();
     int i = 0;
-    for (final Map<String, String> m : matches) {
+    for (final Map<String, String> m : matches(fixtures, full)) {
       try {
-        final List<KestrosTableCell> cells = new ArrayList<>();
-        cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel),
-            m.get("base"), false, this, "c-" + i + "-0"));
-        cells.add(LeagueTableCells.link(fixtures ? "vs" : m.get("mid"), m.get("href"),
-            fixtures ? m.get("time") : null, this, "c-" + i + "-1"));
-        cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel),
-            m.get("base"), !fixtures, this, "c-" + i + "-2"));
-        rows.add(new SyntheticTableRow(cells, this, "tableRow", "r-" + i));
+        rows.add(new SyntheticTableRow(full ? fullCells(m, fixtures, i) : shortCells(m, fixtures, i),
+            this, "tableRow", "r-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("match skipped: {}", e.getMessage(), e);
       }
     }
     return rows;
+  }
+
+  @Nonnull
+  private List<Map<String, String>> matches(final boolean fixtures, final boolean full) {
+    final int limit = getResource().getValueMap().get("limit", 0);
+    final String matchweek = getResource().getValueMap().get("matchweek", "");
+    final String path = getResource().getPath();
+    if (!full && matchweek.isBlank()) {
+      return fixtures ? scheduleService.getUpcomingFixtureRows(path, limit)
+          : scheduleService.getRecentResultRows(path, limit);
+    }
+    final List<Map<String, String>> matches = matchesOf(
+        fixtures ? scheduleService.getFixturesByMatchweek(path)
+            : scheduleService.getResultsByMatchweek(path), matchweek);
+    return limit > 0 && limit < matches.size() ? matches.subList(0, limit) : matches;
+  }
+
+  @Nonnull
+  private List<KestrosTableCell> shortCells(@Nonnull final Map<String, String> m,
+      final boolean fixtures, final int row) throws ComponentConfigurationException {
+    final String clubLabel = fixtures ? "Name" : "Code";
+    final List<KestrosTableCell> cells = new ArrayList<>();
+    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("base"),
+        false, this, "c-" + row + "-0"));
+    cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"),
+        fixtures ? m.get("time") : null, this, "c-" + row + "-1"));
+    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("base"),
+        !fixtures, this, "c-" + row + "-2"));
+    return cells;
+  }
+
+  @Nonnull
+  private List<KestrosTableCell> fullCells(@Nonnull final Map<String, String> m,
+      final boolean fixtures, final int row) throws ComponentConfigurationException {
+    final List<KestrosTableCell> cells = new ArrayList<>();
+    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("homeName"), m.get("homeRecord"),
+        m.get("base"), false, this, "c-" + row + "-0"));
+    cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"), m.get("date"), this,
+        "c-" + row + "-1"));
+    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("awayName"), m.get("awayRecord"),
+        m.get("base"), true, this, "c-" + row + "-2"));
+    if (fixtures) {
+      cells.add(LeagueTableCells.lines(m.get("time"), "KO", this, "c-" + row + "-3"));
+      cells.add(LeagueTableCells.button("Preview", m.get("href"),
+          "Preview " + m.get("homeName") + " v " + m.get("awayName"), this, "c-" + row + "-4"));
+    }
+    return cells;
+  }
+
+  /** The score, under either name the schedule service gives it. */
+  @Nonnull
+  private static String score(@Nonnull final Map<String, String> m) {
+    return m.containsKey("mid") ? m.get("mid") : m.get("score");
   }
 
   @Nonnull

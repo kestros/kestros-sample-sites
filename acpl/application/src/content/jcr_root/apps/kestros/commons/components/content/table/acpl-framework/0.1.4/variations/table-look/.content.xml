@@ -41,6 +41,10 @@
              jcr:title="Large middle"
              jcr:description="With Two sides: the middle column in large bold figures."
              inline="true"/>
+    <wide-rows jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Wide rows"
+             jcr:description="With Two sides: for a full-width table, with room for more columns after the right side."
+             inline="true"/>
     <bold-last-column jcr:primaryType="kes:ComponentVariation"
              jcr:title="Bold last column"
              jcr:description="Last column in bold."

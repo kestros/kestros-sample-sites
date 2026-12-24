@@ -17,6 +17,7 @@ import io.kestros.cms.componenttypes.api.services.ComponentVariationRetrievalSer
 import io.kestros.cms.uiframeworks.api.models.UiFramework;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
@@ -89,9 +90,58 @@ public class LeagueTableCellsTest {
   @Test
   public void testMatchTableHeadings() {
     assertArrayEquals(new String[] {"Home", "Kick-off", "Away"},
-        MatchTableDataSource.headingsFor(true));
+        MatchTableDataSource.headingsFor(true, false));
     assertArrayEquals(new String[] {"Home", "Score", "Away"},
-        MatchTableDataSource.headingsFor(false));
+        MatchTableDataSource.headingsFor(false, false));
+    assertArrayEquals("full results keep the three columns", new String[] {"Home", "Score", "Away"},
+        MatchTableDataSource.headingsFor(false, true));
+    assertArrayEquals(new String[] {"Home", "", "Away", "Kick-off", "Preview"},
+        MatchTableDataSource.headingsFor(true, true));
+  }
+
+  @Test
+  public void testMatchesOfAMatchweek() {
+    final List<Map<String, String>> latest = List.of(Map.of("href", "/17"));
+    final List<Map<String, String>> older = List.of(Map.of("href", "/1"));
+    final List<Map<String, Object>> weeks = List.of(
+        Map.of("matchweek", "Matchweek 17", "matches", latest),
+        Map.of("matchweek", "Matchweek 1", "matches", older));
+
+    assertEquals("blank is the first group", latest, MatchTableDataSource.matchesOf(weeks, ""));
+    assertEquals("1 is not 17", older, MatchTableDataSource.matchesOf(weeks, " 1 "));
+    assertEquals(List.of(), MatchTableDataSource.matchesOf(weeks, "40"));
+    assertEquals(List.of(), MatchTableDataSource.matchesOf(List.of(), ""));
+  }
+
+  @Test
+  public void testClubCellPutsTheRecordBesideTheName() throws Exception {
+    final List<KestrosBasicComponentElement> home = LeagueTableCells.club("riverside",
+        "Riverside Town", "(10-2-5)", SITE, false, dataSource, "c").getCellContentElements();
+    assertEquals("Riverside Town", ((KestrosLink) home.get(1)).getText());
+    assertEquals("(10-2-5)", ((KestrosText) home.get(2)).getText());
+
+    final List<KestrosBasicComponentElement> away = LeagueTableCells.club("riverside",
+        "Riverside Town", "(10-2-5)", SITE, true, dataSource, "c").getCellContentElements();
+    assertEquals("(10-2-5)", ((KestrosText) away.get(0)).getText());
+    assertEquals("Riverside Town", ((KestrosLink) away.get(1)).getText());
+    assertEquals("Riverside Town crest", ((KestrosImage) away.get(2)).getAltText());
+
+    assertEquals("a blank record adds nothing", 2, LeagueTableCells.club("riverside",
+        "Riverside Town", "", SITE, false, dataSource, "c").getCellContentElements().size());
+  }
+
+  @Test
+  public void testLinesAndButtonCells() throws Exception {
+    final List<KestrosBasicComponentElement> lines =
+        LeagueTableCells.lines("14:00", "KO", dataSource, "c").getCellContentElements();
+    assertEquals("14:00", ((KestrosText) lines.get(0)).getText());
+    assertEquals("KO", ((KestrosText) lines.get(1)).getText());
+
+    final KestrosButton button = (KestrosButton) LeagueTableCells.button("Preview",
+        SITE + "/matches/1.html", "Preview A v B", dataSource, "c").getCellContentElements().get(0);
+    assertEquals("Preview", button.getText());
+    assertEquals(SITE + "/matches/1.html", button.getHref());
+    assertEquals("Preview A v B", button.getAriaLabel());
   }
 
   private SyntheticStoryCard story(final String category, final String byline) throws Exception {

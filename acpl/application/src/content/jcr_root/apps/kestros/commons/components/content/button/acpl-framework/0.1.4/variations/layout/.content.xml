@@ -9,6 +9,10 @@
          jcr:title="Medium space above"
          jcr:description="Adds a 1rem gap above."
          inline="true"/>
+    <me-2 jcr:primaryType="kes:ComponentVariation"
+         jcr:title="Small space to the right"
+         jcr:description="Keeps the button apart from the one after it."
+         inline="true"/>
     <w-100 jcr:primaryType="kes:ComponentVariation"
           jcr:title="Full width"
           jcr:description="Stretches to the full width available."
