@@ -76,10 +76,9 @@ public class LeagueLeadersTableDataSource extends BaseContainerSlingModelDataSou
         final List<KestrosTableCell> cells = Arrays.asList(
             new SyntheticTableCell(String.valueOf(i + 1), this, "tableCell", "c-" + i + "-0")
                 .asNumeric(),
-            new SyntheticRichCell(p.get("name"), "link", p.get("href"), "", p.get("name"),
-                p.get("base"), this, "tableCell", "c-" + i + "-1"),
-            new SyntheticClubCell(p.get("clubSlug"), p.get("club"), "club-link", p.get("base"),
-                this, "tableCell", "c-" + i + "-2"),
+            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-1"),
+            LeagueTableCells.club(p.get("clubSlug"), p.get("club"), p.get("base"), false, this,
+                "c-" + i + "-2"),
             new SyntheticTableCell(p.get("value"), this, "tableCell", "c-" + i + "-3")
                 .asNumeric());
         rows.add(new SyntheticTableRow(cells, this, "tableRow", "r-" + i));
