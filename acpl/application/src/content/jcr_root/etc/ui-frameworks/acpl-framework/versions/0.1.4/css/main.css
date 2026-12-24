@@ -123,7 +123,7 @@
 .club-link:hover { color: inherit; text-decoration: underline; }
 
 /* ---- panel: a titled box, as tall as the ones beside it ---- */
-.card.panel { overflow: hidden; }
+.card.panel { overflow: hidden; container-type: inline-size; }
 .panel-header {
   background-color: var(--acpl-navy);
   color: #fff;
@@ -166,7 +166,7 @@
 .headings-hidden th { padding: 0; border: 0; font-size: 0; line-height: 0; }
 
 /* Two sides: left side, a small middle, right side. */
-.two-sides { --bs-table-bg: #fff; --bs-border-color: var(--acpl-border); table-layout: fixed; }
+.two-sides { --bs-table-bg: #fff; --bs-border-color: var(--acpl-border); table-layout: fixed; overflow-wrap: normal; }
 .two-sides td { padding: .85rem .75rem; vertical-align: middle; font-weight: 600; font-size: .9rem; }
 /* The name wraps beside its crest, never under it. */
 .two-sides td a:has(img) + a,
@@ -187,6 +187,30 @@
 .two-sides tr:last-child td { border-bottom: 0; }
 .large-middle tr > :nth-child(2) { width: 5.5rem; }
 .large-middle td:nth-child(2) { font-size: 1.4rem; font-weight: 900; line-height: 1; color: var(--acpl-navy); }
+/* In a narrow panel the crest goes above the name, so a name breaks between words only. Short
+   names (large middle) stay beside their crest for longer. */
+@container (max-width: 25rem) {
+  .two-sides:not(.large-middle) td a:has(img) + a,
+  .two-sides:not(.large-middle) td a:has(+ a > img) { display: block; max-width: none; margin: .25rem 0 0; }
+}
+@container (max-width: 20rem) {
+  .two-sides td { padding: .75rem .5rem; font-size: .8rem; }
+  .two-sides:not(.large-middle) td { font-size: .74rem; }
+}
+@container (max-width: 17rem) {
+  .two-sides td,
+  .two-sides:not(.large-middle) td,
+  .two-sides td:first-child,
+  .two-sides td:last-child { padding: .6rem .2rem; font-size: .66rem; }
+  .two-sides td a:has(img) + a,
+  .two-sides td a:has(+ a > img) { display: block; max-width: none; margin: .25rem 0; }
+  .two-sides td a + a:has(img) { margin-left: 0; }
+  .two-sides tr > :nth-child(2) { width: 2.1rem; }
+  .two-sides tr > td:nth-child(2) { padding-left: 0; padding-right: 0; }
+  .two-sides td:nth-child(2) p { font-size: .62rem; }
+  .large-middle tr > :nth-child(2) { width: 4.5rem; }
+  .large-middle td:nth-child(2) { font-size: 1.15rem; }
+}
 
 /* ---- card: hero ---- */
 .hero-wrap {
