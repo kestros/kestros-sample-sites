@@ -29,18 +29,18 @@
             <title-strip layout="plain" variations="[acpl-title-strip]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <title text="Atlantic Coast Premier League — Matchweek 18 — Sat 14 Feb" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
             </title-strip>
-            <hero kes:datasource="hero-story" layout="stacked" cardLayout="hero" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+            <hero kes:datasource="hero-story" story="featured" layout="stacked" cardLayout="hero" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
             <dashboard variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <grid layout="33-33-33" variations="[g-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <panel layout="panel" variations="[h-100]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                             <panel-header layout="panel-header" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <panel-heading headingText="Upcoming Fixtures" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                                <panel-link href="/content/sites/acpl-p4-bootstrap-versions/schedule.html" text="All →" variations="[text-white,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
+                                <panel-link href="/content/sites/acpl-p4-bootstrap-versions/schedule.html" text="All →" variations="[small,text-decoration-none,text-white]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </panel-header>
                             <table kes:datasource="fixtures" limit="3" clubs="all" rowDetail="short" layout="no-headings" variations="[two-sides,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             <panel-footer layout="panel-footer" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                <footer-link href="/content/sites/acpl-p4-bootstrap-versions/schedule.html" text="Matchweek 18 →" variations="[text-muted,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
+                                <footer-link href="/content/sites/acpl-p4-bootstrap-versions/schedule.html" text="Matchweek 18 →" variations="[small,text-muted,text-decoration-none]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </panel-footer>
                         </panel>
                     </column-1>
@@ -48,11 +48,11 @@
                         <panel layout="panel" variations="[h-100]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                             <panel-header layout="panel-header" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <panel-heading headingText="Top of the Table" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                                <panel-link href="/content/sites/acpl-p4-bootstrap-versions/standings.html" text="Full table →" variations="[text-white,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
+                                <panel-link href="/content/sites/acpl-p4-bootstrap-versions/standings.html" text="Full table →" variations="[small,text-decoration-none,text-white]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </panel-header>
-                            <table kes:datasource="standings" limit="5" clubs="all" columns="mini" clubDisplay="rich-code" variations="[table-sm,bold-last-column,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="standings" limit="5" clubs="all" columns="mini" clubDisplay="rich-code" variations="[bold-last-column,table-sm,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             <panel-footer layout="panel-footer" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                <footer-link href="/content/sites/acpl-p4-bootstrap-versions/standings.html" text="View full standings →" variations="[text-muted,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
+                                <footer-link href="/content/sites/acpl-p4-bootstrap-versions/standings.html" text="View full standings →" variations="[small,text-muted,text-decoration-none]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </panel-footer>
                         </panel>
                     </column-2>
@@ -60,11 +60,11 @@
                         <panel layout="panel" variations="[h-100]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                             <panel-header layout="panel-header" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <panel-heading headingText="Recent Results" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                                <panel-link href="/content/sites/acpl-p4-bootstrap-versions/results.html" text="All →" variations="[text-white,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
+                                <panel-link href="/content/sites/acpl-p4-bootstrap-versions/results.html" text="All →" variations="[small,text-decoration-none,text-white]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </panel-header>
-                            <table kes:datasource="results" limit="3" clubs="all" rowDetail="short" layout="no-headings" variations="[two-sides,large-middle,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="results" limit="3" clubs="all" rowDetail="short" layout="no-headings" variations="[large-middle,two-sides,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             <panel-footer layout="panel-footer" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                <footer-link href="/content/sites/acpl-p4-bootstrap-versions/results.html" text="Matchweek 17 results →" variations="[text-muted,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
+                                <footer-link href="/content/sites/acpl-p4-bootstrap-versions/results.html" text="Matchweek 17 results →" variations="[small,text-muted,text-decoration-none]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </panel-footer>
                         </panel>
                     </column-3>
@@ -74,7 +74,7 @@
                 <stories-heading headingText="Latest Stories" headingType="h2" variations="[section-heading,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                 <latest kes:datasource="stories" limit="3" cardLayout="image-card" headingType="h3" variations="[g-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 <more layout="plain" variations="[text-center,mt-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                    <all-stories href="/content/sites/acpl-p4-bootstrap-versions/stories.html" text="All stories →" variations="[btn-outline-primary,btn-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
+                    <all-stories href="/content/sites/acpl-p4-bootstrap-versions/stories.html" text="All stories →" variations="[btn-sm,btn-outline-primary]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
                 </more>
             </stories>
         </main>
