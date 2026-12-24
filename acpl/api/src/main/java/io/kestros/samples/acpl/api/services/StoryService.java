@@ -15,6 +15,9 @@ public interface StoryService {
   /** The featured story (falls back to the first story). Same keys as story cards; empty if none. */
   Map<String, String> getFeaturedStoryCard(String contextPath);
 
+  /** The story with this slug. Same keys as story cards; empty if there is no such story. */
+  Map<String, String> getStoryCard(String storySlug, String contextPath);
+
   /** Stories related to {@code storySlug} (shared club, else other recent stories). Same keys. */
   List<Map<String, String>> getRelatedStoryCards(String storySlug, String contextPath, int limit);
 }

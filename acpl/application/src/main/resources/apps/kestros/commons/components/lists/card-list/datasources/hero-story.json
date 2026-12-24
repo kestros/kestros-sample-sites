@@ -3,5 +3,32 @@
   "jcr:title": "ACPL Hero Story",
   "group": "ACPL",
   "classPath": "io.kestros.samples.acpl.application.datasources.HeroStoryCardListDataSource",
-  "container": true
+  "container": true,
+  "edit": {
+    "jcr:primaryType": "nt:unstructured",
+    "sling:resourceType": "kestros/cms2/dialog",
+    "content": {
+      "jcr:primaryType": "nt:unstructured",
+      "story": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/selectfield",
+        "label": "Story",
+        "name": "story",
+        "options": {
+          "jcr:primaryType": "nt:unstructured",
+          "featured": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Featured story",
+            "value": "featured",
+            "selected": true
+          },
+          "page": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "This page's story",
+            "value": "page"
+          }
+        }
+      }
+    }
+  }
 }

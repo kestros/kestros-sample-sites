@@ -58,4 +58,18 @@ public class HomePageRowsTest {
     assertTrue(storyService.getStoryCards(CONTEXT_PATH, 0).stream()
         .anyMatch(card -> card.get("matchHref").isEmpty()));
   }
+
+  @Test
+  public void testAStoryIsFoundByItsSlug() {
+    final Map<String, String> story =
+        storyService.getStoryCard("mw17-westmoreland-highland", CONTEXT_PATH);
+    assertEquals("Westmoreland Athletic cruise past Highland Park in Matchweek 17",
+        story.get("headline"));
+    assertEquals(SITE + "/matches/1362.html", story.get("matchHref"));
+  }
+
+  @Test
+  public void testAnUnknownSlugHasNoStory() {
+    assertTrue(storyService.getStoryCard("no-such-story", CONTEXT_PATH).isEmpty());
+  }
 }

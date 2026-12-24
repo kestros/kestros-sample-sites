@@ -262,7 +262,8 @@ for slug,p in allplayers.items():
 stories=[]
 _auth_pool=["Sasha Quinn","Matt Crain","Jordan Park","Dana Lo","Priya Nair","Tom Beckett","Rita Okafor"]
 def _auth(seed): return random.Random(seed).choice(_auth_pool)
-def _img(i): return "story-%d.jpg"%((i%3)+1)
+_img_no=iter(range(1,12))  # story-1.jpg to story-11.jpg, one photo per story
+def _img(): return "story-%d.jpg"%next(_img_no)
 _stand=cur['standings']  # sorted by position
 _scorers=sorted(players_full,key=lambda p:p['season']['goals'],reverse=True)
 _played=[m for m in cur['matches'] if m['played']]
@@ -312,7 +313,7 @@ for i,mw in enumerate(sorted(_by_mw)[-5:][::-1]):
     stories.append(dict(slug="mw%d-%s-%s"%(mw,win,los),category="Match Report",featured=False,
         headline="%s %s %s in Matchweek %d"%(clubname[win],verb,clubname[los],mw),
         dek=dek,
-        author=_auth(mw),date=m['date'],image=_img(i),matchId=m['id'],
+        author=_auth(mw),date=m['date'],image=_img(),matchId=m['id'],
         body=_report_body(m,win,los,ws,ls)))
 
 # Feature (hero) — the title race
@@ -339,7 +340,7 @@ _ts=_scorers[0]
 stories.append(dict(slug="feature-golden-boot",category="Feature",featured=False,
     headline="%s leads the Golden Boot race"%_ts['name'],
     dek="%s of %s tops the scoring charts with %d goals this season."%(_ts['name'],clubname[_ts['club']],_ts['season']['goals']),
-    author=_auth(102),date=_latest,image="story-2.jpg",
+    author=_auth(102),date=_latest,image=_img(),
     body=["%s has been the league's standout finisher, with %d goals in %d appearances leaving the %s man at the top of the charts."%(
               _ts['name'],_ts['season']['goals'],_ts['season']['apps'],clubname[_ts['club']]),
           "The chasing pack is close behind: %s (%d) and %s (%d) can each overhaul the leader with one hot streak."%(
@@ -352,7 +353,7 @@ _b=_stand[-3:]
 stories.append(dict(slug="analysis-relegation-battle",category="Analysis",featured=False,
     headline="The fight to beat the drop goes to the wire",
     dek="%s, %s and %s are locked in a scrap at the foot of the table."%(clubname[_b[0]['club']],clubname[_b[1]['club']],clubname[_b[2]['club']]),
-    author=_auth(103),date=_latest,image="story-3.jpg",
+    author=_auth(103),date=_latest,image=_img(),
     body=["Only %d points separate %s in tenth from %s at the foot of the table — the tightest bottom three the league has seen in years."%(
               _b[0]['pts']-_b[2]['pts'],clubname[_b[0]['club']],clubname[_b[2]['club']]),
           "%s's problem is at both ends: %d scored, %d conceded, and a goal difference of %s that could yet decide their fate on the final day."%(
@@ -375,7 +376,7 @@ for i,f in enumerate(_future[:3]):
             "Points at both ends of the table ride on %s against %s — expect %s to bring an edge. KO %s."%(
                 clubname[f['home']],clubname[f['away']],f['venue'],f['kickoff']),
         ][i%3],
-        author=_auth(200+i),date=(date.fromisoformat(f['date'])-timedelta(days=3)).isoformat(),image=_img(i),matchId=f['id'],
+        author=_auth(200+i),date=(date.fromisoformat(f['date'])-timedelta(days=3)).isoformat(),image=_img(),matchId=f['id'],
         body=[[
                   "%s welcome %s to %s in one of the standout fixtures of Matchweek %d, with kick-off at %s."%(
                       clubname[f['home']],clubname[f['away']],f['venue'],f['mw'],f['kickoff']),
@@ -393,7 +394,7 @@ _mgr=next(c['mgr'] for c in clubs if c['slug']==_l[0]['club'])
 stories.append(dict(slug="interview-%s-manager"%_l[0]['club'],category="Interview",featured=False,
     headline="“We take it one game at a time”: %s on the title run-in"%_mgr,
     dek="The %s manager reflects on a season that has the club dreaming of the trophy."%clubname[_l[0]['club']],
-    author=_auth(300),date=_latest,image="story-1.jpg",
+    author=_auth(300),date=_latest,image=_img(),
     body=["%s sat down with us to talk through the season so far and what comes next for %s."%(_mgr,clubname[_l[0]['club']]),
           "\u201cWe take it one game at a time — I know everybody says that, but the moment you look two fixtures ahead is the moment you drop points,\u201d the manager said.",
           "On the title race: \u201cThe table looks kind today, but %d games is a long time in this league. Our jobs are won on cold nights against sides fighting for their lives.\u201d"%(22-17),

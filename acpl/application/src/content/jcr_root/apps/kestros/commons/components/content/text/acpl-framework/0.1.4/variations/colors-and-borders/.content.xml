@@ -25,4 +25,8 @@
              jcr:title="Red key"
              jcr:description="A red box before the text, to explain a colour."
              inline="true"/>
+    <tag-badge jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Tag"
+               jcr:description="A small outlined label."
+               inline="true"/>
 </jcr:root>

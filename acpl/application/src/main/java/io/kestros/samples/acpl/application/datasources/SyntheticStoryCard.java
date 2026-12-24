@@ -49,22 +49,8 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
     this.cardDataSource = dataSource;
   }
 
-  private String layoutOverride;
-
   private String secondText;
   private String secondHref;
-
-  @Nonnull
-  @Override
-  public String getLayout() {
-    return layoutOverride != null ? layoutOverride : super.getLayout();
-  }
-
-  /** Composition override (story-lead / story-row on a list composed as one lead and rows). */
-  public SyntheticStoryCard withLayout(final String layout) {
-    this.layoutOverride = layout;
-    return this;
-  }
 
   /** Adds a second button; a blank target adds none. */
   public SyntheticStoryCard withSecondButton(@Nullable final String text,

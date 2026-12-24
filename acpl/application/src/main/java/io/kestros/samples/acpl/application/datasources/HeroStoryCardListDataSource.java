@@ -15,9 +15,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The featured story as the home-page hero. Thin adapter over
- * {@link StoryService#getFeaturedStoryCard}; one {@link SyntheticStoryCard}, with a second button to
- * the match the story is about when there is one. The list's card layout decides how it looks.
+ * One story as a hero: the featured one, or with {@code story="page"} the story of the page the list
+ * sits on. The featured story links to its page and, when it is about a match, to the match. A page's
+ * own story has no link, because it would point at the page being read. The list's card layout
+ * decides how it looks.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -35,13 +36,18 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
     if (storyService == null) {
       return cards;
     }
-    final Map<String, String> s = storyService.getFeaturedStoryCard(contextPath());
+    final boolean ownStory =
+        "page".equals(getResource().getValueMap().get("story", String.class));
+    final Map<String, String> s = ownStory
+        ? storyService.getStoryCard(currentStory(), contextPath())
+        : storyService.getFeaturedStoryCard(contextPath());
     if (s.isEmpty()) {
       return cards;
     }
     try {
       cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
-          s.get("href"), s.get("category"), s.get("byline"), this, "card", "story-hero")
+          ownStory ? "" : s.get("href"), s.get("category"), s.get("byline"), this, "card",
+          "story-hero")
           .withSecondButton("Full match stats", s.get("matchHref")));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);

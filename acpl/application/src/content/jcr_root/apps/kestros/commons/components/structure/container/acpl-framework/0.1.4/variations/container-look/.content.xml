@@ -13,4 +13,8 @@
                 jcr:title="League footer"
                 jcr:description="ACPL's footer colours and spacing."
                 inline="true"/>
+    <article jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Article"
+             jcr:description="Narrower, centred column with larger, looser paragraphs. For reading."
+             inline="true"/>
 </jcr:root>
