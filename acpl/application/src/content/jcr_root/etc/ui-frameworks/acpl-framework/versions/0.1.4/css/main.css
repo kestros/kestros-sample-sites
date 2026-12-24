@@ -116,14 +116,37 @@
   margin-bottom: 1rem;
 }
 
+/* ---- band: a full-width strip of colour, as in a page header ---- */
+.band .breadcrumb {
+  --bs-breadcrumb-divider-color: #adb5bd;
+  --bs-breadcrumb-item-active-color: #fff;
+  font-size: .82rem;
+  margin-bottom: .25rem;
+}
+.band .breadcrumb a { color: rgba(255,255,255,.7); }
+.band .breadcrumb a:hover { color: #fff; }
+
+/* ---- key: a box of colour before a text ---- */
+.key-green, .key-red { display: flex; align-items: center; gap: .4rem; font-size: .875em; margin-bottom: 0; }
+.key-green::before, .key-red::before { content: ""; flex: none; width: 12px; height: 20px; }
+.key-green::before { background: #1B6E3A; }
+.key-red::before { background: var(--acpl-crimson); }
+
 /* ---- links inside tables take the colour of the row until hovered ---- */
 .table td a,
 .club-link { color: inherit; text-decoration: none; }
 .table td a:hover,
 .club-link:hover { color: inherit; text-decoration: underline; }
 
-/* ---- panel: a titled box, as tall as the ones beside it ---- */
+/* ---- panel: a titled box. In a grid it is as tall as the ones beside it; stacked, as tall as its
+   content. ---- */
 .card.panel { overflow: hidden; container-type: inline-size; }
+.container > .card.panel { height: auto !important; }
+/* The match filter hides a matchweek; the panel's own display must not win over that. */
+.card.panel[hidden],
+.wide-rows tbody tr[hidden] { display: none !important; }
+/* A table wider than the panel scrolls inside it. */
+.card.panel:has(.league-table) { overflow-x: auto; }
 .panel-header {
   background-color: var(--acpl-navy);
   color: #fff;
@@ -159,6 +182,11 @@
 .league-qualify:where(.league-table *) { border-left: 4px solid #1B6E3A !important; }
 .league-relegation:where(.league-table *) { border-left: 4px solid var(--acpl-crimson) !important; }
 
+.league-table td:is(:first-child, :last-child) { font-weight: 700; }
+.league-table td:nth-child(2) { font-weight: 600; white-space: nowrap; }
+/* A crest that may shrink counts as no width, and the name then runs into the next column. */
+.league-table td img { max-width: none; }
+
 .bold-last-column td:last-child { font-weight: 700; }
 
 /* Headings kept for screen readers. The row stays in the table: taken out of the flow it leaves
@@ -187,6 +215,42 @@
 .two-sides tr:last-child td { border-bottom: 0; }
 .large-middle tr > :nth-child(2) { width: 5.5rem; }
 .large-middle td:nth-child(2) { font-size: 1.4rem; font-weight: 900; line-height: 1; color: var(--acpl-navy); }
+/* Wide rows: a full-width table of two sides. Records and dates fit, and so do extra columns. */
+.wide-rows td { padding: .85rem 1rem; font-size: 1rem; }
+.wide-rows td a:has(img) + a,
+.wide-rows td a:has(+ a > img) { display: inline; max-width: none; }
+.wide-rows td p { display: inline; margin: 0 .35rem; font-size: .875rem; color: #6c757d; }
+.wide-rows td:nth-child(2) p { display: block; margin: .25rem 0 0; }
+.wide-rows tr > :nth-child(2) { width: 8.5rem; }
+.wide-rows tr > :nth-child(4) { width: 5rem; }
+.wide-rows tr > :nth-child(5) { width: 7rem; }
+.wide-rows td:nth-child(4) { text-align: right; line-height: 1.2; }
+.wide-rows td:nth-child(4) p { display: block; margin: 0; font-weight: 400; font-size: .85rem; }
+.wide-rows td:nth-child(4) p + p { font-size: .72rem; color: #adb5bd; }
+.wide-rows td:nth-child(5) { text-align: right; }
+/* Narrow: the sides stack their parts, and the extra columns go on a line below. */
+@container (max-width: 44rem) {
+  .wide-rows,
+  .wide-rows tbody { display: block; }
+  .wide-rows tbody tr:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 1fr); background: #fff; border-bottom: 1px solid var(--acpl-border); }
+  .wide-rows tbody tr:last-child { border-bottom: 0; }
+  .wide-rows tbody tr > td:nth-child(n) { width: auto; border: 0; padding: .75rem .5rem; font-size: .85rem; text-align: center; }
+  .wide-rows td a:has(img),
+  .wide-rows td a:has(img) + a,
+  .wide-rows td a:has(+ a > img) { display: block; margin: 0; }
+  /* Both sides read crest, name, record. */
+  .wide-rows td:nth-child(3) { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; }
+  .wide-rows tbody tr > td:nth-child(4) { grid-column: 1 / 3; padding-top: 0; text-align: left; align-self: center; }
+  .wide-rows tbody tr > td:nth-child(5) { padding-top: 0; text-align: right; }
+  .wide-rows td:nth-child(odd) p { display: block; margin: .1rem 0; font-size: .75rem; }
+  .wide-rows td:nth-child(4) p { display: inline; margin-right: .25rem; }
+}
+@container (max-width: 22rem) {
+  .wide-rows tbody tr:not([hidden]) { grid-template-columns: minmax(0, 1fr) 6.25rem minmax(0, 1fr); }
+  .wide-rows tbody tr > td:nth-child(n) { padding: .6rem .2rem; font-size: .78rem; }
+  .wide-rows td:nth-child(2) p { font-size: .66rem; }
+}
+.wide-rows.large-middle tbody tr > td:nth-child(2) { font-size: 1.4rem; }
 /* In a narrow panel the crest goes above the name, so a name breaks between words only. Short
    names (large middle) stay beside their crest for longer. */
 @container (max-width: 25rem) {

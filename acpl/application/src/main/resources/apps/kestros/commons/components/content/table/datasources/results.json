@@ -10,12 +10,39 @@
     "sling:resourceType": "kestros/cms2/dialog",
     "content": {
       "jcr:primaryType": "nt:unstructured",
+      "matchweek": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/textfield",
+        "label": "Matchweek (blank = newest)",
+        "name": "matchweek",
+        "autofocus": false
+      },
       "limit": {
         "jcr:primaryType": "nt:unstructured",
         "sling:resourceType": "kestros/cms2/fields/general/textfield",
         "label": "Match limit (0 = all)",
         "name": "limit",
         "autofocus": false
+      },
+      "rowDetail": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/selectfield",
+        "label": "Row detail",
+        "name": "rowDetail",
+        "options": {
+          "jcr:primaryType": "nt:unstructured",
+          "short": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Short",
+            "value": "short",
+            "selected": true
+          },
+          "full": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Full",
+            "value": "full"
+          }
+        }
       }
     }
   }

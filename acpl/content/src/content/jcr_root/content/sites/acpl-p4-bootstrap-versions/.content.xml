@@ -8,6 +8,8 @@
             jcr:description="Atlantic Coast Premier League — bootstrap-classic sample site."
             jcr:primaryType="nt:unstructured"
             jcr:title="ACPL — P4 Bootstrap version walk"
+            displayTitle="Home"
+            metaTitle="ACPL — P4 Bootstrap version walk"
             kes:template="/libs/kestros/commons/base-site-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             publicationStrategy="kestros-single-instance"

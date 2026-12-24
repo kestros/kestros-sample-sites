@@ -4,6 +4,7 @@ import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.content.AnchorTarget;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.components.basic.core.content.button.KestrosButtonImpl;
 import io.kestros.cms.components.basic.core.content.image.KestrosImageImpl;
 import io.kestros.cms.components.basic.core.content.link.KestrosLinkImpl;
 import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
@@ -43,6 +44,28 @@ final class LeagueTableCells {
       @Nonnull final String siteRoot, final boolean crestLast,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
+    return club(slug, label, null, siteRoot, crestLast, dataSource, name);
+  }
+
+  /**
+   * A cell showing a club and its record: crest, name, record; or record, name, crest when the
+   * crest comes last.
+   *
+   * @param slug club slug; names the crest and the club page
+   * @param label the club's name or short code
+   * @param record the club's record, such as "(10-2-5)", or null for none
+   * @param siteRoot root of the site the club page is on
+   * @param crestLast whether the crest follows the name instead of leading it
+   * @param dataSource data source building the table
+   * @param name resource name of the cell
+   * @return the cell
+   * @throws ComponentConfigurationException the cell or one of its parts could not be built
+   */
+  @Nonnull
+  static SyntheticTableCell club(@Nonnull final String slug, @Nonnull final String label,
+      @Nullable final String record, @Nonnull final String siteRoot, final boolean crestLast,
+      @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
+      throws ComponentConfigurationException {
     final String href = siteRoot + "/teams/" + slug + ".html";
     final String crest =
         AcplAssetPaths.root(dataSource.getResource().getPath()) + "/crests/" + slug + ".svg";
@@ -50,6 +73,9 @@ final class LeagueTableCells {
     content.add(new KestrosImageImpl(crest, label + " crest", null, null, href, null, null,
         AnchorTarget.SAME_WINDOW, dataSource, "image", "imageElement", null));
     content.add(crestLast ? 0 : 1, link(label, href, dataSource));
+    if (record != null && !record.isEmpty()) {
+      content.add(crestLast ? 0 : 2, text(record, dataSource, "recordElement"));
+    }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
@@ -71,9 +97,57 @@ final class LeagueTableCells {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
     content.add(link(text, href, dataSource));
     if (detail != null && !detail.isEmpty()) {
-      content.add(new KestrosTextImpl(detail, dataSource, "text", "textElement"));
+      content.add(text(detail, dataSource, "textElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
+  }
+
+  /**
+   * A cell showing one line of text with a smaller line under it.
+   *
+   * @param text first line
+   * @param detail second line
+   * @param dataSource data source building the table
+   * @param name resource name of the cell
+   * @return the cell
+   * @throws ComponentConfigurationException the cell or one of its parts could not be built
+   */
+  @Nonnull
+  static SyntheticTableCell lines(@Nonnull final String text, @Nonnull final String detail,
+      @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
+      throws ComponentConfigurationException {
+    final List<KestrosBasicComponentElement> content = new ArrayList<>();
+    content.add(text(text, dataSource, "textElement"));
+    content.add(text(detail, dataSource, "detailElement"));
+    return new SyntheticTableCell("", content, dataSource, "tableCell", name);
+  }
+
+  /**
+   * A cell showing one button.
+   *
+   * @param text button text
+   * @param href button target
+   * @param ariaLabel what the button leads to, for a screen reader
+   * @param dataSource data source building the table
+   * @param name resource name of the cell
+   * @return the cell
+   * @throws ComponentConfigurationException the cell or one of its parts could not be built
+   */
+  @Nonnull
+  static SyntheticTableCell button(@Nonnull final String text, @Nonnull final String href,
+      @Nonnull final String ariaLabel, @Nonnull final BaseSlingModelDataSource dataSource,
+      @Nonnull final String name) throws ComponentConfigurationException {
+    final List<KestrosBasicComponentElement> content = new ArrayList<>();
+    content.add(new KestrosButtonImpl(text, href, null, AnchorTarget.SAME_WINDOW, null, ariaLabel,
+        null, null, false, dataSource, "button", "buttonElement"));
+    return new SyntheticTableCell("", content, dataSource, "tableCell", name);
+  }
+
+  @Nonnull
+  private static KestrosTextImpl text(@Nonnull final String text,
+      @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
+      throws ComponentConfigurationException {
+    return new KestrosTextImpl(text, dataSource, "text", name);
   }
 
   @Nonnull
