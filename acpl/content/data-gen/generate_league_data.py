@@ -323,6 +323,7 @@ stories.append(dict(slug="feature-title-race",category="Feature",featured=True,
     dek="%s lead the way on %d points, but %s and %s are refusing to let the title race settle."%(
         clubname[_l[0]['club']],_l[0]['pts'],clubname[_l[1]['club']],clubname[_l[2]['club']]),
     author=_auth(101),date=_latest,image="story-1.jpg",
+    matchId=max((_m for _m in _played if _l[0]['club'] in (_m['home'],_m['away'])),key=lambda _m:_m['date'])['id'],
     body=["With the business end of the season in view, %s sit top of the Atlantic Coast Premier League on %d points from %d games — a record of %d wins, %d draws and just %d defeat%s."%(
               clubname[_l[0]['club']],_l[0]['pts'],_l[0]['p'],_l[0]['w'],_l[0]['d'],_l[0]['l'],'' if _l[0]['l']==1 else 's'),
           "Behind them, %s (%d pts) and %s (%d pts) are refusing to blink, while %s's goal difference of %s is the division's best by some distance."%(

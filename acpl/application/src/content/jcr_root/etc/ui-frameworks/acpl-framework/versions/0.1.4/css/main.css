@@ -1,0 +1,262 @@
+/* ACPL Framework 0.1.4: the Bootstrap Classic design on top of Bootstrap.
+ * Class names say what a part looks like, not which data it holds, so a view works with any data
+ * source of its component. */
+
+:root {
+  /* ---- palette ---- */
+  --bs-primary:          #0B1E3F;
+  --bs-primary-rgb:      11, 30, 63;
+  --bs-secondary:        #C8102E;
+  --bs-secondary-rgb:    200, 16, 46;
+  --bs-success:          #1B6E3A;
+  --bs-success-rgb:      27, 110, 58;
+  --bs-danger:           #C8102E;
+  --bs-danger-rgb:       200, 16, 46;
+
+  /* ---- accent tokens ---- */
+  --acpl-navy:           #0B1E3F;
+  --acpl-crimson:        #C8102E;
+  --acpl-gold:           #D4AF37;
+  --acpl-light-bg:       #F4F6FA;
+  --acpl-border:         #D1D9E6;
+
+  /* ---- type ---- */
+  --bs-font-sans-serif:  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-body-color:       #1A1A2E;
+  --bs-body-bg:          #F4F6FA;
+
+  /* ---- buttons ---- */
+  --bs-btn-border-radius: 2px;
+
+  /* ---- card ---- */
+  --bs-card-border-color: var(--acpl-border);
+  --bs-card-border-radius: 2px;
+}
+
+/* ---- primary button / badge override ---- */
+.btn-primary {
+  --bs-btn-bg:           var(--acpl-navy);
+  --bs-btn-border-color: var(--acpl-navy);
+  --bs-btn-hover-bg:     #162d5a;
+  --bs-btn-hover-border-color: #162d5a;
+  --bs-btn-active-bg:    #0a1830;
+}
+.btn-secondary {
+  --bs-btn-bg:           var(--acpl-crimson);
+  --bs-btn-border-color: var(--acpl-crimson);
+  --bs-btn-color:        #fff;
+  --bs-btn-hover-bg:     #a60d26;
+  --bs-btn-hover-border-color: #a60d26;
+  --bs-btn-hover-color:  #fff;
+}
+.bg-primary   { background-color: var(--acpl-navy) !important; }
+.text-primary  { color: var(--acpl-navy) !important; }
+.border-primary{ border-color: var(--acpl-navy) !important; }
+
+/* ---- navbar ---- */
+.navbar-dark.acpl-navbar {
+  background-color: var(--acpl-navy) !important;
+  border-bottom: 3px solid var(--acpl-crimson);
+}
+.acpl-navbar .navbar-brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  color: #fff !important;
+}
+.acpl-navbar .nav-link {
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.8) !important;
+  padding-left: .75rem !important;
+  padding-right: .75rem !important;
+}
+.acpl-navbar .nav-link:hover,
+.acpl-navbar .nav-link.active { color: #fff !important; }
+
+/* ---- title strip ---- */
+.acpl-title-strip {
+  background-color: var(--acpl-crimson);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: .4rem 0;
+  text-align: center;
+}
+
+/* The text component renders a paragraph; its bottom margin has no place in these bars and cells. */
+.acpl-title-strip p,
+.panel-header p,
+.panel-footer p,
+.section-heading p,
+.hero-category p,
+.card-byline p,
+.table td p,
+.table th p { margin-bottom: 0; }
+
+/* ---- crests ---- */
+.crest-sm  { width: 24px;  height: 24px;  object-fit: contain; }
+.crest-md  { width: 32px;  height: 32px;  object-fit: contain; }
+.crest-xl  { width: 64px;  height: 64px;  object-fit: contain; }
+.crest-xxl { width: 96px;  height: 96px;  object-fit: contain; }
+
+/* ---- headings ---- */
+.section-heading {
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--acpl-crimson);
+  border-bottom: 2px solid var(--acpl-crimson);
+  padding-bottom: .25rem;
+  margin-bottom: 1rem;
+}
+
+/* ---- links inside tables take the colour of the row until hovered ---- */
+.table td a,
+.club-link { color: inherit; text-decoration: none; }
+.table td a:hover,
+.club-link:hover { color: inherit; text-decoration: underline; }
+
+/* ---- panel: a titled box, as tall as the ones beside it ---- */
+.card.panel { overflow: hidden; }
+.panel-header {
+  background-color: var(--acpl-navy);
+  color: #fff;
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .5rem .75rem;
+}
+.panel-header :is(h1, h2, h3, h4, h5, h6) { margin: 0; font: inherit; color: inherit; }
+.panel-footer { margin-top: auto; }
+
+/* ---- tables ---- */
+.table td img { vertical-align: middle; }
+.table td a:has(img) + a { margin-left: .5rem; }
+.table td a + a:has(img) { margin-left: .5rem; }
+
+.table-acpl { --bs-table-bg: #fff; }
+.table-acpl thead th {
+  background-color: var(--acpl-navy);
+  color: #fff;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-color: #162d5a;
+}
+.table-acpl th,
+.table-acpl td { text-align: center; vertical-align: middle; }
+.table-acpl :is(th, td):nth-child(2) { text-align: left; }
+
+/* League table (D-CMS-107): the data source marks its own rows and cells. */
+.league-qualify:where(.league-table *) { border-left: 4px solid #1B6E3A !important; }
+.league-relegation:where(.league-table *) { border-left: 4px solid var(--acpl-crimson) !important; }
+
+.bold-last-column td:last-child { font-weight: 700; }
+
+/* Two sides: left side, a small middle, right side. */
+.two-sides { --bs-table-bg: #fff; --bs-border-color: var(--acpl-border); table-layout: fixed; }
+.two-sides td { padding: .85rem 1rem; vertical-align: middle; font-weight: 600; }
+.two-sides td:nth-child(2) {
+  width: 5.5rem;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #aaa;
+}
+.two-sides td:nth-child(2) p { font-size: .72rem; font-weight: 400; color: #adb5bd; }
+.two-sides tr:last-child td { border-bottom: 0; }
+.large-middle td { font-size: .9rem; }
+.large-middle td:nth-child(2) { font-size: 1.4rem; font-weight: 900; line-height: 1; color: var(--acpl-navy); }
+
+/* ---- card: hero ---- */
+.hero-wrap {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--acpl-navy);
+}
+.hero-wrap .hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .45;
+}
+.hero-overlay { position: relative; z-index: 2; width: 100%; padding: 3rem 0 2.5rem; }
+.hero-category {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--acpl-gold);
+  margin-bottom: .5rem;
+}
+.hero-headline {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+}
+.hero-dek { font-size: 1.1rem; color: rgba(255,255,255,.85); margin-top: .6rem; max-width: 640px; }
+
+/* ---- card: image on top, featured ---- */
+.image-card { transition: box-shadow .2s; }
+.image-card:hover { box-shadow: 0 4px 16px rgba(11,30,63,.12) !important; }
+.image-card .card-img-top { height: 180px; object-fit: cover; }
+.image-card .section-heading { font-size: .65rem; }
+.image-card .card-title { font-size: .95rem; line-height: 1.3; }
+.featured-card-img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; }
+
+/* ---- footer ---- */
+.acpl-footer {
+  max-width: none;
+  background-color: #0d1117;
+  color: rgba(255,255,255,.7);
+  font-size: .82rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-top: 3px solid var(--acpl-crimson);
+}
+.acpl-footer p { margin-bottom: .25rem; }
+.acpl-footer a { color: rgba(255,255,255,.6); text-decoration: none; }
+.acpl-footer a:hover { color: #fff; text-decoration: underline; }
+.acpl-footer .footer-heading {
+  color: #fff;
+  font-weight: 700;
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+
+/* The footer area sits at the bottom of the window on short pages. */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+body > .component-inherited-content-area:has(.acpl-footer) { margin-top: auto; }
+
+/* A sticky navigation needs the page as its container, not the header area around it. */
+body > .component-inherited-content-area:has(> .sticky-top) { display: contents; }
+
+/* ---- keyboard focus ---- */
+a:focus-visible,
+button:focus-visible { outline: 3px solid var(--acpl-gold); outline-offset: 1px; }
+
+/* ---- phones ---- */
+@media (max-width: 576px) {
+  .hero-headline { font-size: 1.8rem; }
+  .two-sides td { padding: .75rem .6rem; font-size: .85rem; }
+}

@@ -24,9 +24,9 @@ import org.slf4j.LoggerFactory;
  * League standings table. Thin adapter over {@link StandingsService}; the node configures
  * {@code columns} (a preset: {@code full}, {@code compact} or {@code mini}) / {@code limit} /
  * {@code zones} / {@code clubDisplay}, the service supplies the data (rows, zone classification,
- * rich club-cell fields). Each column always carries its standard heading. The table marks its own
- * zone rows and club cells with fixed classes; how they look is the ACPL framework's League table
- * variation (D-CMS-107).
+ * club names). Each column always carries its standard heading. A club cell holds a basic image and
+ * link, see {@link LeagueTableCells}. The table marks its own zone rows with fixed classes; how they
+ * look is the ACPL framework's League table variation (D-CMS-107).
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
@@ -219,7 +219,7 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
     if (!clubDisplay.startsWith("rich")) {
       return cell(cell.get("label"), row, col);
     }
-    return new SyntheticClubCell(cell.get("slug"), cell.get("label"), cell.get("linkClass"),
-        cell.get("base"), this, "tableCell", "c-" + row + "-" + col);
+    return LeagueTableCells.club(cell.get("slug"), cell.get("label"), cell.get("base"), false, this,
+        "c-" + row + "-" + col);
   }
 }

@@ -33,6 +33,16 @@
             "jcr:primaryType": "nt:unstructured",
             "text": "Name with crest",
             "value": "rich-name"
+          },
+          "code": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Code",
+            "value": "code"
+          },
+          "rich-code": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Code with crest",
+            "value": "rich-code"
           }
         }
       },
