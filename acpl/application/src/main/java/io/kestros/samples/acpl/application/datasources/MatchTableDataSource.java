@@ -216,8 +216,8 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
         m.get("base"), true, this, "c-" + row + "-2"));
     if (fixtures) {
       cells.add(LeagueTableCells.lines(m.get("time"), "KO", this, "c-" + row + "-3"));
-      cells.add(LeagueTableCells.link("Preview", m.get("href"), null, this,
-          "c-" + row + "-4"));
+      cells.add(LeagueTableCells.labelledLink("Preview", m.get("href"),
+          "Preview " + m.get("homeName") + " v " + m.get("awayName"), this, "c-" + row + "-4"));
     }
     return cells;
   }

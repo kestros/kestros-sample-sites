@@ -169,10 +169,37 @@ final class LeagueTableCells {
     return new KestrosTextImpl(text, dataSource, "text", name);
   }
 
+  /**
+   * A cell showing one link whose text says too little on its own.
+   *
+   * @param text link text.
+   * @param href link target.
+   * @param ariaLabel what the link leads to, for a screen reader.
+   * @param dataSource table data source.
+   * @param name resource name of the cell.
+   * @return the cell.
+   * @throws ComponentConfigurationException when an element cannot be built.
+   */
+  @Nonnull
+  static SyntheticTableCell labelledLink(@Nonnull final String text, @Nonnull final String href,
+      @Nonnull final String ariaLabel, @Nonnull final BaseSlingModelDataSource dataSource,
+      @Nonnull final String name) throws ComponentConfigurationException {
+    final List<KestrosBasicComponentElement> content = new ArrayList<>();
+    content.add(linkElement(text, href, ariaLabel, dataSource));
+    return new SyntheticTableCell("", content, dataSource, "tableCell", name);
+  }
+
   @Nonnull
   private static KestrosLinkImpl link(@Nonnull final String text, @Nonnull final String href,
       @Nonnull final BaseSlingModelDataSource dataSource) throws ComponentConfigurationException {
-    return new KestrosLinkImpl(text, href, null, AnchorTarget.SAME_WINDOW, null, null, null, null,
-        dataSource, "link", "linkElement");
+    return linkElement(text, href, null, dataSource);
+  }
+
+  @Nonnull
+  private static KestrosLinkImpl linkElement(@Nonnull final String text,
+      @Nonnull final String href, @Nullable final String ariaLabel,
+      @Nonnull final BaseSlingModelDataSource dataSource) throws ComponentConfigurationException {
+    return new KestrosLinkImpl(text, href, null, AnchorTarget.SAME_WINDOW, null, ariaLabel, null,
+        null, dataSource, "link", "linkElement");
   }
 }

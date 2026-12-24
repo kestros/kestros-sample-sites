@@ -2,6 +2,7 @@ package io.kestros.samples.acpl.application.datasources;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -12,10 +13,12 @@ import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.content.KestrosLink;
 import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.models.ComponentVariation;
 import io.kestros.cms.componenttypes.api.services.ComponentUiFrameworkViewRetrievalService;
 import io.kestros.cms.componenttypes.api.services.ComponentVariationRetrievalService;
 import io.kestros.cms.uiframeworks.api.models.UiFramework;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -136,6 +139,34 @@ public class LeagueTableCellsTest {
         LeagueTableCells.lines("14:00", "KO", dataSource, "c").getCellContentElements();
     assertEquals("14:00", ((KestrosText) lines.get(0)).getText());
     assertEquals("KO", ((KestrosText) lines.get(1)).getText());
+  }
+
+  @Test
+  public void testMarkedRowGetsTheVariationTheSiteOffers() throws Exception {
+    final ComponentVariation top = mock(ComponentVariation.class);
+    when(top.getName()).thenReturn("league-qualify");
+    when(top.isInlineVariation()).thenReturn(true);
+    final ComponentVariation other = mock(ComponentVariation.class);
+    when(other.getName()).thenReturn("table-dark");
+    when(dataSource.getComponentVariationRetrievalService().getComponentVariations(any()))
+        .thenReturn(Arrays.asList(other, top));
+
+    assertEquals("league-qualify", row("league-qualify").getInlineVariations());
+    assertEquals("", row("booking-red").getInlineVariations());
+    assertEquals("", row(null).getInlineVariations());
+  }
+
+  @Test
+  public void testPreviewLinkSaysWhichMatch() throws Exception {
+    final KestrosLink link = (KestrosLink) LeagueTableCells.labelledLink("Preview",
+        SITE + "/matches/1.html", "Preview A v B", dataSource, "c").getCellContentElements().get(0);
+
+    assertEquals("Preview", link.getText());
+    assertEquals("Preview A v B", link.getAriaLabel());
+  }
+
+  private SyntheticTableRow row(final String mark) throws Exception {
+    return new SyntheticTableRow(new ArrayList<>(), dataSource, "tableRow", "r", mark);
   }
 
   private SyntheticStoryCard story(final String category, final String byline) throws Exception {

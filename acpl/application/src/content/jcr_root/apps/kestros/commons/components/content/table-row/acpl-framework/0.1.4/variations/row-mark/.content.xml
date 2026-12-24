@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Row mark"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}true">
+    <league-qualify jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Top places"
+             jcr:description="With Full league table: a green line at the start of the row."
+             inline="true"/>
+    <league-relegation jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Bottom places"
+             jcr:description="With Full league table: a red line at the start of the row."
+             inline="true"/>
+    <booking-yellow jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Yellow card"
+             jcr:description="With Events: the second cell shows as a yellow card."
+             inline="true"/>
+    <booking-red jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Red card"
+             jcr:description="With Events: the second cell shows as a red card."
+             inline="true"/>
+</jcr:root>

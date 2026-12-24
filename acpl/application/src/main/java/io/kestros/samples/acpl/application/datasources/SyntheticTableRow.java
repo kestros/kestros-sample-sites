@@ -6,12 +6,19 @@ import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.exceptions.ComponentViewRetrievalException;
+import io.kestros.cms.componenttypes.api.models.ComponentVariation;
+import io.kestros.commons.structuredslingmodels.exceptions.ModelAdaptionException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class SyntheticTableRow extends BaseContainerSyntheticResource implements KestrosTableRow {
+
+  private static final Logger LOG = LoggerFactory.getLogger(SyntheticTableRow.class);
 
   private final List<KestrosTableCell> cells;
   private final String rowClass;
@@ -24,9 +31,9 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
   }
 
   /**
-   * Row the data source marks with a fixed class of its own (e.g. {@code league-qualify}). The
-   * ACPL framework's row layout renders it next to the row's variations; only the framework's
-   * League table variation styles it (D-CMS-107).
+   * Row the data source marks with a look of its own (e.g. {@code league-qualify}). A framework
+   * version that offers the look as a table row variation gets it as one of the row's variations;
+   * versions before 0.1.4 read {@link #getRowClass()} instead (D-CMS-107).
    */
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -42,6 +49,29 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
   @Nullable
   public String getRowClass() {
     return rowClass;
+  }
+
+  /** The row's variations, with the one the data source marked it with when the site offers it. */
+  @Nonnull
+  @Override
+  public List<ComponentVariation> getVariations() {
+    final List<ComponentVariation> variations = super.getVariations();
+    if (rowClass == null) {
+      return variations;
+    }
+    try {
+      for (final ComponentVariation offered : getComponentVariationRetrievalService()
+          .getComponentVariations(getComponentUiFrameworkViewRetrievalService()
+              .getResolvedComponentUiFrameworkView(getComponentResourceType(), getUiFramework(),
+                  getResourceResolver()))) {
+        if (rowClass.equals(offered.getName())) {
+          variations.add(offered);
+        }
+      }
+    } catch (final ModelAdaptionException | ComponentViewRetrievalException exception) {
+      LOG.debug("No table row variations for {}: {}", getParentPath(), exception.getMessage());
+    }
+    return variations;
   }
 
   @Nonnull
