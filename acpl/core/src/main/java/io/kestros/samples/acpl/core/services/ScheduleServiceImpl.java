@@ -128,9 +128,12 @@ public class ScheduleServiceImpl extends AbstractDisplayService implements Sched
       row.put("homeSlug", home);
       row.put("homeShort", shortDisplay(home));
       row.put("homeName", leagueDataService.getClubName(home));
+      row.put("homeCode", leagueDataService.getClubShort(home));
       row.put("awaySlug", away);
       row.put("awayShort", shortDisplay(away));
       row.put("awayName", leagueDataService.getClubName(away));
+      row.put("awayCode", leagueDataService.getClubShort(away));
+      row.put("time", str(m.get("kickoff")));
       row.put("mid", fixtures
           ? str(m.get("day")) + " " + str(m.get("kickoff"))
           : str(m.get("hg")) + " – " + str(m.get("ag")));

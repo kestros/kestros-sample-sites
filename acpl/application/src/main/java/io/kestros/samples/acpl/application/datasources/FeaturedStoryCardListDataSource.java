@@ -16,8 +16,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * The featured (hero) story for the stories landing page. Thin adapter over
- * {@link StoryService#getFeaturedStoryCard}; one {@link SyntheticFeaturedStoryCard} rendered by the
- * {@code featured-story} card layout.
+ * {@link StoryService#getFeaturedStoryCard}; one {@link SyntheticStoryCard}. The list's card layout
+ * decides how it looks.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class FeaturedStoryCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -40,8 +40,8 @@ public class FeaturedStoryCardListDataSource extends AbstractLeagueCardListDataS
       return cards;
     }
     try {
-      cards.add(new SyntheticFeaturedStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
-          s.get("href"), s.get("category"), s.get("byline"), this, "featured", "featured-story"));
+      cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
+          s.get("href"), s.get("category"), s.get("byline"), this, "card", "featured-story"));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe

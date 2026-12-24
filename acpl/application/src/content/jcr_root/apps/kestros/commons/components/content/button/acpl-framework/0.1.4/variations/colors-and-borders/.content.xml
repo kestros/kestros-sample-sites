@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Colors and Borders"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <btn-primary jcr:primaryType="kes:ComponentVariation"
+                jcr:title="Brand button"
+                jcr:description="Solid brand button."
+                inline="true"/>
+    <btn-outline-primary jcr:primaryType="kes:ComponentVariation"
+                        jcr:title="Brand outline"
+                        jcr:description="Coloured brand border and text, no fill."
+                        inline="true"/>
+    <btn-secondary jcr:primaryType="kes:ComponentVariation"
+                  jcr:title="Secondary brand button"
+                  jcr:description="Solid secondary brand button."
+                  inline="true"/>
+    <btn-outline-secondary jcr:primaryType="kes:ComponentVariation"
+                          jcr:title="Secondary brand outline"
+                          jcr:description="Coloured secondary brand border and text, no fill."
+                          inline="true"/>
+    <btn-light jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Light button"
+              jcr:description="Solid light button."
+              inline="true"/>
+    <btn-outline-light jcr:primaryType="kes:ComponentVariation"
+                      jcr:title="Light outline"
+                      jcr:description="Coloured light border and text, no fill."
+                      inline="true"/>
+    <btn-link jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Plain link look"
+             jcr:description="Looks like a text link, not a button."
+             inline="true"/>
+</jcr:root>

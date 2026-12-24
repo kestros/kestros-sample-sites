@@ -5,6 +5,7 @@ import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
 import io.kestros.cms.components.basic.api.content.KestrosCard;
 import io.kestros.cms.components.basic.api.content.KestrosHeading;
 import io.kestros.cms.components.basic.api.content.KestrosImage;
+import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
@@ -14,12 +15,14 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A news "story" card rendered through the {@code story-card} card layout. Title / excerpt / image /
- * href / category are plain strings that serialize into the synthetic resource value map, so the
- * layout reads them as {@code properties.title} etc. (avoiding the data-source re-adaptation that
- * loses Java-side child elements). On a framework version with no story layout (p3's 0.0.1) the
- * stock card renders it instead, and reads the title, image and button group back as child
- * resources; see {@link #getChildElements()}.
+ * A news story as a basic card: headline, excerpt, linked image and a button to the story, plus a
+ * second button when the story has another page to point at. Its category and byline are basic text
+ * elements next to those, which a card layout may show and one that does not know them leaves out.
+ *
+ * <p>Which card layout shows it is the author's choice on the list ({@code cardLayout}), never this
+ * card's (D-CMS-146). The plain string getters below exist for the ACPL framework versions up to
+ * 0.1.3 and 0.2.11, whose card layouts read them as {@code properties.*}; those versions stay as
+ * released.
  */
 public class SyntheticStoryCard extends BaseContainerSyntheticResource implements KestrosCard {
 
@@ -48,14 +51,26 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
 
   private String layoutOverride;
 
+  private String secondText;
+  private String secondHref;
+
+  @Nonnull
   @Override
   public String getLayout() {
-    return layoutOverride != null ? layoutOverride : "story-card";
+    return layoutOverride != null ? layoutOverride : super.getLayout();
   }
 
-  /** Composition override (e.g. story-lead / story-row on the front page). */
+  /** Composition override (story-lead / story-row on a list composed as one lead and rows). */
   public SyntheticStoryCard withLayout(final String layout) {
     this.layoutOverride = layout;
+    return this;
+  }
+
+  /** Adds a second button; a blank target adds none. */
+  public SyntheticStoryCard withSecondButton(@Nullable final String text,
+      @Nullable final String target) {
+    this.secondText = text;
+    this.secondHref = target;
     return this;
   }
 
@@ -104,11 +119,13 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
   @Nullable
   @Override
   public KestrosButtonGroup getButtonGroupElement() {
-    return LeagueCardElements.buttonGroup("Read more", href, cardDataSource);
+    return LeagueCardElements.buttonGroup("Read story →", href, secondText, secondHref,
+        cardDataSource);
   }
 
   /**
-   * Title, image and button group, so they become child resources of the synthetic card.
+   * Title, image, button group, category and byline, so they become child resources of the
+   * synthetic card.
    *
    * <p>Same gap {@link AbstractLeagueCard#getChildElements()} closed for the league cards: an empty
    * list meant the stock card on a framework with no story layout showed only the excerpt and an
@@ -129,6 +146,14 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
     final KestrosButtonGroup buttonGroup = getButtonGroupElement();
     if (buttonGroup != null) {
       children.add(buttonGroup);
+    }
+    final KestrosText label = LeagueCardElements.text(category, "labelElement", cardDataSource);
+    if (label != null) {
+      children.add(label);
+    }
+    final KestrosText detail = LeagueCardElements.text(byline, "detailElement", cardDataSource);
+    if (detail != null) {
+      children.add(detail);
     }
     return children;
   }

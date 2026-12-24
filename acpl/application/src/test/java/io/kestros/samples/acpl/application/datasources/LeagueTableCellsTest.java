@@ -1,0 +1,133 @@
+package io.kestros.samples.acpl.application.datasources;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
+import io.kestros.cms.components.basic.api.content.KestrosButton;
+import io.kestros.cms.components.basic.api.content.KestrosImage;
+import io.kestros.cms.components.basic.api.content.KestrosLink;
+import io.kestros.cms.components.basic.api.content.KestrosText;
+import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.services.ComponentUiFrameworkViewRetrievalService;
+import io.kestros.cms.componenttypes.api.services.ComponentVariationRetrievalService;
+import io.kestros.cms.uiframeworks.api.models.UiFramework;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import org.apache.sling.api.resource.Resource;
+import org.apache.sling.testing.mock.sling.junit.SlingContext;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
+
+/**
+ * The league's table cells and story cards are made of basic elements only, so a view that knows
+ * nothing about the league can render them (D-CMS-146).
+ */
+public class LeagueTableCellsTest {
+
+  private static final String SITE = "/content/sites/acpl";
+
+  @Rule
+  public SlingContext context = new SlingContext();
+
+  private BaseSlingModelDataSource dataSource;
+
+  @Before
+  public void setUp() throws Exception {
+    final Resource resource = context.create().resource(SITE + "/jcr:content/main/table");
+    dataSource = mock(BaseSlingModelDataSource.class);
+    when(dataSource.getResourceResolver()).thenReturn(context.resourceResolver());
+    when(dataSource.getResource()).thenReturn(resource);
+    when(dataSource.getUiFramework()).thenReturn(mock(UiFramework.class));
+    when(dataSource.getLayout(anyString())).thenReturn("default");
+    when(dataSource.getElementVariations(anyString(), anyString())).thenReturn(new ArrayList<>());
+    when(dataSource.getComponentVariationRetrievalService()).thenReturn(
+        mock(ComponentVariationRetrievalService.class));
+    when(dataSource.getComponentUiFrameworkViewRetrievalService()).thenReturn(
+        mock(ComponentUiFrameworkViewRetrievalService.class));
+  }
+
+  @Test
+  public void testClubCellIsACrestThenTheClubLink() throws Exception {
+    final List<KestrosBasicComponentElement> content = LeagueTableCells.club("riverside",
+        "Riverside Town", SITE, false, dataSource, "c").getCellContentElements();
+
+    assertEquals(2, content.size());
+    final KestrosImage crest = (KestrosImage) content.get(0);
+    final KestrosLink link = (KestrosLink) content.get(1);
+    assertEquals("/content/assets/acpl/crests/riverside.svg", crest.getImagePath());
+    assertEquals("Riverside Town crest", crest.getAltText());
+    assertEquals("Riverside Town", link.getText());
+    assertEquals(SITE + "/teams/riverside.html", link.getHref());
+  }
+
+  @Test
+  public void testClubCellCanPutTheCrestLast() throws Exception {
+    final List<KestrosBasicComponentElement> content = LeagueTableCells.club("riverside", "RIV",
+        SITE, true, dataSource, "c").getCellContentElements();
+
+    assertEquals("RIV", ((KestrosLink) content.get(0)).getText());
+    assertEquals("RIV crest", ((KestrosImage) content.get(1)).getAltText());
+  }
+
+  @Test
+  public void testLinkCellHasALineUnderItOnlyWhenThereIsOne() throws Exception {
+    final List<KestrosBasicComponentElement> fixture = LeagueTableCells.link("vs",
+        SITE + "/matches/1.html", "14:00", dataSource, "c").getCellContentElements();
+    assertEquals(2, fixture.size());
+    assertEquals("14:00", ((KestrosText) fixture.get(1)).getText());
+
+    assertEquals("a result has no line under the score", 1, LeagueTableCells.link("2 – 1",
+        SITE + "/matches/1.html", null, dataSource, "c").getCellContentElements().size());
+  }
+
+  @Test
+  public void testMatchTableHeadings() {
+    assertArrayEquals(new String[] {"Home", "Kick-off", "Away"},
+        MatchTableDataSource.headingsFor(true));
+    assertArrayEquals(new String[] {"Home", "Score", "Away"},
+        MatchTableDataSource.headingsFor(false));
+  }
+
+  private SyntheticStoryCard story(final String category, final String byline) throws Exception {
+    return new SyntheticStoryCard("Title", "Excerpt", "/content/assets/acpl/story-1.jpg",
+        SITE + "/stories/a.html", category, byline, dataSource, "card", "story");
+  }
+
+  @Test
+  public void testStoryCardTakesTheLayoutTheAuthorChose() throws Exception {
+    when(dataSource.getLayout("card")).thenReturn("hero");
+    assertEquals("hero", story("News", "By A").getLayout());
+  }
+
+  @Test
+  public void testStoryCardButtons() throws Exception {
+    final SyntheticStoryCard one = story("News", "By A").withSecondButton("Match stats", "");
+    assertEquals("a blank target adds no second button", 1,
+        one.getButtonGroupElement().getButtonsElements().size());
+
+    final List<KestrosButton> two = story("News", "By A")
+        .withSecondButton("Match stats", SITE + "/matches/1.html")
+        .getButtonGroupElement().getButtonsElements();
+    assertEquals(2, two.size());
+    assertEquals("Match stats", two.get(1).getText());
+    assertEquals(SITE + "/matches/1.html", two.get(1).getHref());
+  }
+
+  @Test
+  public void testStoryCardHandsOutCategoryAndBylineOnlyWhenPresent() throws Exception {
+    final List<String> texts = story("News", "By A").getChildElements().stream()
+        .filter(KestrosText.class::isInstance)
+        .map(e -> ((KestrosText) e).getText())
+        .collect(Collectors.toList());
+    assertEquals(List.of("News", "By A"), texts);
+
+    assertEquals(0, story("", "").getChildElements().stream()
+        .filter(KestrosText.class::isInstance).count());
+  }
+}

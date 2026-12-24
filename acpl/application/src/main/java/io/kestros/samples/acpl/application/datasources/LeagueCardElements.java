@@ -5,13 +5,15 @@ import io.kestros.cms.components.basic.api.content.KestrosButton;
 import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
 import io.kestros.cms.components.basic.api.content.KestrosHeading;
 import io.kestros.cms.components.basic.api.content.KestrosImage;
+import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import io.kestros.cms.components.basic.core.content.button.KestrosButtonImpl;
 import io.kestros.cms.components.basic.core.content.buttongroup.KestrosButtonGroupImpl;
 import io.kestros.cms.components.basic.core.content.heading.KestrosHeadingImpl;
 import io.kestros.cms.components.basic.core.content.image.KestrosImageImpl;
-import java.util.Collections;
+import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
+import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -39,7 +41,8 @@ final class LeagueCardElements {
   }
 
   /**
-   * Card title heading, or null when the card has no title text.
+   * Card title heading, or null when the card has no title text. Its level is the one authored on
+   * the list ({@code headingType}, as for every other card list data source), else h3.
    *
    * @param text heading text
    * @param dataSource data source the card was built by
@@ -52,7 +55,9 @@ final class LeagueCardElements {
       return null;
     }
     try {
-      return new KestrosHeadingImpl(text, "h3", dataSource, "title", "titleElement");
+      final String level = StringUtils.defaultIfBlank(
+          dataSource.getResource().getValueMap().get("headingType", String.class), "h3");
+      return new KestrosHeadingImpl(text, level, dataSource, "title", "titleElement");
     } catch (final ComponentConfigurationException e) {
       LOG.error("card heading skipped for text '{}': {}", text, e.getMessage(), e);
       return null;
@@ -94,17 +99,67 @@ final class LeagueCardElements {
   @Nullable
   static KestrosButtonGroup buttonGroup(@Nullable final String text, @Nullable final String href,
       @Nonnull final BaseSlingModelDataSource dataSource) {
+    return buttonGroup(text, href, null, null, dataSource);
+  }
+
+  /**
+   * Button group pointing at the card's target and, when there is one, at a second page. Null when
+   * the card has no link.
+   *
+   * @param text button text
+   * @param href button target
+   * @param secondText second button's text
+   * @param secondHref second button's target, null or blank for no second button
+   * @param dataSource data source the card was built by
+   * @return Button group element or null.
+   */
+  @Nullable
+  static KestrosButtonGroup buttonGroup(@Nullable final String text, @Nullable final String href,
+      @Nullable final String secondText, @Nullable final String secondHref,
+      @Nonnull final BaseSlingModelDataSource dataSource) {
     if (StringUtils.isBlank(href)) {
       return null;
     }
     try {
-      final KestrosButton button = new KestrosButtonImpl(
-          StringUtils.defaultIfBlank(text, "Read more"), href, null, AnchorTarget.SAME_WINDOW, null,
-          null, null, null, false, dataSource, "button", "buttonElement");
-      final List<KestrosButton> buttons = Collections.singletonList(button);
+      final List<KestrosButton> buttons = new ArrayList<>();
+      buttons.add(button(text, href, "buttonElement", dataSource));
+      if (StringUtils.isNotBlank(secondHref)) {
+        buttons.add(button(secondText, secondHref, "secondButtonElement", dataSource));
+      }
       return new KestrosButtonGroupImpl(buttons, dataSource, "buttonGroup", "buttonGroupElement");
     } catch (final ComponentConfigurationException e) {
       LOG.error("card button group skipped for href '{}': {}", href, e.getMessage(), e);
+      return null;
+    }
+  }
+
+  @Nonnull
+  private static KestrosButton button(@Nullable final String text, @Nonnull final String href,
+      @Nonnull final String name, @Nonnull final BaseSlingModelDataSource dataSource)
+      throws ComponentConfigurationException {
+    return new KestrosButtonImpl(StringUtils.defaultIfBlank(text, "Read more"), href, null,
+        AnchorTarget.SAME_WINDOW, null, null, null, null, false, dataSource, "button", name);
+  }
+
+  /**
+   * A line of text the card carries besides its title, description, image and buttons, or null when
+   * there is none.
+   *
+   * @param text the text
+   * @param name resource name of the element
+   * @param dataSource data source the card was built by
+   * @return Text element or null.
+   */
+  @Nullable
+  static KestrosText text(@Nullable final String text, @Nonnull final String name,
+      @Nonnull final BaseSlingModelDataSource dataSource) {
+    if (StringUtils.isBlank(text)) {
+      return null;
+    }
+    try {
+      return new KestrosTextImpl(text, dataSource, "text", name);
+    } catch (final ComponentConfigurationException e) {
+      LOG.error("card text '{}' skipped: {}", text, e.getMessage(), e);
       return null;
     }
   }

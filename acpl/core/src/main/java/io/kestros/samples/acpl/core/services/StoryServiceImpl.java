@@ -28,6 +28,8 @@ public class StoryServiceImpl extends AbstractDisplayService implements StorySer
     card.put("href", base + "/stories/" + str(s.get("slug")) + ".html");
     card.put("category", str(s.get("category")));
     card.put("byline", str(s.get("author")) + " · " + formatDateLong(str(s.get("date"))));
+    final String matchId = str(s.get("matchId"));
+    card.put("matchHref", matchId.isEmpty() ? "" : base + "/matches/" + matchId + ".html");
     return card;
   }
 
