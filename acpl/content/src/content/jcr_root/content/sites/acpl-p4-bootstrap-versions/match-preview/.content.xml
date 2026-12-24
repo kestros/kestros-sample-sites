@@ -20,27 +20,27 @@
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <standings-heading headingText="Where They Stand" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                         <standings layout="panel" variations="[bg-white,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <table kes:datasource="standings" clubs="match" match="next" columns="full" clubDisplay="rich-name" variations="[table-hover,league-table,mb-0]" imageVariations="[crest-sm]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="standings" clubs="match" match="next" columns="full" clubDisplay="rich-name" variations="[table-hover,league-table,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                         </standings>
                         <results-heading headingText="Recent Results" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                         <results-grid layout="50-50" variations="[g-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
                             <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                                 <heading headingText="Home club" headingType="h3" variations="[h6,fw-bold,mb-2]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                                 <results layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                    <table kes:datasource="results" clubs="home" match="next" limit="3" layout="no-headings" variations="[two-sides,large-middle,mb-0]" imageVariations="[crest-sm]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                                    <table kes:datasource="results" clubs="home" match="next" limit="3" layout="no-headings" variations="[two-sides,large-middle,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                                 </results>
                             </column-1>
                             <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                                 <heading headingText="Away club" headingType="h3" variations="[h6,fw-bold,mb-2]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                                 <results layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                    <table kes:datasource="results" clubs="away" match="next" limit="3" layout="no-headings" variations="[two-sides,large-middle,mb-0]" imageVariations="[crest-sm]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                                    <table kes:datasource="results" clubs="away" match="next" limit="3" layout="no-headings" variations="[two-sides,large-middle,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                                 </results>
                             </column-2>
                         </results-grid>
                         <meetings layout="plain" variations="[mt-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                             <heading headingText="Recent Meetings" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                             <meetings-panel layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                <table kes:datasource="match-meetings" match="next" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" imageVariations="[crest-md]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                                <table kes:datasource="match-meetings" match="next" layout="no-headings" variations="[two-sides,large-middle,wide-rows,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             </meetings-panel>
                         </meetings>
                     </column-1>

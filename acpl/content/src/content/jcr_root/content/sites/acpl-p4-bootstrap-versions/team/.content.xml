@@ -23,13 +23,13 @@
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <squad-heading headingText="Squad" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                         <squad layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <table kes:datasource="squad" variations="[table-hover,table-acpl,people-table,mb-0]" linkVariations="[club-link]" textVariations="[tag-badge]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="squad" variations="[table-hover,table-acpl,people-table,text-badges,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                         </squad>
                     </column-1>
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <results-heading headingText="Recent Results" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                         <results layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <table kes:datasource="results" clubs="page" limit="5" layout="no-headings" variations="[two-sides,large-middle,mb-0]" imageVariations="[crest-sm]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="results" clubs="page" limit="5" layout="no-headings" variations="[two-sides,large-middle,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                         </results>
                     </column-2>
                 </grid>

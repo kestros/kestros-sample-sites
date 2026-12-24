@@ -4,7 +4,6 @@ import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.content.AnchorTarget;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import io.kestros.cms.components.basic.core.content.button.KestrosButtonImpl;
 import io.kestros.cms.components.basic.core.content.image.KestrosImageImpl;
 import io.kestros.cms.components.basic.core.content.link.KestrosLinkImpl;
 import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
@@ -123,27 +122,6 @@ final class LeagueTableCells {
   }
 
   /**
-   * A cell showing one button.
-   *
-   * @param text button text
-   * @param href button target
-   * @param ariaLabel what the button leads to, for a screen reader
-   * @param dataSource data source building the table
-   * @param name resource name of the cell
-   * @return the cell
-   * @throws ComponentConfigurationException the cell or one of its parts could not be built
-   */
-  @Nonnull
-  static SyntheticTableCell button(@Nonnull final String text, @Nonnull final String href,
-      @Nonnull final String ariaLabel, @Nonnull final BaseSlingModelDataSource dataSource,
-      @Nonnull final String name) throws ComponentConfigurationException {
-    final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(new KestrosButtonImpl(text, href, null, AnchorTarget.SAME_WINDOW, null, ariaLabel,
-        null, null, false, dataSource, "button", "buttonElement"));
-    return new SyntheticTableCell("", content, dataSource, "tableCell", name);
-  }
-
-  /**
    * A linked picture.
    *
    * @param imagePath image path.
@@ -165,7 +143,7 @@ final class LeagueTableCells {
   }
 
   /**
-   * A text element, so the table's text variations reach it.
+   * A cell showing one text element.
    *
    * @param text text.
    * @param dataSource table data source.

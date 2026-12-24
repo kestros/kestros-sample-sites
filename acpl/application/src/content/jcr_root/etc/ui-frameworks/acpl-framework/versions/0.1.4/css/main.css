@@ -133,7 +133,7 @@
 .key-green::before { background: #1B6E3A; }
 .key-red::before { background: var(--acpl-crimson); }
 
-/* ---- links inside tables take the colour of the row until hovered ---- */
+/* ---- links inside tables, and quiet links elsewhere, take the colour around them until hovered ---- */
 .table td a,
 .club-link { color: inherit; text-decoration: none; }
 .table td a:hover,
@@ -161,7 +161,8 @@
 .panel-footer { margin-top: auto; }
 
 /* ---- tables ---- */
-.table td img { vertical-align: middle; }
+/* A picture in a cell is a small crest unless the table's own look sizes it. */
+.table td img { width: 24px; height: 24px; object-fit: contain; vertical-align: middle; }
 .table td a:has(img) + a { margin-left: .5rem; }
 .table td a + a:has(img) { margin-left: .5rem; }
 
@@ -204,6 +205,19 @@
 
 .bold-last-column td:last-child { font-weight: 700; }
 
+/* A text inside a cell as a small badge. */
+.text-badges td p {
+  display: inline-block;
+  padding: .35em .65em;
+  font-size: .75em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bs-dark);
+  background: var(--bs-light);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+
 /* Headings kept for screen readers. The row stays in the table: taken out of the flow it leaves
    an empty first row behind, and that row sets the column widths. */
 .headings-hidden th { padding: 0; border: 0; font-size: 0; line-height: 0; }
@@ -245,6 +259,19 @@
 .wide-rows td:nth-child(4) p { display: block; margin: 0; font-weight: 400; font-size: .85rem; }
 .wide-rows td:nth-child(4) p + p { font-size: .72rem; color: #adb5bd; }
 .wide-rows td:nth-child(5) { text-align: right; }
+.wide-rows td img { width: 32px; height: 32px; }
+/* The link in the last extra column looks like a small outlined button. */
+.wide-rows td:nth-child(5) a {
+  display: inline-block;
+  padding: .25rem .5rem;
+  font-size: .875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #0d6efd;
+  border: 1px solid #0d6efd;
+  border-radius: .25rem;
+}
+.wide-rows td:nth-child(5) a:is(:hover, :focus-visible) { color: #fff; background: #0d6efd; text-decoration: none; }
 /* Narrow: the sides stack their parts, and the extra columns go on a line below. */
 @container (max-width: 44rem) {
   .wide-rows,
@@ -377,7 +404,6 @@ p.tag-badge {
   border: 1px solid var(--bs-border-color);
   border-radius: var(--bs-border-radius);
 }
-td p.tag-badge { display: inline-block; }
 
 /* ---- match header: scoreboard ---- */
 .scoreboard { background: var(--acpl-navy); color: #fff; padding: 2rem 0; text-align: center; }

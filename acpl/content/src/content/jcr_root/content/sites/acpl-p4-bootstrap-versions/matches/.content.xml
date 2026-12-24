@@ -23,7 +23,7 @@
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <results-heading headingText="Latest Results" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                         <results layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <table kes:datasource="results" limit="6" layout="no-headings" variations="[two-sides,large-middle,mb-0]" imageVariations="[crest-sm]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="results" limit="6" layout="no-headings" variations="[two-sides,large-middle,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             <footer layout="panel-footer" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <link href="/content/sites/acpl-p4-bootstrap-versions/results.html" text="All results" variations="[text-muted,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </footer>
@@ -32,7 +32,7 @@
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <fixtures-heading headingText="Next Fixtures" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                         <fixtures layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <table kes:datasource="fixtures" limit="6" layout="no-headings" variations="[two-sides,mb-0]" imageVariations="[crest-sm]" linkVariations="[club-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="fixtures" limit="6" layout="no-headings" variations="[two-sides,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             <footer layout="panel-footer" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <link href="/content/sites/acpl-p4-bootstrap-versions/schedule.html" text="Full schedule" variations="[text-muted,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </footer>

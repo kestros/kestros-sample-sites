@@ -131,17 +131,11 @@ public class LeagueTableCellsTest {
   }
 
   @Test
-  public void testLinesAndButtonCells() throws Exception {
+  public void testLinesCell() throws Exception {
     final List<KestrosBasicComponentElement> lines =
         LeagueTableCells.lines("14:00", "KO", dataSource, "c").getCellContentElements();
     assertEquals("14:00", ((KestrosText) lines.get(0)).getText());
     assertEquals("KO", ((KestrosText) lines.get(1)).getText());
-
-    final KestrosButton button = (KestrosButton) LeagueTableCells.button("Preview",
-        SITE + "/matches/1.html", "Preview A v B", dataSource, "c").getCellContentElements().get(0);
-    assertEquals("Preview", button.getText());
-    assertEquals(SITE + "/matches/1.html", button.getHref());
-    assertEquals("Preview A v B", button.getAriaLabel());
   }
 
   private SyntheticStoryCard story(final String category, final String byline) throws Exception {

@@ -53,6 +53,10 @@
              jcr:title="Bold last column"
              jcr:description="Last column in bold."
              inline="true"/>
+    <text-badges jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Text as badges"
+             jcr:description="Texts placed inside cells show as small badges."
+             inline="true"/>
     <event-table jcr:primaryType="kes:ComponentVariation"
              jcr:title="Events"
              jcr:description="A minute first, then what happened, each on one line."
