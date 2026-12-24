@@ -161,11 +161,20 @@
 
 .bold-last-column td:last-child { font-weight: 700; }
 
+/* Headings kept for screen readers. The row stays in the table: taken out of the flow it leaves
+   an empty first row behind, and that row sets the column widths. */
+.headings-hidden th { padding: 0; border: 0; font-size: 0; line-height: 0; }
+
 /* Two sides: left side, a small middle, right side. */
 .two-sides { --bs-table-bg: #fff; --bs-border-color: var(--acpl-border); table-layout: fixed; }
-.two-sides td { padding: .85rem 1rem; vertical-align: middle; font-weight: 600; }
+.two-sides td { padding: .85rem .75rem; vertical-align: middle; font-weight: 600; font-size: .9rem; }
+/* The name wraps beside its crest, never under it. */
+.two-sides td a:has(img) + a,
+.two-sides td a:has(+ a > img) { display: inline-block; max-width: calc(100% - 2.4rem); vertical-align: middle; }
+.two-sides td:first-child { padding-right: .5rem; }
+.two-sides td:last-child { padding-left: .5rem; }
+.two-sides tr > :nth-child(2) { width: 3.5rem; }
 .two-sides td:nth-child(2) {
-  width: 5.5rem;
   padding-left: 0;
   padding-right: 0;
   text-align: center;
@@ -176,7 +185,7 @@
 }
 .two-sides td:nth-child(2) p { font-size: .72rem; font-weight: 400; color: #adb5bd; }
 .two-sides tr:last-child td { border-bottom: 0; }
-.large-middle td { font-size: .9rem; }
+.large-middle tr > :nth-child(2) { width: 5.5rem; }
 .large-middle td:nth-child(2) { font-size: 1.4rem; font-weight: 900; line-height: 1; color: var(--acpl-navy); }
 
 /* ---- card: hero ---- */
