@@ -147,7 +147,7 @@
 .card.panel[hidden],
 .wide-rows tbody tr[hidden] { display: none !important; }
 /* A table wider than the panel scrolls inside it. */
-.card.panel:has(.league-table, .people-table) { overflow-x: auto; }
+.card.panel:has(.table-acpl) { overflow-x: auto; }
 .panel-header {
   background-color: var(--acpl-navy);
   color: #fff;
@@ -178,6 +178,12 @@
 .table-acpl th,
 .table-acpl td { text-align: center; vertical-align: middle; }
 .table-acpl :is(th, td):nth-child(2) { text-align: left; }
+/* A club with its crest in column three lines up on the left, like the name before it. */
+.table-acpl:has(td:nth-child(3) a > img) :is(th, td):nth-child(3) { text-align: left; }
+@media (max-width: 991.98px) {
+  .table-acpl:has(td:nth-child(3) a > img) { font-size: .82rem; }
+  .table-acpl:has(td:nth-child(3) a > img) td a:has(img) + a { margin-left: .25rem; }
+}
 
 /* League table (D-CMS-107): the data source marks its own rows and cells. */
 .league-qualify:where(.league-table *) { border-left: 4px solid #1B6E3A !important; }
