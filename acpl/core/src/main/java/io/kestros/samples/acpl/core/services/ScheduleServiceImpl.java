@@ -73,6 +73,7 @@ public class ScheduleServiceImpl extends AbstractDisplayService implements Sched
         row.put("score", str(m.get("hg")) + " – " + str(m.get("ag")));
       }
       row.put("date", formatDateResult(str(m.get("date"))));
+      row.put("shortDate", formatDateDay(str(m.get("date"))));
       row.put("kickoffSort", str(m.get("date")) + " " + str(m.get("kickoff")));
       byWeek.computeIfAbsent(asInt(m.get("mw")), k -> new ArrayList<>()).add(row);
     }

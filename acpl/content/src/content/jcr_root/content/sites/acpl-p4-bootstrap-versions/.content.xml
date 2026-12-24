@@ -33,7 +33,7 @@
             <dashboard variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <grid layout="33-33-33" variations="[g-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <panel layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                        <panel layout="panel" variations="[h-100]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                             <panel-header layout="panel-header" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <panel-heading headingText="Upcoming Fixtures" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                                 <panel-link href="/content/sites/acpl-p4-bootstrap-versions/schedule.html" text="All →" variations="[text-white,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -45,7 +45,7 @@
                         </panel>
                     </column-1>
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <panel layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                        <panel layout="panel" variations="[h-100]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                             <panel-header layout="panel-header" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <panel-heading headingText="Top of the Table" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                                 <panel-link href="/content/sites/acpl-p4-bootstrap-versions/standings.html" text="Full table →" variations="[text-white,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -57,7 +57,7 @@
                         </panel>
                     </column-2>
                     <column-3 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <panel layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                        <panel layout="panel" variations="[h-100]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                             <panel-header layout="panel-header" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <panel-heading headingText="Recent Results" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                                 <panel-link href="/content/sites/acpl-p4-bootstrap-versions/results.html" text="All →" variations="[text-white,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>

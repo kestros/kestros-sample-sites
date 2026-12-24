@@ -38,7 +38,7 @@ public class TopScorersCardListDataSource extends AbstractLeagueCardListDataSour
     for (final Map<String, String> row : teamService.getTopScorerRows(getTeam(), contextPath())) {
       try {
         cards.add(new SyntheticScorerCard(row.get("name"), row.get("goals"), row.get("href"),
-            this, "scorer", "scorer-" + i));
+            this, "card", "scorer-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

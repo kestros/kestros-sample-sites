@@ -74,7 +74,7 @@ final class LeagueTableCells {
         AnchorTarget.SAME_WINDOW, dataSource, "image", "imageElement", null));
     content.add(crestLast ? 0 : 1, link(label, href, dataSource));
     if (record != null && !record.isEmpty()) {
-      content.add(crestLast ? 0 : 2, text(record, dataSource, "recordElement"));
+      content.add(crestLast ? 0 : 2, textElement(record, dataSource, "recordElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
@@ -97,7 +97,7 @@ final class LeagueTableCells {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
     content.add(link(text, href, dataSource));
     if (detail != null && !detail.isEmpty()) {
-      content.add(text(detail, dataSource, "textElement"));
+      content.add(textElement(detail, dataSource, "textElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
@@ -117,8 +117,8 @@ final class LeagueTableCells {
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(text(text, dataSource, "textElement"));
-    content.add(text(detail, dataSource, "detailElement"));
+    content.add(textElement(text, dataSource, "textElement"));
+    content.add(textElement(detail, dataSource, "detailElement"));
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
@@ -143,8 +143,49 @@ final class LeagueTableCells {
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
+  /**
+   * A linked picture.
+   *
+   * @param imagePath image path.
+   * @param alt alternative text.
+   * @param href link target.
+   * @param dataSource table data source.
+   * @param name resource name of the cell.
+   * @return the cell.
+   * @throws ComponentConfigurationException when an element cannot be built.
+   */
   @Nonnull
-  private static KestrosTextImpl text(@Nonnull final String text,
+  static SyntheticTableCell image(@Nonnull final String imagePath, @Nonnull final String alt,
+      @Nonnull final String href, @Nonnull final BaseSlingModelDataSource dataSource,
+      @Nonnull final String name) throws ComponentConfigurationException {
+    final List<KestrosBasicComponentElement> content = new ArrayList<>();
+    content.add(new KestrosImageImpl(imagePath, alt, null, null, href, null, null,
+        AnchorTarget.SAME_WINDOW, dataSource, "image", "imageElement", null));
+    return new SyntheticTableCell("", content, dataSource, "tableCell", name);
+  }
+
+  /**
+   * A text element, so the table's text variations reach it.
+   *
+   * @param text text.
+   * @param dataSource table data source.
+   * @param name resource name of the cell.
+   * @return the cell.
+   * @throws ComponentConfigurationException when an element cannot be built.
+   */
+  @Nonnull
+  static SyntheticTableCell text(@Nullable final String text,
+      @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
+      throws ComponentConfigurationException {
+    final List<KestrosBasicComponentElement> content = new ArrayList<>();
+    if (text != null && !text.isEmpty()) {
+      content.add(textElement(text, dataSource, "textElement"));
+    }
+    return new SyntheticTableCell("", content, dataSource, "tableCell", name);
+  }
+
+  @Nonnull
+  private static KestrosTextImpl textElement(@Nonnull final String text,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
     return new KestrosTextImpl(text, dataSource, "text", name);

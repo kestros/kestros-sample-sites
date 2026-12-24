@@ -40,6 +40,11 @@ public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
     this.cardDataSource = dataSource;
   }
 
+  @Nonnull
+  protected BaseSlingModelDataSource getCardDataSource() {
+    return cardDataSource;
+  }
+
   /**
    * Image root for this card's render, read by the card layouts as {@code properties.assetRoot}:
    * the asset library, or its published copy when the card renders under {@code /public/} (#1623).

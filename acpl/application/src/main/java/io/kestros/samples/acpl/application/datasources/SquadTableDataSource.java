@@ -37,13 +37,7 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
   private TeamService teamService;
 
   private String getClub() {
-    if (getRequest() != null && getRequest().getAttribute("team") != null) {
-      final String team = String.valueOf(getRequest().getAttribute("team"));
-      if (!team.isEmpty()) {
-        return team;
-      }
-    }
-    return getResource().getValueMap().get("club", "harborside");
+    return PageClub.of(getRequest(), getResource());
   }
 
   @Nonnull
@@ -78,10 +72,11 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
         : teamService.getSquadRows(getClub(), getResource().getPath())) {
       try {
         final List<KestrosTableCell> cells = Arrays.asList(
-            rich(p.get("num"), "numbold", null, null, null, p.get("base"), i, 0),
-            rich("", "portrait", p.get("href"), p.get("portrait"), p.get("name"), p.get("base"), i, 1),
-            rich("", "playerlink", p.get("href"), null, p.get("name"), p.get("base"), i, 2),
-            rich(p.get("pos"), "badge", null, null, null, p.get("base"), i, 3),
+            cell(p.get("num"), i, 0),
+            LeagueTableCells.image(p.get("portrait"), p.get("name"), p.get("href"), this,
+                "c-" + i + "-1"),
+            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-2"),
+            LeagueTableCells.text(p.get("pos"), this, "c-" + i + "-3"),
             cell(p.get("age"), i, 4).asNumeric(),
             cell(p.get("apps"), i, 5).asNumeric(),
             cell(p.get("goals"), i, 6).asNumeric(),
@@ -106,12 +101,5 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
       throws ComponentConfigurationException {
     return new SyntheticTableCell(text == null ? "" : text, this, "tableCell",
         "c-" + row + "-" + col);
-  }
-
-  private KestrosTableCell rich(final String text, final String layout, final String href,
-      final String imageSrc, final String label, final String base, final int row, final int col)
-      throws ComponentConfigurationException {
-    return new SyntheticRichCell(text == null ? "" : text, layout, href, imageSrc, label, base,
-        this, "richCell", "c-" + row + "-" + col);
   }
 }

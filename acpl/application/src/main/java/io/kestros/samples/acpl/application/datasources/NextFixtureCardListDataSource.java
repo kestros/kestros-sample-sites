@@ -40,7 +40,7 @@ public class NextFixtureCardListDataSource extends AbstractLeagueCardListDataSou
     }
     try {
       cards.add(new SyntheticFixtureCard(fixture.get("oppSlug"), fixture.get("oppName"),
-          fixture.get("meta"), fixture.get("base"), fixture.get("href"), this, "nextFixture",
+          fixture.get("meta"), fixture.get("base"), fixture.get("href"), this, "card",
           "next-fixture"));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);

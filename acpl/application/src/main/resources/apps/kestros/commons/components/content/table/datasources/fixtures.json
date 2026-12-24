@@ -24,6 +24,26 @@
         "name": "limit",
         "autofocus": false
       },
+      "clubs": {
+        "jcr:primaryType": "nt:unstructured",
+        "sling:resourceType": "kestros/cms2/fields/general/selectfield",
+        "label": "Clubs",
+        "name": "clubs",
+        "options": {
+          "jcr:primaryType": "nt:unstructured",
+          "all": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "All clubs",
+            "value": "all",
+            "selected": true
+          },
+          "page": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "This page's club",
+            "value": "page"
+          }
+        }
+      },
       "rowDetail": {
         "jcr:primaryType": "nt:unstructured",
         "sling:resourceType": "kestros/cms2/fields/general/selectfield",

@@ -25,9 +25,28 @@ public class SyntheticScorerCard extends AbstractLeagueCard {
     this.href = href;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return "scorer-row";
+  protected String getCardTitleText() {
+    return name;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return goals + " goals";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return href;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "Player profile →";
   }
 
   public String getPlayerName() {
