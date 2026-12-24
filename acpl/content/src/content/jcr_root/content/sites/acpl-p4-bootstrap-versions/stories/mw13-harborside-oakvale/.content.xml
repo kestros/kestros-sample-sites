@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Harborside United dismantle Oakvale Wanderers in Matchweek 13"
+            jcr:description="Another statement from Harborside United: 5-0 over Oakvale Wanderers, and the gap keeps growing."
+            cardImage="/content/assets/acpl/story-5.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/match-report,/etc/tags/acpl/team/harborside,/etc/tags/acpl/team/oakvale]"

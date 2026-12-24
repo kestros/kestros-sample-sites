@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Westmoreland Athletic cruise past Marshall Town in Matchweek 15"
+            jcr:description="Westmoreland Athletic made it a Saturday to forget for Marshall Town, winning 4-1 in front of 9,781."
+            cardImage="/content/assets/acpl/story-3.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/match-report,/etc/tags/acpl/team/westmoreland,/etc/tags/acpl/team/marshall]"

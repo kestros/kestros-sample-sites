@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Preview: Riverside City vs Bayview United"
+            jcr:description="Bayview United make the trip to River Park, where Riverside City have made home advantage count all season. Thursday, 15:00."
+            cardImage="/content/assets/acpl/story-9.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/preview,/etc/tags/acpl/team/riverside,/etc/tags/acpl/team/bayview]"

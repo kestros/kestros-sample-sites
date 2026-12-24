@@ -121,6 +121,7 @@ def story_page(s):
         'xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" '
         'jcr:primaryType="kes:Page">\n'
         f'    <jcr:content jcr:primaryType="nt:unstructured" jcr:title="{esc(s["headline"])}" '
+        f'jcr:description="{esc(s["dek"])}" cardImage="/content/assets/acpl/{esc(s["image"])}" '
         f'kes:template="{TEMPLATE}" kes:theme="{THEME}" '
         f'kes:tags="[{",".join(tag_paths)}]" '
         'sling:resourceType="kestros/commons/components/kestros-base-page">\n'

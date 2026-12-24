@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Harborside United stretch clear at the summit"
+            jcr:description="Harborside United lead the way on 42 points, but Saint Mary's FC and Westmoreland Athletic are refusing to let the title race settle."
+            cardImage="/content/assets/acpl/hero.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.0.1/themes/default"
             kes:tags="[/etc/tags/acpl/category/feature]"

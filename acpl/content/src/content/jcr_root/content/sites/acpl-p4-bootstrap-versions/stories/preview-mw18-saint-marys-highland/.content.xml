@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Preview: Saint Mary&#39;s FC vs Highland Park"
+            jcr:description="Points at both ends of the table ride on Saint Mary's FC against Highland Park — expect The Abbey to bring an edge. KO 14:00."
+            cardImage="/content/assets/acpl/story-10.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/preview,/etc/tags/acpl/team/saint-marys,/etc/tags/acpl/team/highland]"

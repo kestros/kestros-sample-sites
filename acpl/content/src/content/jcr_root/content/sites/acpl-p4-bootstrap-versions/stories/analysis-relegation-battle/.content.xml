@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="The fight to beat the drop goes to the wire"
+            jcr:description="Bridgeport FC, Marshall Town and Oakvale Wanderers are locked in a scrap at the foot of the table."
+            cardImage="/content/assets/acpl/story-7.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/analysis]"

@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Idris Riley leads the Golden Boot race"
+            jcr:description="Idris Riley of Albion FC tops the scoring charts with 10 goals this season."
+            cardImage="/content/assets/acpl/story-6.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/feature]"

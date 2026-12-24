@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Harborside United dismantle Northgate Rovers in Matchweek 14"
+            jcr:description="Oliver Reid struck first and never looked back as Northgate Rovers fell 0-4 at Harborside Coliseum."
+            cardImage="/content/assets/acpl/story-4.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/match-report,/etc/tags/acpl/team/harborside,/etc/tags/acpl/team/northgate]"

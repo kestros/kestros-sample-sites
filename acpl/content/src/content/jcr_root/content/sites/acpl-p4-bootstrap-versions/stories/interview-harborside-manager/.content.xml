@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="“We take it one game at a time”: Petra Yilmaz on the title run-in"
+            jcr:description="The Harborside United manager reflects on a season that has the club dreaming of the trophy."
+            cardImage="/content/assets/acpl/story-11.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/interview,/etc/tags/acpl/team/harborside]"

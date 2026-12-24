@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Westmoreland Athletic cruise past Highland Park in Matchweek 17"
+            jcr:description="Westmoreland Athletic ran out 3-0 winners at Royal Ground, with Dante Russo among the scorers."
+            cardImage="/content/assets/acpl/story-1.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.0.1/themes/default"
             kes:tags="[/etc/tags/acpl/category/match-report,/etc/tags/acpl/team/westmoreland,/etc/tags/acpl/team/highland]"

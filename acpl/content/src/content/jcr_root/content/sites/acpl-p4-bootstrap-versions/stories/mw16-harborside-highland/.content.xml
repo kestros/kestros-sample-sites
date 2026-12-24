@@ -7,6 +7,8 @@
     <jcr:content
             jcr:primaryType="nt:unstructured"
             jcr:title="Harborside United dismantle Highland Park in Matchweek 16"
+            jcr:description="A 4-0 scoreline at Park Stadium flattered nobody — Harborside United got exactly what their performance deserved."
+            cardImage="/content/assets/acpl/story-2.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             kes:tags="[/etc/tags/acpl/category/match-report,/etc/tags/acpl/team/harborside,/etc/tags/acpl/team/highland]"
