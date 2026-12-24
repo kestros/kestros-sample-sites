@@ -31,7 +31,7 @@
 
   <groupId>io.kestros.cms</groupId>
   <artifactId>kestros-sample-sites</artifactId>
-  <version>0.1.1-SNAPSHOT</version>
+  <version>0.1.2-SNAPSHOT</version>
 
   <name>Kestros Sample Sites</name>
   <description>Sample sites and demo applications for the Kestros CMS platform</description>
@@ -66,4 +66,43 @@
 
   <dependencyManagement>
   </dependencyManagement>
+  <build>
+    <plugins>
+      <!-- D-CMS-146 (#2757): component views read only the component's model, never raw
+           properties / pageProperties / inheritedPageProperties. Fails the build on any
+           component HTL file that does, unless layout-model-guard-baseline.txt lists it. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.1.0</version>
+        <inherited>false</inherited>
+        <executions>
+          <execution>
+            <id>layout-model-guard</id>
+            <phase>validate</phase>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <fileset id="d146.files" dir="${project.basedir}"
+                    excludesfile="${project.basedir}/layout-model-guard-baseline.txt">
+                  <include name="**/components/**/*.html"/>
+                  <exclude name="**/target/**"/>
+                  <exclude name="**/node_modules/**"/>
+                  <containsregexp
+                      expression="[$][{][^}]*\b(properties|pageProperties|inheritedPageProperties)\s*(\.|\[)"/>
+                </fileset>
+                <pathconvert property="d146.hits" refid="d146.files" pathsep="&#10;  "
+                    setonempty="false"/>
+                <fail if="d146.hits"
+                    message="D-CMS-146: component views must read the component's model, not properties / pageProperties / inheritedPageProperties. Add a getter to the basic model and read it in the view. Files:&#10;  ${d146.hits}&#10;(A file that cannot change - a released version folder, D-CMS-138 - goes in layout-model-guard-baseline.txt with its reason.)"/>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
 </project>
