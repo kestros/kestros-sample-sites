@@ -100,6 +100,16 @@ public class StoryServiceImpl extends AbstractDisplayService implements StorySer
 
   @Nonnull
   @Override
+  public Map<String, String> getStoryCard(final String storySlug, final String contextPath) {
+    return leagueDataService.getStories().stream()
+        .filter(s -> str(s.get("slug")).equals(storySlug))
+        .findFirst()
+        .map(s -> card(s, siteRoot(contextPath), contextPath))
+        .orElseGet(LinkedHashMap::new);
+  }
+
+  @Nonnull
+  @Override
   public List<Map<String, String>> getRelatedStoryCards(final String storySlug,
       final String contextPath, final int limit) {
     final String base = siteRoot(contextPath);

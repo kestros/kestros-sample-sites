@@ -2,6 +2,11 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.lists.KestrosCardList;
 import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
+import io.kestros.cms.sitebuilding.api.models.BaseComponent;
+import io.kestros.commons.structuredslingmodels.exceptions.NoValidAncestorException;
+import javax.annotation.Nonnull;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Shared base for the ACPL card-list datasources. Datasources are thin adapters: they read node
@@ -10,6 +15,9 @@ import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
  */
 public abstract class AbstractLeagueCardListDataSource extends BaseContainerSlingModelDataSource
     implements KestrosCardList {
+
+  private static final Logger LOG =
+      LoggerFactory.getLogger(AbstractLeagueCardListDataSource.class);
 
   /**
    * Value of a route parameter: the {@code name} request attribute set by a dynamic-page filter, else
@@ -39,5 +47,24 @@ public abstract class AbstractLeagueCardListDataSource extends BaseContainerSlin
   /** This datasource's content path — passed to services so they can derive the site root. */
   protected String contextPath() {
     return getResource().getPath();
+  }
+
+  /**
+   * Slug of the story page this list sits on: the containing page's name, which is how story pages
+   * are named. Empty when the list is not on a page.
+   */
+  @Nonnull
+  String currentStory() {
+    try {
+      final BaseComponent component = getResource().adaptTo(BaseComponent.class);
+      if (component != null) {
+        return component.getContainingPage().getName();
+      }
+    } catch (final NoValidAncestorException e) {
+      LOG.error("{} is on no page; it has no story of its own: {}",
+          getResource().getPath().replaceAll("[\r\n]", ""),
+          String.valueOf(e.getMessage()).replaceAll("[\r\n]", ""), e);
+    }
+    return "";
   }
 }

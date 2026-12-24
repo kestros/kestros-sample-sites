@@ -17,6 +17,10 @@
              jcr:title="Light background"
              jcr:description="Fills the background light."
              inline="true"/>
+    <bg-white jcr:primaryType="kes:ComponentVariation"
+              jcr:title="White background"
+              jcr:description="Fills the background white."
+              inline="true"/>
     <bg-dark jcr:primaryType="kes:ComponentVariation"
             jcr:title="Dark background"
             jcr:description="Fills the background dark."

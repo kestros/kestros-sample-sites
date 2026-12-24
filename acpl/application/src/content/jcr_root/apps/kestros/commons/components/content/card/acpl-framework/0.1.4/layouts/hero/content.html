@@ -8,6 +8,9 @@
             </sly>
             <h1 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="hero-headline">${card.titleElement.headingText}</h1>
             <p data-sly-test="${card.description}" class="hero-dek">${card.description}</p>
+            <sly data-sly-test="${!card.primaryButton}" data-sly-list.child="${resource.children}">
+                <div data-sly-test="${child.name == 'detailElement'}" class="hero-byline"><sly data-sly-resource="${child}"/></div>
+            </sly>
             <div data-sly-test="${card.primaryButton}" class="mt-3 d-flex gap-2 flex-wrap">
                 <sly data-sly-list.button="${card.buttonGroupElement.buttonsElements}">
                     <a class="btn ${buttonList.first ? 'btn-secondary' : 'btn-outline-light'}" href="${button.href}" role="button">${button.text}</a>
