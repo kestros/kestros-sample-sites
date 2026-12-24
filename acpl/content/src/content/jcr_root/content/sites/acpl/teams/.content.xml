@@ -16,7 +16,7 @@
       </band>
       <wrap layout="plain" variations="[container,my-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
         <grid layout="plain" variations="[row,g-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-          <clubs layout="match-list" kes:datasource="clubs" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+          <clubs layout="match-list" kes:datasource="clubs" cardLayout="club-card" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
         </grid>
       </wrap>
     </main>

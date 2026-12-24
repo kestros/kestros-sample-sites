@@ -386,6 +386,7 @@ td p.tag-badge { display: inline-block; }
 .scoreboard-line { font-size: .78rem; color: rgba(255,255,255,.65); }
 
 /* ---- card: image at the side ---- */
+.col > .card:has(.side-image) { height: 100%; }
 .side-image { flex: none; width: 67px; height: 84px; object-fit: cover; border-radius: .375rem; }
 
 /* ---- table: events ---- */
