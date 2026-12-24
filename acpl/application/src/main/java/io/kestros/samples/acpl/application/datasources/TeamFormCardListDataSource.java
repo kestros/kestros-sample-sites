@@ -51,7 +51,7 @@ public class TeamFormCardListDataSource extends AbstractLeagueCardListDataSource
     for (final Map<String, String> badge : teamService.getFormBadges(resolveClub())) {
       try {
         cards.add(new SyntheticFormCard(badge.get("result"), badge.get("badgeClass"),
-            badge.get("tip"), this, "form", "form-" + i));
+            badge.get("tip"), this, "card", "form-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

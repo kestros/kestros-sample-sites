@@ -1,0 +1,5 @@
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<div class="card figure-card text-center border-0 shadow-sm px-3 py-2 ${card.inlineVariations}">
+    <h3 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="figure-value">${card.titleElement.headingText}</h3>
+    <p data-sly-test="${card.description}" class="figure-label">${card.description}</p>
+</div>

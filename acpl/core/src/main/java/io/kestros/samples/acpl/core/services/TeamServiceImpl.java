@@ -14,6 +14,8 @@ import org.osgi.service.component.annotations.Reference;
 @Component(service = TeamService.class, immediate = true)
 public class TeamServiceImpl extends AbstractDisplayService implements TeamService {
 
+  private static final String LEAGUE_NAME = "Atlantic Coast Premier League";
+
   private static final String[][] STAT_TILES = {
       {"p", "Played"}, {"w", "Won"}, {"d", "Drawn"}, {"l", "Lost"},
       {"gf", "GF"}, {"ga", "GA"}, {"gd", "GD"}, {"pts", "Points"}
@@ -33,8 +35,10 @@ public class TeamServiceImpl extends AbstractDisplayService implements TeamServi
     final Map<String, Object> standing = leagueDataService.getStanding(club);
     header.put("slug", club);
     header.put("name", str(c.get("name")));
-    header.put("place",
-        "Atlantic Coast Premier League — " + ordinal(asInt(standing.get("pos"))) + " Place");
+    final String rank = ordinal(asInt(standing.get("pos"))) + " Place";
+    header.put("league", LEAGUE_NAME);
+    header.put("rank", rank);
+    header.put("place", LEAGUE_NAME + " — " + rank);
     final StringBuilder meta = new StringBuilder(str(c.get("stadium")));
     if (!str(c.get("mgr")).isEmpty()) {
       meta.append(" · Manager: ").append(str(c.get("mgr")));

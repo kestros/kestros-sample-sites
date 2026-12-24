@@ -53,6 +53,11 @@ abstract class AbstractDisplayService {
     return formatDate(iso, "EEE, d MMM yyyy");
   }
 
+  /** {@code 2026-02-07} → {@code Sat 7 Feb}; input unchanged if unparseable. */
+  protected static String formatDateDay(final String iso) {
+    return formatDate(iso, "EEE d MMM");
+  }
+
   private static String formatDate(final String iso, final String pattern) {
     try {
       return LocalDate.parse(iso).format(DateTimeFormatter.ofPattern(pattern, Locale.ENGLISH));

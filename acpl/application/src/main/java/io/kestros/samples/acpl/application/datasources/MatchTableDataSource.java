@@ -46,6 +46,41 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
   }
 
   /**
+   * Whether the table lists the matches of the page's own club, in place of a whole matchweek.
+   *
+   * @return whether only the page's club counts.
+   */
+  private boolean isPageClubOnly() {
+    return "page".equals(getResource().getValueMap().get("clubs", "all"));
+  }
+
+  /**
+   * The matches one club plays in, in the order of the matchweeks.
+   *
+   * @param weeks matches by matchweek.
+   * @param club club slug.
+   * @param limit most matches to return; 0 returns them all.
+   * @return the club's matches.
+   */
+  @SuppressWarnings("unchecked")
+  @Nonnull
+  static List<Map<String, String>> clubMatches(@Nonnull final List<Map<String, Object>> weeks,
+      @Nonnull final String club, final int limit) {
+    final List<Map<String, String>> matches = new ArrayList<>();
+    for (final Map<String, Object> week : weeks) {
+      for (final Map<String, String> match : (List<Map<String, String>>) week.get("matches")) {
+        if (limit > 0 && matches.size() >= limit) {
+          return matches;
+        }
+        if (club.equals(match.get("homeSlug")) || club.equals(match.get("awaySlug"))) {
+          matches.add(match);
+        }
+      }
+    }
+    return matches;
+  }
+
+  /**
    * Column headings of a match table.
    *
    * @param fixtures whether the table shows fixtures rather than results
@@ -122,6 +157,11 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
     final int limit = getResource().getValueMap().get("limit", 0);
     final String matchweek = getResource().getValueMap().get("matchweek", "");
     final String path = getResource().getPath();
+    if (isPageClubOnly()) {
+      return clubMatches(fixtures ? scheduleService.getFixturesByMatchweek(path)
+              : scheduleService.getResultsByMatchweek(path),
+          PageClub.of(getRequest(), getResource()), limit);
+    }
     if (!full && matchweek.isBlank()) {
       return fixtures ? scheduleService.getUpcomingFixtureRows(path, limit)
           : scheduleService.getRecentResultRows(path, limit);
@@ -135,12 +175,13 @@ public class MatchTableDataSource extends BaseContainerSlingModelDataSource
   @Nonnull
   private List<KestrosTableCell> shortCells(@Nonnull final Map<String, String> m,
       final boolean fixtures, final int row) throws ComponentConfigurationException {
-    final String clubLabel = fixtures ? "Name" : "Code";
+    final boolean oneClub = isPageClubOnly();
+    final String clubLabel = fixtures || oneClub ? "Name" : "Code";
     final List<KestrosTableCell> cells = new ArrayList<>();
     cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("base"),
         false, this, "c-" + row + "-0"));
     cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"),
-        fixtures ? m.get("time") : null, this, "c-" + row + "-1"));
+        oneClub ? m.get("shortDate") : fixtures ? m.get("time") : null, this, "c-" + row + "-1"));
     cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("base"),
         !fixtures, this, "c-" + row + "-2"));
     return cells;

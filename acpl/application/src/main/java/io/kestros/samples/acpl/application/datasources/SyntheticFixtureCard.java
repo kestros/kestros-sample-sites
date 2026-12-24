@@ -29,9 +29,34 @@ public class SyntheticFixtureCard extends AbstractLeagueCard {
     this.href = href == null ? "" : href;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return "next-fixture";
+  protected String getCardTitleText() {
+    return oppName;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return meta;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardImageSrc() {
+    return getAssetRoot() + "/crests/" + oppSlug + ".svg";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return href;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "Match preview →";
   }
 
   public String getOppSlug() {

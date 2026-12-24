@@ -35,13 +35,7 @@ public abstract class AbstractLeagueCardListDataSource extends BaseContainerSlin
 
   /** Club slug from the {@code team} route param, else the node's {@code club} property. */
   protected String getTeam() {
-    if (getRequest() != null && getRequest().getAttribute("team") != null) {
-      final String team = String.valueOf(getRequest().getAttribute("team"));
-      if (!team.isEmpty()) {
-        return team;
-      }
-    }
-    return getResource().getValueMap().get("club", "harborside");
+    return PageClub.of(getRequest(), getResource());
   }
 
   /** This datasource's content path — passed to services so they can derive the site root. */
