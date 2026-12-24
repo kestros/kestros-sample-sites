@@ -3,7 +3,7 @@
     <div class="row g-0 align-items-stretch">
         <div data-sly-test="${card.imageElement}" class="col-md-6">
             <sly data-sly-test.image="${card.imageElement}">
-                <a data-sly-test.target="${image.href || card.cardHref}" href="${target}"><img src="${image.imagePath}" alt="${image.altText}" class="featured-card-img"/></a>
+                <a data-sly-test.target="${image.href || card.linkHref}" href="${target}"><img src="${image.imagePath}" alt="${image.altText}" class="featured-card-img"/></a>
                 <img data-sly-test="${!target}" src="${image.imagePath}" alt="${image.altText}" class="featured-card-img"/>
             </sly>
         </div>
@@ -13,7 +13,7 @@
                     <div data-sly-test="${child.name == 'labelElement'}" class="section-heading mb-2"><sly data-sly-resource="${child}"/></div>
                 </sly>
                 <h2 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="h2 fw-bold mb-3">
-                    <a data-sly-test.titleTarget="${card.cardHref}" href="${titleTarget}" class="text-decoration-none text-reset">${card.titleElement.headingText}</a>
+                    <a data-sly-test.titleTarget="${card.linkHref}" href="${titleTarget}" class="text-decoration-none text-reset">${card.titleElement.headingText}</a>
                     <sly data-sly-test="${!titleTarget}">${card.titleElement.headingText}</sly>
                 </h2>
                 <p data-sly-test="${card.description}" class="text-muted mb-0">${card.description}</p>

@@ -1,7 +1,7 @@
 <sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
 <div class="card image-card h-100 border-0 shadow-sm ${card.inlineVariations}">
     <sly data-sly-test.image="${card.imageElement}">
-        <a data-sly-test.target="${image.href || card.cardHref}" href="${target}"><img src="${image.imagePath}" alt="${image.altText}" class="card-img-top"/></a>
+        <a data-sly-test.target="${image.href || card.linkHref}" href="${target}"><img src="${image.imagePath}" alt="${image.altText}" class="card-img-top"/></a>
         <img data-sly-test="${!target}" src="${image.imagePath}" alt="${image.altText}" class="card-img-top"/>
     </sly>
     <div class="card-body d-flex flex-column">
@@ -9,7 +9,7 @@
             <div data-sly-test="${child.name == 'labelElement'}" class="section-heading mb-2"><sly data-sly-resource="${child}"/></div>
         </sly>
         <h5 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="card-title fw-bold mb-1">
-            <a data-sly-test.titleTarget="${card.cardHref}" href="${titleTarget}" class="text-decoration-none text-dark">${card.titleElement.headingText}</a>
+            <a data-sly-test.titleTarget="${card.linkHref}" href="${titleTarget}" class="text-decoration-none text-dark">${card.titleElement.headingText}</a>
             <sly data-sly-test="${!titleTarget}">${card.titleElement.headingText}</sly>
         </h5>
         <p data-sly-test="${card.description}" class="card-text text-muted small mb-auto">${card.description}</p>
