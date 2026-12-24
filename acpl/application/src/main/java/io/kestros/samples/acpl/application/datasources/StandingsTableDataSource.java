@@ -233,6 +233,6 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
       return cell(cell.get("label"), row, col);
     }
     return LeagueTableCells.club(cell.get("slug"), cell.get("label"), cell.get("base"), false, this,
-        "c-" + row + "-" + col);
+        "c-" + row + "-" + col).asClub();
   }
 }

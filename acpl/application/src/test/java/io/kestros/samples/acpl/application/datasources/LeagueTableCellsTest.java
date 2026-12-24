@@ -80,6 +80,32 @@ public class LeagueTableCellsTest {
   }
 
   @Test
+  public void testLeagueTableClubCellTakesTheClubLookOnlyWhereItIsOffered() throws Exception {
+    final SyntheticTableCell plain =
+        LeagueTableCells.club("riverside", "Riverside Town", SITE, false, dataSource, "c").asClub();
+    assertEquals("nothing offered, nothing added", List.of(), plain.getVariations());
+
+    final List<ComponentVariation> looks = Arrays.asList(offered("gap-2"), offered("fw-bold"),
+        offered("d-flex"), offered("align-items-center"));
+    final ComponentVariationRetrievalService offers =
+        mock(ComponentVariationRetrievalService.class);
+    when(offers.getComponentVariations(any())).thenReturn(looks);
+    when(dataSource.getComponentVariationRetrievalService()).thenReturn(offers);
+    final SyntheticTableCell cell =
+        LeagueTableCells.club("riverside", "Riverside Town", SITE, false, dataSource, "c");
+    assertEquals("only a league table's club cell takes the look", List.of(),
+        cell.getVariations());
+    assertEquals(List.of("d-flex", "align-items-center", "gap-2"), cell.asClub().getVariations()
+        .stream().map(ComponentVariation::getName).collect(Collectors.toList()));
+  }
+
+  private static ComponentVariation offered(final String name) {
+    final ComponentVariation variation = mock(ComponentVariation.class);
+    when(variation.getName()).thenReturn(name);
+    return variation;
+  }
+
+  @Test
   public void testLinkCellHasALineUnderItOnlyWhenThereIsOne() throws Exception {
     final List<KestrosBasicComponentElement> fixture = LeagueTableCells.link("vs",
         SITE + "/matches/1.html", "14:00", dataSource, "c").getCellContentElements();

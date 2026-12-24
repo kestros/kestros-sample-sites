@@ -78,7 +78,7 @@ public class LeagueLeadersTableDataSource extends BaseContainerSlingModelDataSou
                 .asNumeric(),
             LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-1"),
             LeagueTableCells.club(p.get("clubSlug"), p.get("club"), p.get("base"), false, this,
-                "c-" + i + "-2"),
+                "c-" + i + "-2").asClub(),
             new SyntheticTableCell(p.get("value"), this, "tableCell", "c-" + i + "-3")
                 .asNumeric());
         rows.add(new SyntheticTableRow(cells, this, "tableRow", "r-" + i));
