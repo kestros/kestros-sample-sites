@@ -11,12 +11,12 @@
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
-        <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+        <main kes:allowedComponents="[*,*acpl/components/match-filter*]" jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
             <page-header layout="band" variations="[bg-primary,text-white,py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <breadcrumbs jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/navigation/breadcrumbs"/>
                 <heading headingText="Upcoming Fixtures" headingType="h1" variations="[h3,fw-bold,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
             </page-header>
-            <content variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+            <content kes:allowedComponents="[!group:Navigation Components,*,*acpl/components/match-filter*]" variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <match-filter kes:datasource="upcoming-matchweeks" jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-filter"/>
                 <heading-18 headingText="Matchweek 18" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                 <matchweek-18 layout="panel" variations="[mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">

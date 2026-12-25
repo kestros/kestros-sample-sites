@@ -13,8 +13,8 @@
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.0.1/themes/default"
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
-        <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            <match-header-area variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+        <main kes:allowedComponents="[*,*acpl/components/match-header*]" jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+            <match-header-area kes:allowedComponents="[!group:Navigation Components,*,*acpl/components/match-header*]" variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <match-header headingType="h1" match="next" jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-header"/>
             </match-header-area>
             <content variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">

@@ -5,4 +5,5 @@
           sling:resourceSuperType="kestros/commons/components/kestros-parent"
           jcr:title="ACPL Match Filter"
           jcr:description="Client-side filter (matchweek + club) for the results / schedule match lists."
-          componentGroup="ACPL"/>
+          componentGroup="ACPL"
+          parentOnly="{Boolean}true"/>

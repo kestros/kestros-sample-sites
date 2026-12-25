@@ -12,7 +12,7 @@
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.1.4/themes/default"
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
-        <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+        <main kes:allowedComponents="[*,*acpl/components/match-header*]" jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
             <match-header headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-header"/>
             <content variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <grid layout="50-50" variations="[g-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">

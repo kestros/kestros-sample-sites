@@ -6,4 +6,5 @@
           sling:resourceSuperType="kestros/commons/components/content/card"
           jcr:title="ACPL Match Header"
           jcr:description="Two clubs and their score, or the kick-off time of a match not played yet."
-          componentGroup="ACPL"/>
+          componentGroup="ACPL"
+          parentOnly="{Boolean}true"/>

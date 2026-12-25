@@ -11,12 +11,12 @@
             kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.0.1/themes/default"
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
-        <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+        <main kes:allowedComponents="[*,*acpl/components/match-filter*]" jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
             <page-header variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <breadcrumbs jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/navigation/breadcrumbs"/>
                 <heading headingText="Results: Matchweeks 6 to 11" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
             </page-header>
-            <content variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+            <content kes:allowedComponents="[!group:Navigation Components,*,*acpl/components/match-filter*]" variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <match-filter jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-filter"/>
                 <heading-11 headingText="Matchweek 11" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                 <table kes:datasource="results" matchweek="11" rowDetail="full" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
