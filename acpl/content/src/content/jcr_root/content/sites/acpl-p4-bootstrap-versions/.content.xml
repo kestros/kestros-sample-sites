@@ -27,7 +27,7 @@
         </header>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
             <title-strip layout="plain" variations="[acpl-title-strip]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <title text="Atlantic Coast Premier League — Matchweek 18 — Sat 14 Feb" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                <title text="Atlantic Coast Premier League — Matchweek 18 — Thu 19 Feb" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
             </title-strip>
             <hero kes:datasource="hero-story" story="featured" layout="stacked" cardLayout="hero" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
             <dashboard variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
