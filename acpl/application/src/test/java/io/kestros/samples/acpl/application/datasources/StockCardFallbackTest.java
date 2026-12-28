@@ -42,7 +42,7 @@ public class StockCardFallbackTest {
   private BaseSlingModelDataSource dataSource;
 
   @Before
-  public void setUp() {
+  public void setUp() throws Exception {
     final Resource resource = context.create().resource("/content/acpl/jcr:content/cards");
     dataSource = mock(BaseSlingModelDataSource.class);
     when(dataSource.getResourceResolver()).thenReturn(context.resourceResolver());
