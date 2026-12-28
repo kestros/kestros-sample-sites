@@ -4,12 +4,16 @@ import io.kestros.cms.sitebuilding.api.filters.DynamicPageFilter;
 import io.kestros.cms.sitebuilding.api.models.BaseSite;
 import io.kestros.cms.sitebuilding.core.filters.AbstractDynamicPageFilter;
 import io.kestros.samples.league.api.services.LeagueDataService;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.servlet.Filter;
 import org.apache.sling.api.SlingHttpServletRequest;
+import org.apache.sling.api.resource.Resource;
 import org.apache.sling.servlets.annotations.SlingServletFilter;
 import org.apache.sling.servlets.annotations.SlingServletFilterScope;
 import org.osgi.service.component.annotations.Component;
@@ -19,7 +23,7 @@ import org.osgi.service.component.annotations.ReferencePolicyOption;
 
 @Component(service = {Filter.class, DynamicPageFilter.class})
 @SlingServletFilter(scope = SlingServletFilterScope.REQUEST,
-    pattern = "/content/sites/.*/players/(.*\\.html|[^.]*)",
+    pattern = "/(?:content|public)/sites/.*/players/(.*\\.html|[^.]*)",
     methods = "GET")
 public class LeaguePlayerPageFilter extends AbstractDynamicPageFilter {
 
@@ -62,5 +66,15 @@ public class LeaguePlayerPageFilter extends AbstractDynamicPageFilter {
     params.put("dynamicPageTitle", player.getFirstName() + " " + player.getLastName());
     params.put("dynamicPageDescription", player.getPosition() + " #" + player.getNumber() + " for " + teamName);
     return params;
+  }
+
+  @Nonnull
+  @Override
+  public List<String> getItemPaths(@Nonnull BaseSite site, @Nonnull Resource dynamicPage) {
+    if (leagueDataService == null) {
+      return Collections.emptyList();
+    }
+    return leagueDataService.getPlayers().stream().map(player -> "players/" + player.getId())
+        .collect(Collectors.toList());
   }
 }
