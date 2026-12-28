@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Site styles"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <hero-img jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Hero image"
+             jcr:description="Full-width image behind the home-page hero."
+             inline="true"/>
+    <crest-sm jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Small club crest"
+             jcr:description="Shows a club crest at a small, fixed size."
+             inline="true"/>
+    <crest-md jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Medium club crest"
+             jcr:description="Shows a club crest at a medium, fixed size."
+             inline="true"/>
+    <crest-xl jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Large club crest"
+             jcr:description="Shows a club crest at a large, fixed size."
+             inline="true"/>
+    <crest-xxl jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Extra-large club crest"
+              jcr:description="Shows a club crest at its largest size."
+              inline="true"/>
+    <player-portrait jcr:primaryType="kes:ComponentVariation"
+                    jcr:title="Player photo"
+                    jcr:description="The large photo on a player page."
+                    inline="true"/>
+    <squad-portrait jcr:primaryType="kes:ComponentVariation"
+                   jcr:title="Squad photo"
+                   jcr:description="A player's photo in the squad list."
+                   inline="true"/>
+</jcr:root>

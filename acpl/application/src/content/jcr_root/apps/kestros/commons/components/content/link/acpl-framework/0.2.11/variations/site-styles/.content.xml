@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Site styles"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <score-link jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Score link"
+               jcr:description="Makes a score link to its match report."
+               inline="true"/>
+    <result-score-box jcr:primaryType="kes:ComponentVariation"
+                     jcr:title="Result score box"
+                     jcr:description="Boxed score between two clubs in a result."
+                     inline="true"/>
+    <fixture-vs jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Versus mark"
+               jcr:description="The 'v' between two clubs in a fixture."
+               inline="true"/>
+    <club-link jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Club link"
+              jcr:description="Link style for a club's name."
+              inline="true"/>
+    <squad-name jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Squad player name"
+               jcr:description="A player's name in the squad list."
+               inline="true"/>
+</jcr:root>

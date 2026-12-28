@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Gaps"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <gap-2 jcr:primaryType="kes:ComponentVariation"
+          jcr:title="Small gaps between items"
+          jcr:description="0.5rem between items in a row."
+          inline="true"/>
+</jcr:root>
