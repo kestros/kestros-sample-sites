@@ -12,7 +12,7 @@
 
     <groupId>io.kestros.samples</groupId>
     <artifactId>acpl-application</artifactId>
-    <version>0.1.1-SNAPSHOT</version>
+    <version>0.3.1-SNAPSHOT</version>
     <packaging>bundle</packaging>
 
     <name>ACPL — Application</name>
@@ -51,7 +51,7 @@
         <dependency>
             <groupId>io.kestros.cms</groupId>
             <artifactId>kestros-site-building-api</artifactId>
-            <version>0.1.10-SNAPSHOT</version>
+            <version>0.1.11-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <!-- AbstractDynamicPageFilter.getTargetPageContent — added in site-building-core 0.1.7-SNAPSHOT -->
