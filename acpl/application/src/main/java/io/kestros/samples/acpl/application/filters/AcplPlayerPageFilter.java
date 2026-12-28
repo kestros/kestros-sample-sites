@@ -5,6 +5,8 @@ import io.kestros.cms.sitebuilding.api.models.BaseSite;
 import io.kestros.cms.sitebuilding.core.filters.AbstractDynamicPageFilter;
 import io.kestros.samples.acpl.api.services.LeagueDataService;
 import io.kestros.samples.acpl.api.sites.AcplSitePaths;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nonnull;
@@ -70,5 +72,46 @@ public class AcplPlayerPageFilter extends AbstractDynamicPageFilter {
     params.put("dynamicPageDescription",
         String.valueOf(leagueDataService.getClubName(String.valueOf(player.get("club")))));
     return params;
+  }
+
+  @Nonnull
+  @Override
+  public String getMetadataTitle(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return parameters.get("dynamicPageTitle");
+  }
+
+  @Nullable
+  @Override
+  public String getMetadataDescription(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return parameters.get("dynamicPageDescription");
+  }
+
+  @Nullable
+  @Override
+  public String getMetadataImage(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return null;
+  }
+
+  @Nullable
+  @Override
+  public Calendar getMetadataLastModified(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return null;
+  }
+
+  @Override
+  public boolean isMetadataNoIndex(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return false;
+  }
+
+  @Nonnull
+  @Override
+  public Map<String, String> getAdditionalMetadata(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return Collections.emptyMap();
   }
 }
