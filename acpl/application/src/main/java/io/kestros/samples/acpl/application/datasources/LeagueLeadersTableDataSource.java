@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.Nonnull;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
@@ -76,11 +77,11 @@ public class LeagueLeadersTableDataSource extends BaseContainerSlingModelDataSou
         final List<KestrosTableCell> cells = Arrays.asList(
             new SyntheticTableCell(String.valueOf(i + 1), this, "tableCell", "c-" + i + "-0")
                 .asNumeric(),
-            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-1")
-                .withLook(LeagueLook.LEADERS),
+            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-1"),
             LeagueTableCells.club(p.get("clubSlug"), p.get("club"), p.get("base"), false, this,
-                "c-" + i + "-2").asClub().withLook(LeagueLook.LEADERS),
-            new SyntheticTableCell(p.get("value"), this, "tableCell", "c-" + i + "-3")
+                "c-" + i + "-2").marked(StandingsTableDataSource.CLUB_CLASS),
+            new SyntheticTableCell(Objects.toString(p.get("value"), ""), this, "tableCell",
+                "c-" + i + "-3")
                 .asNumeric());
         rows.add(new SyntheticTableRow(cells, this, "tableRow", "r-" + i));
         i++;

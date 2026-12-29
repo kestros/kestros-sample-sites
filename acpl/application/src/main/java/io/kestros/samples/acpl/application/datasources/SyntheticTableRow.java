@@ -49,12 +49,8 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
   @Nonnull
   @Override
   public List<ComponentVariation> getVariations() {
-    final List<ComponentVariation> variations = super.getVariations();
-    if (rowClass == null) {
-      return variations;
-    }
-    variations.addAll(OfferedVariations.of(this, List.of(rowClass)));
-    return variations;
+    return OfferedVariations.addTo(super.getVariations(), this,
+        rowClass == null ? List.of() : List.of(rowClass));
   }
 
   @Nonnull

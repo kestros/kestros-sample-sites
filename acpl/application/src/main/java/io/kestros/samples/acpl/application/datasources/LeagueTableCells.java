@@ -1,8 +1,12 @@
 package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
+import io.kestros.cms.components.basic.api.content.AnchorTarget;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.components.basic.core.content.image.KestrosImageImpl;
+import io.kestros.cms.components.basic.core.content.link.KestrosLinkImpl;
+import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
 import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,8 +18,8 @@ import javax.annotation.Nullable;
  * them: plain Bootstrap or Bulma, the ACPL framework, or a view written for another data source
  * (D-CMS-146). The cells hold no field of their own that a view would have to know about.
  *
- * <p>The parts come plain. A data source that wants a look for them gives the cell a
- * {@link LeagueLook} (D-CMS-107); the table itself has no setting for it.
+ * <p>The parts come plain, and a part there is no data for is left out. A data source names what a
+ * cell holds with {@link SyntheticTableCell#marked}; the site's framework styles it (D-CMS-107).
  */
 final class LeagueTableCells {
 
@@ -35,7 +39,7 @@ final class LeagueTableCells {
    * @throws ComponentConfigurationException the cell or one of its parts could not be built
    */
   @Nonnull
-  static SyntheticTableCell club(@Nonnull final String slug, @Nonnull final String label,
+  static SyntheticTableCell club(@Nullable final String slug, @Nullable final String label,
       @Nonnull final String siteRoot, final boolean crestLast,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
@@ -57,24 +61,29 @@ final class LeagueTableCells {
    * @throws ComponentConfigurationException the cell or one of its parts could not be built
    */
   @Nonnull
-  static SyntheticTableCell club(@Nonnull final String slug, @Nonnull final String label,
+  static SyntheticTableCell club(@Nullable final String slug, @Nullable final String label,
       @Nullable final String record, @Nonnull final String siteRoot, final boolean crestLast,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
-    final String href = siteRoot + "/teams/" + slug + ".html";
-    final String crest =
-        AcplAssetPaths.root(dataSource.getResource().getPath()) + "/crests/" + slug + ".svg";
+    final String href = isBlank(slug) ? null : siteRoot + "/teams/" + slug + ".html";
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(new LeagueParts.Image(crest, label + " crest", href, dataSource));
-    content.add(crestLast ? 0 : 1, link(label, href, dataSource));
-    if (record != null && !record.isEmpty()) {
-      content.add(crestLast ? 0 : 2, textElement(record, dataSource, "recordElement"));
+    if (href != null) {
+      content.add(imageElement(
+          AcplAssetPaths.root(dataSource.getResource().getPath()) + "/crests/" + slug + ".svg",
+          isBlank(label) ? "Club crest" : label + " crest", href, dataSource));
+    }
+    if (!isBlank(label)) {
+      content.add(crestLast ? 0 : content.size(), linkOrText(label, href, dataSource));
+    }
+    if (!isBlank(record)) {
+      content.add(crestLast ? 0 : content.size(),
+          textElement(record, dataSource, "recordElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
   /**
-   * A cell showing one link, with an optional line of text under it.
+   * A cell showing one link, with an optional line of text under it. Without a target it is text.
    *
    * @param text link text
    * @param href link target
@@ -85,12 +94,14 @@ final class LeagueTableCells {
    * @throws ComponentConfigurationException the cell or one of its parts could not be built
    */
   @Nonnull
-  static SyntheticTableCell link(@Nonnull final String text, @Nonnull final String href,
+  static SyntheticTableCell link(@Nullable final String text, @Nullable final String href,
       @Nullable final String detail, @Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String name) throws ComponentConfigurationException {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(link(text, href, dataSource));
-    if (detail != null && !detail.isEmpty()) {
+    if (!isBlank(text)) {
+      content.add(linkOrText(text, href, dataSource));
+    }
+    if (!isBlank(detail)) {
       content.add(textElement(detail, dataSource, "textElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
@@ -107,17 +118,21 @@ final class LeagueTableCells {
    * @throws ComponentConfigurationException the cell or one of its parts could not be built
    */
   @Nonnull
-  static SyntheticTableCell lines(@Nonnull final String text, @Nonnull final String detail,
+  static SyntheticTableCell lines(@Nullable final String text, @Nullable final String detail,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(textElement(text, dataSource, "textElement"));
-    content.add(textElement(detail, dataSource, "detailElement"));
+    if (!isBlank(text)) {
+      content.add(textElement(text, dataSource, "textElement"));
+    }
+    if (!isBlank(detail)) {
+      content.add(textElement(detail, dataSource, "detailElement"));
+    }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
   /**
-   * A linked picture.
+   * A cell showing a linked picture, or nothing when there is no picture.
    *
    * @param imagePath image path.
    * @param alt alternative text.
@@ -128,11 +143,13 @@ final class LeagueTableCells {
    * @throws ComponentConfigurationException when an element cannot be built.
    */
   @Nonnull
-  static SyntheticTableCell image(@Nonnull final String imagePath, @Nonnull final String alt,
-      @Nonnull final String href, @Nonnull final BaseSlingModelDataSource dataSource,
+  static SyntheticTableCell image(@Nullable final String imagePath, @Nullable final String alt,
+      @Nullable final String href, @Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String name) throws ComponentConfigurationException {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(new LeagueParts.Image(imagePath, alt, href, dataSource));
+    if (!isBlank(imagePath)) {
+      content.add(imageElement(imagePath, alt, href, dataSource));
+    }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
@@ -150,17 +167,29 @@ final class LeagueTableCells {
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    if (text != null && !text.isEmpty()) {
+    if (!isBlank(text)) {
       content.add(textElement(text, dataSource, "textElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
+  private static boolean isBlank(@Nullable final String value) {
+    return value == null || value.isBlank();
+  }
+
   @Nonnull
-  private static LeagueParts.Text textElement(@Nonnull final String text,
+  private static KestrosBasicComponentElement imageElement(@Nonnull final String imagePath,
+      @Nullable final String alt, @Nullable final String href,
+      @Nonnull final BaseSlingModelDataSource dataSource) throws ComponentConfigurationException {
+    return new KestrosImageImpl(imagePath, alt, null, null, href, null, null,
+        AnchorTarget.SAME_WINDOW, dataSource, "image", "imageElement", null);
+  }
+
+  @Nonnull
+  private static KestrosBasicComponentElement textElement(@Nonnull final String text,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
-    return new LeagueParts.Text(text, dataSource, name);
+    return new KestrosTextImpl(text, dataSource, "text", name);
   }
 
   /**
@@ -184,15 +213,18 @@ final class LeagueTableCells {
   }
 
   @Nonnull
-  private static LeagueParts.Link link(@Nonnull final String text, @Nonnull final String href,
-      @Nonnull final BaseSlingModelDataSource dataSource) throws ComponentConfigurationException {
-    return linkElement(text, href, null, dataSource);
+  private static KestrosBasicComponentElement linkOrText(@Nonnull final String text,
+      @Nullable final String href, @Nonnull final BaseSlingModelDataSource dataSource)
+      throws ComponentConfigurationException {
+    return isBlank(href) ? textElement(text, dataSource, "textElement")
+        : linkElement(text, href, null, dataSource);
   }
 
   @Nonnull
-  private static LeagueParts.Link linkElement(@Nonnull final String text,
+  private static KestrosBasicComponentElement linkElement(@Nonnull final String text,
       @Nonnull final String href, @Nullable final String ariaLabel,
       @Nonnull final BaseSlingModelDataSource dataSource) throws ComponentConfigurationException {
-    return new LeagueParts.Link(text, href, ariaLabel, dataSource);
+    return new KestrosLinkImpl(text, href, null, AnchorTarget.SAME_WINDOW, null, ariaLabel, null,
+        null, dataSource, "link", "linkElement");
   }
 }

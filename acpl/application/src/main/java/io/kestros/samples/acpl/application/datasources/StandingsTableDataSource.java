@@ -47,6 +47,8 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
   static final String QUALIFY_CLASS = "league-qualify";
   /** Fixed class on a relegation-zone row. */
   static final String RELEGATION_CLASS = "league-relegation";
+  /** Fixed class on a cell holding a club's crest and name. */
+  static final String CLUB_CLASS = "league-club";
 
   @OSGiService
   @Optional
@@ -237,7 +239,6 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
       return cell(cell.get("label"), row, col);
     }
     return LeagueTableCells.club(cell.get("slug"), cell.get("label"), cell.get("base"), false, this,
-        "c-" + row + "-" + col).asClub().withLook(
-            "mini".equals(getColumnsPreset()) ? LeagueLook.MINI_STANDINGS : LeagueLook.STANDINGS);
+        "c-" + row + "-" + col).marked(CLUB_CLASS);
   }
 }

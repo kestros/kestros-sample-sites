@@ -80,29 +80,18 @@ public class LeagueTableCellsTest {
   }
 
   @Test
-  public void testLeagueTableClubCellTakesTheClubLookOnlyWhereItIsOffered() throws Exception {
-    final SyntheticTableCell plain =
-        LeagueTableCells.club("riverside", "Riverside Town", SITE, false, dataSource, "c").asClub();
-    assertEquals("nothing offered, nothing added", List.of(), plain.getVariations());
-
-    final List<ComponentVariation> looks = Arrays.asList(offered("gap-2"), offered("fw-bold"),
-        offered("d-flex"), offered("align-items-center"));
-    final ComponentVariationRetrievalService offers =
-        mock(ComponentVariationRetrievalService.class);
-    when(offers.getComponentVariations(any())).thenReturn(looks);
-    when(dataSource.getComponentVariationRetrievalService()).thenReturn(offers);
-    final SyntheticTableCell cell =
-        LeagueTableCells.club("riverside", "Riverside Town", SITE, false, dataSource, "c");
-    assertEquals("only a league table's club cell takes the look", List.of(),
-        cell.getVariations());
-    assertEquals(List.of("d-flex", "align-items-center", "gap-2"), cell.asClub().getVariations()
-        .stream().map(ComponentVariation::getName).collect(Collectors.toList()));
-  }
-
-  private static ComponentVariation offered(final String name) {
-    final ComponentVariation variation = mock(ComponentVariation.class);
-    when(variation.getName()).thenReturn(name);
-    return variation;
+  public void testMissingPartsAreLeftOut() throws Exception {
+    assertEquals("no club at all", List.of(), LeagueTableCells.club(null, null, SITE, false,
+        dataSource, "c").getCellContentElements());
+    final List<KestrosBasicComponentElement> nameOnly = LeagueTableCells.club("", "Riverside Town",
+        "(1-0-0)", SITE, true, dataSource, "c").getCellContentElements();
+    assertEquals("record, then the name with nothing to link to", 2, nameOnly.size());
+    assertEquals("(1-0-0)", ((KestrosText) nameOnly.get(0)).getText());
+    assertEquals("Riverside Town", ((KestrosText) nameOnly.get(1)).getText());
+    assertEquals("no picture", List.of(), LeagueTableCells.image(null, "Jo Reed", "/jo.html",
+        dataSource, "c").getCellContentElements());
+    assertEquals("no text", List.of(), LeagueTableCells.link(null, null, null, dataSource, "c")
+        .getCellContentElements());
   }
 
   @Test

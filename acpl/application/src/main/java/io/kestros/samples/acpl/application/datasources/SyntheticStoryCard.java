@@ -21,8 +21,7 @@ import javax.annotation.Nullable;
  *
  * <p>Which card layout shows it is the author's choice on the list ({@code cardLayout}), never this
  * card's (D-CMS-146). The plain string getters below exist for the ACPL framework versions up to
- * 0.1.3 and 0.2.11, whose card layouts read them as {@code properties.*}; those versions stay as
- * released.
+ * 0.1.3 and 0.2.12, whose card layouts read them as {@code properties.*}.
  */
 public class SyntheticStoryCard extends BaseContainerSyntheticResource implements KestrosCard {
 

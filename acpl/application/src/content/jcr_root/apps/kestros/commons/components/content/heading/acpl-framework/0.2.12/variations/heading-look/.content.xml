@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Heading look"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <footer-heading jcr:primaryType="kes:ComponentVariation"
+                   jcr:title="Footer heading look"
+                   jcr:description="Small heading style used in the site footer."
+                   inline="true"/>
+    <hero-headline jcr:primaryType="kes:ComponentVariation"
+                  jcr:title="Hero headline"
+                  jcr:description="Large headline over the home-page hero image."
+                  inline="true"/>
+    <section-heading jcr:primaryType="kes:ComponentVariation"
+                    jcr:title="Section heading look"
+                    jcr:description="ACPL's heading style for a page section."
+                    inline="true"/>
+    <team-name jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Team name"
+              jcr:description="Team name style on the team page."
+              inline="true"/>
+</jcr:root>
