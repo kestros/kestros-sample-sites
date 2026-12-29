@@ -6,6 +6,7 @@ import io.kestros.cms.components.basic.api.navigation.KestrosBreadCrumbs;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import io.kestros.cms.components.basic.core.content.link.KestrosLinkImpl;
 import io.kestros.cms.components.basic.core.navigation.breadcrumbs.KestrosBreadCrumbImpl;
+import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.PlayerService;
 import io.kestros.samples.acpl.api.services.TeamService;
 import java.util.ArrayList;
@@ -22,9 +23,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Where a team or player page is on the site: Home, Clubs, the club and, on a player's page, the
- * player. One page serves every club or player, so its own ancestors do not name them. The data
- * source's {@code mode} says which of the two it is.
+ * Where a team, player or match page is on the site: Home, Clubs, the club and, on a player's page,
+ * the player; or Home, Results (Schedule before the match) and the match. One page serves every one
+ * of them, so its own ancestors do not name them. The data source's {@code mode} says which it is.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class LeagueBreadcrumbsDataSource extends BaseSlingModelDataSource
@@ -40,12 +41,16 @@ public class LeagueBreadcrumbsDataSource extends BaseSlingModelDataSource
   @Optional
   private PlayerService playerService;
 
+  @OSGiService
+  @Optional
+  private MatchService matchService;
+
   @Nonnull
   @Override
   public List<KestrosBreadCrumb> getLinkElements() {
+    final String mode = DataSourceSettings.get(getResource(), "mode", "team");
     final List<String[]> steps =
-        "player".equals(DataSourceSettings.get(getResource(), "mode", "team")) ? toPlayer()
-            : toTeam();
+        "player".equals(mode) ? toPlayer() : "match".equals(mode) ? toMatch() : toTeam();
     final List<KestrosBreadCrumb> trail = new ArrayList<>();
     try {
       for (int i = 0; i < steps.size(); i++) {
@@ -81,6 +86,25 @@ public class LeagueBreadcrumbsDataSource extends BaseSlingModelDataSource
     if (!steps.isEmpty()) {
       steps.add(new String[] {player.get("name"),
           player.get("base") + "/players/" + slug + ".html"});
+    }
+    return steps;
+  }
+
+  /** The steps down to a match; none when the league does not know it. */
+  @Nonnull
+  private List<String[]> toMatch() {
+    final String match = PageMatch.of(getRequest(), getResource());
+    final Map<String, String> header = matchService == null ? Map.of()
+        : matchService.getMatchHeader(match, getResource().getPath());
+    final List<String[]> steps = new ArrayList<>();
+    if (!header.isEmpty()) {
+      final String base = header.get("base");
+      steps.add(new String[] {"Home", base + ".html"});
+      steps.add("true".equals(header.get("played"))
+          ? new String[] {"Results", base + "/results.html"}
+          : new String[] {"Schedule", base + "/schedule.html"});
+      steps.add(new String[] {(String) matchService.getMatchSummary(match).get("title"),
+          header.get("href")});
     }
     return steps;
   }
