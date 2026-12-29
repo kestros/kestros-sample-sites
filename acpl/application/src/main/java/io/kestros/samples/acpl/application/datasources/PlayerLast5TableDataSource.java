@@ -74,9 +74,11 @@ public class PlayerLast5TableDataSource extends BaseContainerSlingModelDataSourc
         final List<KestrosTableCell> cells = Arrays.asList(
             cell(m.get("mw"), i, 0),
             LeagueTableCells.club(m.get("oppSlug"), m.get("opp"), m.get("base"), false, this,
-                "c-" + i + "-1"),
-            LeagueTableCells.text(m.get("venue"), this, "c-" + i + "-2"),
-            LeagueTableCells.link(m.get("res"), m.get("href"), null, this, "c-" + i + "-3"),
+                "c-" + i + "-1").withLook(LeagueLook.LAST_MATCHES),
+            LeagueTableCells.text(m.get("venue"), this, "c-" + i + "-2")
+                .withLook(LeagueLook.LAST_MATCHES),
+            LeagueTableCells.link(m.get("res"), m.get("href"), null, this, "c-" + i + "-3")
+                .withLook(LeagueLook.LAST_MATCHES),
             cell(m.get("g"), i, 4).asNumeric(),
             cell(m.get("a"), i, 5).asNumeric(),
             cell(m.get("rating"), i, 6).asNumeric());

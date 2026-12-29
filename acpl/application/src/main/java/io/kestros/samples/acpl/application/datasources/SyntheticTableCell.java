@@ -82,6 +82,16 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
     return this;
   }
 
+  /** Gives the picture, link and text in the cell the league's own look (D-CMS-107). */
+  SyntheticTableCell withLook(@Nonnull final LeagueLook look) {
+    for (final KestrosBasicComponentElement part : content) {
+      if (part instanceof LeagueParts.Part) {
+        ((LeagueParts.Part) part).wear(look);
+      }
+    }
+    return this;
+  }
+
   private boolean boldNumber;
 
   /** A squad table's shirt number: bold where the site's framework has a layout for it. */

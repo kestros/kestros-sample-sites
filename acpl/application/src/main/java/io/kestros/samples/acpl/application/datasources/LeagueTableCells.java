@@ -1,12 +1,8 @@
 package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
-import io.kestros.cms.components.basic.api.content.AnchorTarget;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import io.kestros.cms.components.basic.core.content.image.KestrosImageImpl;
-import io.kestros.cms.components.basic.core.content.link.KestrosLinkImpl;
-import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
 import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,8 +14,8 @@ import javax.annotation.Nullable;
  * them: plain Bootstrap or Bulma, the ACPL framework, or a view written for another data source
  * (D-CMS-146). The cells hold no field of their own that a view would have to know about.
  *
- * <p>How the parts look is authored on the table: {@code imageVariations}, {@code linkVariations}
- * and {@code textVariations} apply to them, as they do for any other table.
+ * <p>The parts come plain. A data source that wants a look for them gives the cell a
+ * {@link LeagueLook} (D-CMS-107); the table itself has no setting for it.
  */
 final class LeagueTableCells {
 
@@ -69,8 +65,7 @@ final class LeagueTableCells {
     final String crest =
         AcplAssetPaths.root(dataSource.getResource().getPath()) + "/crests/" + slug + ".svg";
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(new KestrosImageImpl(crest, label + " crest", null, null, href, null, null,
-        AnchorTarget.SAME_WINDOW, dataSource, "image", "imageElement", null));
+    content.add(new LeagueParts.Image(crest, label + " crest", href, dataSource));
     content.add(crestLast ? 0 : 1, link(label, href, dataSource));
     if (record != null && !record.isEmpty()) {
       content.add(crestLast ? 0 : 2, textElement(record, dataSource, "recordElement"));
@@ -137,8 +132,7 @@ final class LeagueTableCells {
       @Nonnull final String href, @Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String name) throws ComponentConfigurationException {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(new KestrosImageImpl(imagePath, alt, null, null, href, null, null,
-        AnchorTarget.SAME_WINDOW, dataSource, "image", "imageElement", null));
+    content.add(new LeagueParts.Image(imagePath, alt, href, dataSource));
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
@@ -163,10 +157,10 @@ final class LeagueTableCells {
   }
 
   @Nonnull
-  private static KestrosTextImpl textElement(@Nonnull final String text,
+  private static LeagueParts.Text textElement(@Nonnull final String text,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
-    return new KestrosTextImpl(text, dataSource, "text", name);
+    return new LeagueParts.Text(text, dataSource, name);
   }
 
   /**
@@ -190,16 +184,15 @@ final class LeagueTableCells {
   }
 
   @Nonnull
-  private static KestrosLinkImpl link(@Nonnull final String text, @Nonnull final String href,
+  private static LeagueParts.Link link(@Nonnull final String text, @Nonnull final String href,
       @Nonnull final BaseSlingModelDataSource dataSource) throws ComponentConfigurationException {
     return linkElement(text, href, null, dataSource);
   }
 
   @Nonnull
-  private static KestrosLinkImpl linkElement(@Nonnull final String text,
+  private static LeagueParts.Link linkElement(@Nonnull final String text,
       @Nonnull final String href, @Nullable final String ariaLabel,
       @Nonnull final BaseSlingModelDataSource dataSource) throws ComponentConfigurationException {
-    return new KestrosLinkImpl(text, href, null, AnchorTarget.SAME_WINDOW, null, ariaLabel, null,
-        null, dataSource, "link", "linkElement");
+    return new LeagueParts.Link(text, href, ariaLabel, dataSource);
   }
 }

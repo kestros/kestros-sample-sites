@@ -74,9 +74,11 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
         final List<KestrosTableCell> cells = Arrays.asList(
             cell(p.get("num"), i, 0).asBoldNumber(),
             LeagueTableCells.image(p.get("portrait"), p.get("name"), p.get("href"), this,
-                "c-" + i + "-1"),
-            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-2"),
-            LeagueTableCells.text(p.get("pos"), this, "c-" + i + "-3"),
+                "c-" + i + "-1").withLook(LeagueLook.SQUAD),
+            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-2")
+                .withLook(LeagueLook.SQUAD),
+            LeagueTableCells.text(p.get("pos"), this, "c-" + i + "-3")
+                .withLook(LeagueLook.SQUAD),
             cell(p.get("age"), i, 4).asNumeric(),
             cell(p.get("apps"), i, 5).asNumeric(),
             cell(p.get("goals"), i, 6).asNumeric(),
