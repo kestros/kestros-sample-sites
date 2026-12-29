@@ -10,7 +10,8 @@ import javax.annotation.Nullable;
 
 /**
  * Player-detail header, a basic card: the portrait is its image, the player's name its title, the
- * line about them its description and the club its button. In the player's own look,
+ * line about them its description and the club its button. A club without a page is no button; the
+ * line starts with its name. In the player's own look,
  * {@code player-header}, the line starts with the shirt number and position; in any other those are
  * two short texts next to the title.
  */
@@ -56,7 +57,9 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   @Nullable
   @Override
   public String getDescription() {
-    return inOwnLook() ? LeagueCardElements.line(number, pos, meta) : meta;
+    final String unlinkedClub = clubHref.isBlank() ? club : "";
+    return inOwnLook() ? LeagueCardElements.line(unlinkedClub, number, pos, meta)
+        : LeagueCardElements.line(unlinkedClub, meta);
   }
 
   private boolean inOwnLook() {
