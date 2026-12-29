@@ -1,6 +1,7 @@
 package io.kestros.samples.acpl.core.services;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.lang.reflect.Field;
@@ -44,6 +45,17 @@ public class HomePageRowsTest {
       assertTrue("code of the home club", row.get("homeCode").matches("[A-Z]{2,4}"));
       assertTrue("code of the away club", row.get("awayCode").matches("[A-Z]{2,4}"));
       assertTrue("kick-off time alone", row.get("time").matches("\\d{2}:\\d{2}"));
+    }
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testFixturesOfAMatchweekCarryTheDayAndTheTime() {
+    final List<Map<String, Object>> weeks = scheduleService.getFixturesByMatchweek(CONTEXT_PATH);
+    assertFalse(weeks.isEmpty());
+    for (final Map<String, String> row : (List<Map<String, String>>) weeks.get(0).get("matches")) {
+      assertTrue(row.toString(),
+          String.valueOf(row.get("mid")).matches("[A-Z][a-z]{2} \\d{2}:\\d{2}"));
     }
   }
 

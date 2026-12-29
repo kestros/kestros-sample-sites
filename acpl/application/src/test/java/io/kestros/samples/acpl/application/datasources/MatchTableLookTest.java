@@ -9,6 +9,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.endsWith;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -31,6 +32,7 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import org.apache.sling.api.resource.Resource;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
 import org.junit.Rule;
 import org.junit.Test;
@@ -158,12 +160,98 @@ public class MatchTableLookTest {
     assertEquals(0, onPage(service, settings).getRowElements().size());
   }
 
-  private KestrosTable onPage(final ScheduleService service, final Map<String, String> settings)
-      throws Exception {
+  private MatchTableDataSource onPage(final ScheduleService service,
+      final Map<String, String> settings) throws Exception {
     final MatchTableDataSource table = FrameworkSite.prepare(context, new MatchTableDataSource(),
         "scheduleService", service, BULMA, new HashMap<>(settings));
     doReturn(context.request()).when(table).getRequest();
     return table;
+  }
+
+  /** Tables of two sites on one request each link to their own site. */
+  @Test
+  public void testATableOfAnotherSiteReadsItsOwnMatches() throws Exception {
+    final ScheduleService service = mock(ScheduleService.class);
+    when(service.getResultsByMatchweek(anyString())).thenAnswer(call -> {
+      final Map<String, String> match = match();
+      match.put("base", String.valueOf((Object) call.getArgument(0)).startsWith(SITE + "/")
+          ? SITE : "/content/sites/other");
+      return List.of(Map.of("matchweek", "Matchweek 1", "matches", List.of(match)));
+    });
+    final MatchTableDataSource here = onPage(service, Map.of("rowDetail", "full"));
+    final MatchTableDataSource there = onPage(service, Map.of("rowDetail", "full"));
+    final Resource table = spy(here.getResource());
+    when(table.getPath()).thenReturn(SITE + "/results/jcr:content/table");
+    doReturn(table).when(here).getResource();
+    final Resource other = spy(there.getResource());
+    when(other.getPath()).thenReturn("/content/sites/other/results/jcr:content/table");
+    doReturn(other).when(there).getResource();
+    assertTrue(print(here).contains("href=\"" + SITE + "/teams/harborside.html\""));
+    assertTrue(print(there).contains("href=\"/content/sites/other/teams/harborside.html\""));
+  }
+
+  /** The next fixtures say the day as well as the time, with a matchweek picked or not. */
+  @Test
+  public void testShortFixturesShowTheDayAndTheTime() throws Exception {
+    for (final Map<String, Object> settings : List.of(Map.<String, Object>of(),
+        Map.<String, Object>of("matchweek", "1"))) {
+      final String html = print(matches(BULMA, "fixtures", settings));
+      assertTrue(settings + html, html.contains("Sat 15:00"));
+    }
+  }
+
+  @Test
+  public void testAnAuthorPicksHowClubsAreNamed() throws Exception {
+    for (final String mode : List.of("results", "fixtures")) {
+      for (final String detail : List.of("short", "full")) {
+        for (final String[] names : new String[][] {{"full", "Harborside United"},
+            {"short", "Harborside"}, {"code", "HU"}}) {
+          assertEquals(mode + " " + detail, names[1], home(matches(BULMA, mode,
+              Map.of("rowDetail", detail, "clubNames", names[0]))));
+        }
+      }
+    }
+  }
+
+  /** Tables saved before there was a choice keep the names they had. */
+  @Test
+  public void testATableWithoutAChoiceNamesClubsAsBefore() throws Exception {
+    assertEquals("HU", home(matches(BULMA, "results", Map.of())));
+    assertEquals("Harborside United", home(matches(BULMA, "fixtures", Map.of())));
+    for (final String mode : List.of("results", "fixtures")) {
+      assertEquals("Harborside United",
+          home(matches(BULMA, mode, Map.of("rowDetail", "full"))));
+    }
+  }
+
+  @Test
+  public void testTheEditDialogOffersTheClubNames() throws Exception {
+    for (final String source : List.of("results", "fixtures")) {
+      final JsonNode field = new ObjectMapper().readTree(new File("src/main/resources/apps/kestros"
+          + "/commons/components/content/table/datasources/" + source + ".json")).at(
+          "/edit/content/clubNames");
+      assertEquals("Club names", field.path("label").asText());
+      assertEquals("clubNames", field.path("name").asText());
+      final List<String> options = new ArrayList<>();
+      field.path("options").forEach(option -> {
+        if (option.isObject()) {
+          options.add(option.path("value").asText() + "=" + option.path("text").asText());
+        }
+      });
+      assertEquals(List.of("full=Full name", "short=Short name", "code=Code"), options);
+    }
+  }
+
+  private static String home(final KestrosTable table) throws Exception {
+    final Matcher link = Pattern.compile("/teams/harborside\\.html\"[^>]*>([^<]+)</a>")
+        .matcher(print(table));
+    assertTrue(link.find());
+    return link.group(1).trim();
+  }
+
+  private static String print(final KestrosTable table) throws Exception {
+    final String html = new TableMarkup(BULMA).print("no-headings", table, "two-sides");
+    return html.substring(html.indexOf("<tbody"));
   }
 
   /** Screen readers still hear what the columns are, and the row looks stay a table for them. */
@@ -298,6 +386,7 @@ public class MatchTableLookTest {
         {"away", "albion", "Albion FC", "AFC"}}) {
       match.put(side[0] + "Slug", side[1]);
       match.put(side[0] + "Name", side[2]);
+      match.put(side[0] + "Short", side[2].substring(0, side[2].indexOf(' ')));
       match.put(side[0] + "Code", side[3]);
       match.put(side[0] + "Record", "(1-0-0)");
     }
@@ -312,9 +401,12 @@ public class MatchTableLookTest {
     final List<Map<String, Object>> weeks =
         List.of(Map.of("matchweek", "Matchweek 1", "matches", List.of(match())));
     when(service.getResultsByMatchweek(anyString())).thenReturn(weeks);
-    when(service.getFixturesByMatchweek(anyString())).thenReturn(weeks);
+    final Map<String, String> fixture = match();
+    fixture.put("mid", "Sat 15:00");
+    when(service.getFixturesByMatchweek(anyString())).thenReturn(
+        List.of(Map.of("matchweek", "Matchweek 1", "matches", List.of(fixture))));
     when(service.getRecentResultRows(anyString(), anyInt())).thenReturn(List.of(match()));
-    when(service.getUpcomingFixtureRows(anyString(), anyInt())).thenReturn(List.of(match()));
+    when(service.getUpcomingFixtureRows(anyString(), anyInt())).thenReturn(List.of(fixture));
     final Map<String, Object> all = new HashMap<>(settings);
     all.put("mode", mode);
     return FrameworkSite.prepare(context, new MatchTableDataSource(), "scheduleService", service,

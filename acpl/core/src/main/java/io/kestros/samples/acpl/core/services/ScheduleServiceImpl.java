@@ -69,6 +69,7 @@ public class ScheduleServiceImpl extends AbstractDisplayService implements Sched
       row.put("href", base + "/matches/" + str(m.get("id")) + ".html");
       if (fixtures) {
         row.put("time", str(m.get("kickoff")));
+        row.put("mid", str(m.get("day")) + " " + str(m.get("kickoff")));
       } else {
         row.put("score", str(m.get("hg")) + " – " + str(m.get("ag")));
       }
