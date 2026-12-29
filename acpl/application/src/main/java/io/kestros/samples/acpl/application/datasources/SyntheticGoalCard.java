@@ -1,9 +1,7 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.apache.commons.lang3.StringUtils;
@@ -23,7 +21,7 @@ public class SyntheticGoalCard extends AbstractLeagueCard {
   private final String side;
 
   public SyntheticGoalCard(@Nonnull final String minute, @Nonnull final String scorer,
-      @Nonnull final String href, @Nonnull final String teamSlug, @Nonnull final String assist,
+      @Nonnull final String href, @Nonnull final String teamSlug, @Nullable final String assist,
       @Nonnull final String base, @Nonnull final String side,
       @Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String resourcePrefix, @Nullable final String forcedResourceName)
@@ -57,7 +55,7 @@ public class SyntheticGoalCard extends AbstractLeagueCard {
   @Nullable
   @Override
   public String getDescription() {
-    return assist.isEmpty() ? minute + "'" : minute + "' · Assist: " + assist;
+    return StringUtils.isBlank(assist) ? minute + "'" : minute + "' · Assist: " + assist;
   }
 
   @Nullable
@@ -70,30 +68,6 @@ public class SyntheticGoalCard extends AbstractLeagueCard {
   @Override
   protected String getCardLinkText() {
     return "View player";
-  }
-
-  /**
-   * The card, with the minute, the scorer's portrait, the crest of the club that scored (named after
-   * the side it played on) and the assist as elements of their own.
-   */
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    final List<KestrosBasicComponentElement> children = super.getChildElements();
-    final boolean away = "away".equals(side);
-    if (StringUtils.isNotBlank(minute)) {
-      LeagueCardElements.add(children,
-          LeagueCardElements.text(minute + "'", "minuteElement", getCardDataSource()));
-    }
-    LeagueCardElements.add(children, LeagueCardElements.image(portrait, "", null, "portraitElement",
-        getCardDataSource()));
-    LeagueCardElements.add(children, LeagueCardElements.crest(teamSlug, "crest", null,
-        away ? "awayImageElement" : "homeImageElement", getCardDataSource()));
-    if (StringUtils.isNotBlank(assist)) {
-      LeagueCardElements.add(children, LeagueCardElements.text("(assist: " + assist + ")",
-          "assistElement", getCardDataSource()));
-    }
-    return children;
   }
 
   /**

@@ -19,6 +19,14 @@ public abstract class AbstractLeagueCardListDataSource extends BaseContainerSlin
   private static final Logger LOG =
       LoggerFactory.getLogger(AbstractLeagueCardListDataSource.class);
 
+  private final OfferedVariations offeredVariations = new OfferedVariations();
+
+  /** The list's marks lookup. Not a getter, so it is never written out with the list's data. */
+  @Nonnull
+  final OfferedVariations offeredVariations() {
+    return offeredVariations;
+  }
+
   /**
    * Value of a route parameter: the {@code name} request attribute set by a dynamic-page filter, else
    * the same-named node property, else {@code defaultValue}.

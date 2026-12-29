@@ -22,7 +22,7 @@ import org.slf4j.LoggerFactory;
  * {@code variations}, never offers them to an author. A framework that doesn't know a mark renders
  * the plain element.
  *
- * <p>One of these serves a whole table, so the framework is asked once for each mark and not once
+ * <p>One of these serves a whole table or card list, so the framework is asked once for each mark and not once
  * for each cell.
  */
 final class OfferedVariations {
@@ -39,14 +39,18 @@ final class OfferedVariations {
   /**
    * The marks lookup the elements of a data source share.
    *
-   * @param dataSource data source building the table.
-   * @return the table's own, or a new one for a data source that is not a league table.
+   * @param dataSource data source building the table or the card list.
+   * @return the table's or list's own, or a new one for a data source that is not the league's.
    */
   @Nonnull
   static OfferedVariations of(@Nonnull final BaseSlingModelDataSource dataSource) {
-    return dataSource instanceof AbstractLeagueTableDataSource
-        ? ((AbstractLeagueTableDataSource) dataSource).offeredVariations()
-        : new OfferedVariations();
+    if (dataSource instanceof AbstractLeagueTableDataSource) {
+      return ((AbstractLeagueTableDataSource) dataSource).offeredVariations();
+    }
+    if (dataSource instanceof AbstractLeagueCardListDataSource) {
+      return ((AbstractLeagueCardListDataSource) dataSource).offeredVariations();
+    }
+    return new OfferedVariations();
   }
 
   /**

@@ -10,10 +10,13 @@ import javax.annotation.Nullable;
 
 /**
  * Player-detail header, a basic card: the portrait is its image, the player's name its title, the
- * line about them its description, the club its button, and the shirt number and position the two
- * short texts beside the title.
+ * line about them its description and the club its button. In the player's own look,
+ * {@code player-header}, the line starts with the shirt number and position; in any other those are
+ * two short texts next to the title.
  */
 public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
+
+  private static final String OWN_LOOK = "player-header";
 
   private final String name;
   private final String club;
@@ -23,12 +26,13 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   private final String photo;
   private final String base;
   private String clubColor = "";
+  private String clubSlug;
 
   private final String clubHref;
 
   public SyntheticPlayerHeaderCard(@Nonnull final String name, @Nonnull final String club,
       @Nullable final String clubHref, @Nonnull final String number, @Nonnull final String pos,
-      @Nonnull final String meta, @Nonnull final String photo, @Nullable final String base,
+      @Nonnull final String meta, @Nullable final String photo, @Nullable final String base,
       @Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String resourcePrefix, @Nullable final String forcedResourceName)
       throws ComponentConfigurationException {
@@ -52,7 +56,28 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   @Nullable
   @Override
   public String getDescription() {
-    return meta;
+    return inOwnLook() ? LeagueCardElements.line(number, pos, meta) : meta;
+  }
+
+  private boolean inOwnLook() {
+    return LeagueCardElements.isPicked(getCardDataSource(), OWN_LOOK);
+  }
+
+  @Nullable
+  @Override
+  protected String getCardClub() {
+    return clubSlug;
+  }
+
+  /**
+   * Gives the card its club's colour.
+   *
+   * @param clubSlug club slug.
+   * @return this card.
+   */
+  public SyntheticPlayerHeaderCard withClub(@Nullable final String clubSlug) {
+    this.clubSlug = clubSlug;
+    return this;
   }
 
   @Nullable
@@ -65,7 +90,7 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   @Nullable
   @Override
   public KestrosImage getImageElement() {
-    return LeagueCardElements.image(photo, name, null, getCardDataSource());
+    return LeagueCardElements.image(photo, getCardImageAlt(), null, getCardDataSource());
   }
 
   @Nullable
@@ -84,6 +109,9 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   @Override
   public List<KestrosBasicComponentElement> getChildElements() {
     final List<KestrosBasicComponentElement> children = super.getChildElements();
+    if (inOwnLook()) {
+      return children;
+    }
     LeagueCardElements.add(children,
         LeagueCardElements.text(number, "labelElement", getCardDataSource()));
     LeagueCardElements.add(children,

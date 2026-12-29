@@ -1,9 +1,7 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -64,26 +62,6 @@ public class SyntheticMatchHeaderCard extends AbstractLeagueCard {
   @Override
   protected String getCardLinkText() {
     return "Match report";
-  }
-
-  /** The card, with both clubs' crests and names, linked to their pages, and the score. */
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    final List<KestrosBasicComponentElement> children = super.getChildElements();
-    LeagueCardElements.add(children, LeagueCardElements.crest(homeSlug, homeName + " crest", base,
-        "homeImageElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.club(homeName, homeSlug, base, "homeElement",
-            getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(score, "scoreElement", getCardDataSource()));
-    LeagueCardElements.add(children, LeagueCardElements.crest(awaySlug, awayName + " crest", base,
-        "awayImageElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.club(awayName, awaySlug, base, "awayElement",
-            getCardDataSource()));
-    return children;
   }
 
   public String getHomeSlug() {

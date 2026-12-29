@@ -7,7 +7,7 @@
         <div class="container">
             <div class="hero-block">
                 <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'labelElement'}" class="hero-kicker card-text-part"><sly data-sly-resource="${child}"/></div></sly>
-                <h1 data-sly-test="${card.titleElement}" class="hero-headline"><a data-sly-unwrap="${!href}" href="${href}">${card.titleElement.headingText}</a></h1>
+                <h1 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="hero-headline"><a data-sly-unwrap="${!href}" href="${href}">${card.titleElement.headingText}</a></h1>
                 <p data-sly-test="${card.description}" class="hero-dek">${card.description}</p>
                 <div data-sly-test="${byline || card.primaryButton}" class="hero-meta">
                     <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'detailElement'}" class="card-text-part"><sly data-sly-resource="${child}"/></span></sly>

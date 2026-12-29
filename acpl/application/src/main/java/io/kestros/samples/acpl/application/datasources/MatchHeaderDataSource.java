@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.Model;
@@ -29,6 +30,10 @@ public class MatchHeaderDataSource extends BaseContainerSlingModelDataSource
   private MatchService matchService;
 
   private Map<String, Object> summary;
+
+  private Map<String, String> more;
+
+  private List<MatchHeaderClub> clubs;
 
   @Nonnull
   @Override
@@ -50,19 +55,40 @@ public class MatchHeaderDataSource extends BaseContainerSlingModelDataSource
     return (String) getSummary().get(name);
   }
 
+  /** What the summary does not have: the links and, before the match, the places and referee. */
+  @Nonnull
+  private Map<String, String> getMore() {
+    if (more == null) {
+      final String match = PageMatch.of(getRequest(), getResource());
+      final String path = getResource().getPath();
+      more = matchService == null ? new LinkedHashMap<>()
+          : getKickoff() == null ? matchService.getMatchHeader(match, path)
+              : matchService.getPreviewInfo(match, path);
+    }
+    return more;
+  }
+
+  /** Both clubs, home first. Asked for once, however often a view reads them. */
+  @Nonnull
+  private List<MatchHeaderClub> readClubs() {
+    if (clubs == null) {
+      clubs = new ArrayList<>();
+      if (matchService != null) {
+        for (final Map<String, String> club : matchService.getMatchClubs(
+            PageMatch.of(getRequest(), getResource()), getResource().getPath())) {
+          final boolean played = getKickoff() == null;
+          clubs.add(new MatchHeaderClub(club.get("name"), club.get("crest"), club.get("href"),
+              played ? "" : club.get("record"), played ? ""
+                  : getMore().getOrDefault(clubs.isEmpty() ? "homePos" : "awayPos", "")));
+        }
+      }
+    }
+    return clubs;
+  }
+
   @Nullable
   private MatchHeaderClub club(final int index) {
-    if (matchService == null) {
-      return null;
-    }
-    final List<Map<String, String>> clubs = matchService.getMatchClubs(
-        PageMatch.of(getRequest(), getResource()), getResource().getPath());
-    if (clubs.size() <= index) {
-      return null;
-    }
-    final Map<String, String> club = clubs.get(index);
-    return new MatchHeaderClub(club.get("name"), club.get("crest"), club.get("href"),
-        getKickoff() == null ? "" : club.get("record"));
+    return readClubs().size() > index ? readClubs().get(index) : null;
   }
 
   @Nullable
@@ -74,6 +100,9 @@ public class MatchHeaderDataSource extends BaseContainerSlingModelDataSource
   @Nullable
   @Override
   public String getDescription() {
+    if (getKickoff() == null && StringUtils.isNotBlank(getMore().get("meta"))) {
+      return getMore().get("meta");
+    }
     return getDetails().isEmpty() ? null : String.join(" · ", getDetails());
   }
 
@@ -86,7 +115,10 @@ public class MatchHeaderDataSource extends BaseContainerSlingModelDataSource
   @Nullable
   @Override
   public KestrosButtonGroup getButtonGroupElement() {
-    return null;
+    return getKickoff() == null
+        ? LeagueCardElements.buttonGroup("Read the report →", getMore().get("reportHref"), this)
+        : LeagueCardElements.buttonGroup("Read the match preview →",
+            getMore().get("previewHref"), this);
   }
 
   @Nullable
@@ -131,5 +163,11 @@ public class MatchHeaderDataSource extends BaseContainerSlingModelDataSource
   public List<String> getDetails() {
     final Object lines = getSummary().get("lines");
     return lines == null ? new ArrayList<>() : new ArrayList<>((List<String>) lines);
+  }
+
+  @Nullable
+  @Override
+  public String getReferee() {
+    return getKickoff() == null ? null : StringUtils.trimToNull(getMore().get("referee"));
   }
 }

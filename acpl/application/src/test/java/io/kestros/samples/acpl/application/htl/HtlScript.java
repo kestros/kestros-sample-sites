@@ -197,7 +197,20 @@ public final class HtlScript {
       }
     }
 
+    /**
+     * What Sling's XSS protection makes of a value, as far as a view can notice: an address or a
+     * tag name it does not trust is dropped, and a style or script value is not for a view at all.
+     */
     private String escape(final String text, final String context) {
+      if (context.startsWith("style") || context.startsWith("script")) {
+        throw new IllegalStateException(path + " prints " + text + " as " + context);
+      }
+      if ("elementName".equals(context) && !text.matches("(?i)h[1-6]|a|div|span|p|section")) {
+        return "";
+      }
+      if ("uri".equals(context) && !text.matches("(?i)(https?:/|/|#|\\?|mailto:|tel:|[\\w.-]*(/|$)).*")) {
+        return "";
+      }
       return "unsafe".equals(context) ? text
           : text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
               .replace("\"", "&#34;");

@@ -469,7 +469,7 @@ body { font-variant-numeric: tabular-nums lining-nums; }
 .fixture-club .text-muted, .result-club .text-muted { font-size: .78em; color: var(--bulma-text-weak) !important; }
 
 /* ---- editorial ladder ---- */
-.bg-primary h1, .acpl-page-head h1.title { font-size: 1.75rem; }
+.bg-primary h1, .acpl-page-head .title { font-size: 1.75rem; }
 .lead { font-size: 1.25rem; color: hsl(213deg, 25%, 35%); }
 
 .featured-story .title { font-size: 1.6rem; }
@@ -572,7 +572,7 @@ body { background: #eef0f3; }
 .story-lead { display: block; text-decoration: none; }
 .story-lead img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 6px; display: block; }
 .story-lead .kicker { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--acpl-sea); margin-top: .8rem; }
-.story-lead h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.2; color: var(--bulma-text-strong); margin: .25rem 0 .4rem; }
+.story-lead .story-title { font-size: 1.45rem; font-weight: 800; line-height: 1.2; color: var(--bulma-text-strong); margin: .25rem 0 .4rem; }
 .story-lead p { color: var(--bulma-text); }
 .story-lead .meta { font-size: .78rem; color: var(--bulma-text-weak); margin-top: .4rem; }
 .story-row {
@@ -586,9 +586,9 @@ body { background: #eef0f3; }
 }
 .story-row img { width: 110px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; display: block; }
 .story-row .kicker { font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--acpl-sea); }
-.story-row h4 { font-size: .98rem; font-weight: 700; line-height: 1.25; color: var(--bulma-text-strong); margin: .15rem 0; }
+.story-row .story-title { font-size: .98rem; font-weight: 700; line-height: 1.25; color: var(--bulma-text-strong); margin: .15rem 0; }
 .story-row .meta { font-size: .74rem; color: var(--bulma-text-weak); }
-.story-row:hover h4, .story-lead:hover h3 { color: var(--acpl-sea); }
+.story-row:hover .story-title, .story-lead:hover .story-title { color: var(--acpl-sea); }
 
 /* ---- rail modules: tighter ---- */
 .card-header, .card-header.acpl-card-header {
@@ -889,6 +889,16 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--acpl-navy-deep);
 }
 p:not(:last-child) { margin-bottom: 1rem; }
+
+/* A card's heading level is the author's. These looks do not follow it. */
+.card-title { font-size: 1rem; letter-spacing: -.01em; }
+.club-card .card-body .h5 { color: inherit; line-height: inherit; letter-spacing: normal; }
+.acpl-crumb .acpl-crumb-title {
+  margin: 0;
+  color: rgba(255, 255, 255, .7);
+  font: inherit;
+  letter-spacing: normal;
+}
 
 /* --- Spacing scale ------------------------------------------------------- */
 

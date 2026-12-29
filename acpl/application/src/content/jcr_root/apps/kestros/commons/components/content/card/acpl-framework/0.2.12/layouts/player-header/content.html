@@ -1,15 +1,10 @@
 <sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
 <sly data-sly-use.context="${'io.kestros.cms.sitebuilding.api.models.ComponentRequestContext'}" data-sly-test.base="${context.currentPage.site.path}"/>
-<sly data-sly-list.child="${resource.children}"><sly data-sly-test.player="${player || child.name == 'labelElement'}"/></sly>
-<!--/* The club's colour is not a card field. */-->
-<section class="section pt-4 pb-4 acpl-page-head club-keyline ${card.inlineVariations}" style="${[properties.clubColor ? '--club-color: ' : '', properties.clubColor] @ join='', context='styleString'}">
-    <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'labelElement'}" class="player-big-num card-text-part"><sly data-sly-resource="${child}"/></span></sly>
+<section class="section pt-4 pb-4 acpl-page-head club-keyline ${card.inlineVariations}">
     <div class="container">
         <nav class="breadcrumb is-small" aria-label="breadcrumbs">
             <ul>
                 <li data-sly-test="${base}"><a href="${base}.html">Home</a></li>
-                <li data-sly-test="${base && player}"><a href="${base}/teams.html">Clubs</a></li>
-                <li data-sly-test="${player && card.primaryButton}"><a href="${card.primaryButton.href}">${card.primaryButton.text}</a></li>
                 <li data-sly-test="${card.titleElement}" class="is-active"><a aria-current="page">${card.titleElement.headingText}</a></li>
             </ul>
         </nav>
@@ -18,11 +13,9 @@
                 <img class="player-portrait img-fluid" src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}"/>
             </div>
             <div class="col-md-9">
-                <h1 data-sly-test="${card.titleElement}" class="title is-2 mb-2">${card.titleElement.headingText}</h1>
+                <h1 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="title is-2 mb-2">${card.titleElement.headingText}</h1>
                 <p data-sly-test="${card.primaryButton}" class="subtitle is-5 mb-2"><a href="${card.primaryButton.href}">${card.primaryButton.text}</a></p>
-                <div data-sly-test="${player || card.description}" class="player-idline mb-0">
-                    <sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.name == 'labelElement' || child.name == 'detailElement'}"><b class="card-text-part"><sly data-sly-resource="${child}"/></b> ·</sly></sly> ${card.description}
-                </div>
+                <div data-sly-test="${card.description}" class="player-idline mb-0">${card.description}</div>
             </div>
         </div>
     </div>

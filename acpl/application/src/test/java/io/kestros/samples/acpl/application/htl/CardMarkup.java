@@ -7,6 +7,7 @@ import io.kestros.cms.components.basic.api.content.KestrosCard;
 import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.content.KestrosLink;
 import io.kestros.cms.components.basic.api.content.KestrosText;
+import io.kestros.samples.acpl.application.components.MatchHeader;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -14,6 +15,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * The markup a card layout of one framework version prints for a card, with the texts, images,
@@ -43,11 +45,9 @@ public final class CardMarkup {
    *
    * @param layout card layout.
    * @param card the card.
-   * @param properties what the card's resource holds besides the card's own fields.
    * @return markup, with the white space between tags as one space.
    */
-  public String print(final String layout, final KestrosCard card,
-      final Map<String, Object> properties) {
+  public String print(final String layout, final KestrosCard card) {
     final List<Map<String, Object>> children = new ArrayList<>();
     for (final KestrosBasicComponentElement element : card.getChildElements()) {
       final Map<String, Object> child = new HashMap<>();
@@ -57,11 +57,27 @@ public final class CardMarkup {
       children.add(child);
     }
     final Map<String, Object> bindings = new HashMap<>();
-    bindings.put("properties", properties);
     bindings.put("resource", Collections.singletonMap("children", children));
     return new HtlScript(layouts().resolve(layout).resolve("content.html"),
         use -> use.endsWith("ComponentRequestContext") ? context() : model(card), this::include)
         .render(bindings).replaceAll("\\s+", " ").trim();
+  }
+
+  /** Prints the header of a match page. */
+  public String print(final MatchHeader header) {
+    final Map<String, Object> model = model(header);
+    model.put("homeClub", header.getHomeClub());
+    model.put("awayClub", header.getAwayClub());
+    model.put("homeScore", header.getHomeScore());
+    model.put("awayScore", header.getAwayScore());
+    model.put("label", header.getLabel());
+    model.put("kickoff", header.getKickoff());
+    model.put("details", header.getDetails());
+    model.put("referee", header.getReferee());
+    return new HtlScript(Paths.get("src/content/jcr_root/apps/kestros/samples/acpl/components",
+        "match-header/acpl-framework", version, "layouts/default/content.html"),
+        use -> use.endsWith("ComponentRequestContext") ? context() : model, this::include)
+        .render(new HashMap<>()).replaceAll("\\s+", " ").trim();
   }
 
   /** Prints a component that sits in a card or in a table cell. */
@@ -69,8 +85,12 @@ public final class CardMarkup {
     final Object element = included instanceof Map ? ((Map<?, ?>) included).get("element")
         : included;
     if (element instanceof KestrosCard) {
-      return print(((KestrosCard) element).getLayout(), (KestrosCard) element,
-          Collections.emptyMap());
+      return print(((KestrosCard) element).getLayout(), (KestrosCard) element);
+    }
+    if (element instanceof KestrosButtonGroup) {
+      return ((KestrosButtonGroup) element).getButtonsElements().stream()
+          .map(button -> "<a href=\"" + button.getHref() + "\">" + button.getText() + "</a>")
+          .collect(Collectors.joining());
     }
     if (element instanceof KestrosText) {
       return view("text/acpl-framework/" + version + "/content.html", element);
@@ -108,7 +128,9 @@ public final class CardMarkup {
     model.put("titleElement", card.getTitleElement());
     model.put("description", card.getDescription());
     model.put("imageElement", card.getImageElement());
+    model.put("buttonGroup", buttons);
     model.put("buttonGroupElement", buttons);
+    model.put("inlineVariations", card.getInlineVariations());
     model.put("primaryButton", all.isEmpty() ? null : all.get(0));
     return model;
   }

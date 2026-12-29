@@ -40,6 +40,7 @@ public class PlayerServiceImpl extends AbstractDisplayService implements PlayerS
     final String name = str(player.get("name"));
     header.put("name", name);
     header.put("club", leagueDataService.getClubName(str(player.get("club"))));
+    header.put("clubSlug", str(player.get("club")));
     header.put("clubHref",
         siteRoot(contextPath) + "/teams/" + str(player.get("club")) + ".html");
     header.put("number", "#" + str(player.get("num")));

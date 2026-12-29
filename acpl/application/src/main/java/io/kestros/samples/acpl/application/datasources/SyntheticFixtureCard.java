@@ -1,15 +1,14 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
+import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Next-fixture card (opponent crest slug, opponent name, and a Home/Away · date · kickoff meta line),
- * rendered by the {@code next-fixture} card layout.
+ * Next-fixture card: the opponent's crest, linked to the club's page, its name, a line with
+ * Home/Away · date · kickoff, and a button to the match.
  */
 public class SyntheticFixtureCard extends AbstractLeagueCard {
 
@@ -46,7 +45,14 @@ public class SyntheticFixtureCard extends AbstractLeagueCard {
   @Nullable
   @Override
   protected String getCardImageSrc() {
-    return getAssetRoot() + "/crests/" + oppSlug + ".svg";
+    return crestOf(oppSlug);
+  }
+
+  @Nullable
+  @Override
+  public KestrosImage getImageElement() {
+    return LeagueCardElements.image(getCardImageSrc(), oppName + " crest",
+        base + "/teams/" + oppSlug + ".html", getCardDataSource());
   }
 
   @Nullable
@@ -59,18 +65,6 @@ public class SyntheticFixtureCard extends AbstractLeagueCard {
   @Override
   protected String getCardLinkText() {
     return "Match preview →";
-  }
-
-  /** The card, with the opponent's crest and name linked to the club's page. */
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    final List<KestrosBasicComponentElement> children = super.getChildElements();
-    LeagueCardElements.add(children, LeagueCardElements.crest(oppSlug, oppName + " crest", base,
-        "clubImageElement", getCardDataSource()));
-    LeagueCardElements.add(children, LeagueCardElements.club(oppName, oppSlug, base, "clubElement",
-        getCardDataSource()));
-    return children;
   }
 
   public String getOppSlug() {

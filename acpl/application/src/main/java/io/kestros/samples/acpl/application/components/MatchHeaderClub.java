@@ -9,13 +9,15 @@ public final class MatchHeaderClub {
   private final String crest;
   private final String page;
   private final String record;
+  private final String place;
 
   public MatchHeaderClub(@Nonnull final String name, @Nonnull final String crest,
-      @Nonnull final String page, @Nonnull final String record) {
+      @Nonnull final String page, @Nonnull final String record, @Nonnull final String place) {
     this.name = name;
     this.crest = crest;
     this.page = page;
     this.record = record;
+    this.place = place;
   }
 
   @Nonnull
@@ -39,5 +41,11 @@ public final class MatchHeaderClub {
   @Nonnull
   public String getRecord() {
     return record;
+  }
+
+  /** Place in the league table, such as "3rd"; empty when the match is played. */
+  @Nonnull
+  public String getPlace() {
+    return place;
   }
 }
