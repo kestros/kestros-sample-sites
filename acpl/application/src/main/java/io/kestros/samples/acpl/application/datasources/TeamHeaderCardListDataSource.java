@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Team-detail header, keyed on the {@code team} route param. Thin adapter over
  * {@link TeamService#getTeamHeader}; one {@link SyntheticTeamHeaderCard} rendered by the
- * {@code team-header} card layout.
+ * {@code banner-header} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TeamHeaderCardListDataSource extends AbstractLeagueCardListDataSource {

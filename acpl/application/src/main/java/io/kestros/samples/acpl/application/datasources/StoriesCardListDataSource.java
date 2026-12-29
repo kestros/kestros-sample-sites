@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Latest-news card list. Thin adapter over {@link StoryService#getStoryCards}; a {@code limit}
- * property trims the list (e.g. 3 on the home widget). Cards render via the {@code story-card} layout.
+ * property trims the list (e.g. 3 on the home widget). Cards render via the {@code image-card} layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class StoriesCardListDataSource extends AbstractLeagueCardListDataSource {

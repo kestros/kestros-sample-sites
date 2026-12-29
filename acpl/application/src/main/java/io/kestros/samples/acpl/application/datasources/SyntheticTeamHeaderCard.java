@@ -17,6 +17,7 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
 
+  /** Its first name; framework 0.2.12 has it as {@code banner-header}. */
   private static final String OWN_LOOK = "team-header";
 
   private final String slug;
@@ -53,7 +54,7 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
   }
 
   private boolean inOwnLook() {
-    return LeagueCardElements.isShownIn(getCardDataSource(), OWN_LOOK);
+    return LeagueCardElements.isShownIn(this, getCardDataSource(), OWN_LOOK);
   }
 
   @Nullable

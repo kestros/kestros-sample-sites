@@ -9,6 +9,7 @@ import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.components.basic.core.BaseSyntheticResource;
 import io.kestros.cms.components.basic.core.content.button.KestrosButtonImpl;
 import io.kestros.cms.components.basic.core.content.buttongroup.KestrosButtonGroupImpl;
 import io.kestros.cms.components.basic.core.content.heading.KestrosHeadingImpl;
@@ -56,13 +57,16 @@ final class LeagueCardElements {
   /**
    * Whether a card is shown in the look of its own: picked on the list, or because none was.
    *
+   * @param card the card
    * @param dataSource data source the card was built by
-   * @param look the card's own layout
+   * @param look first name of the card's own layout; a framework version may have it under a later one
    * @return True when it is the one the card is shown in.
    */
-  static boolean isShownIn(@Nonnull final BaseSlingModelDataSource dataSource,
-      @Nonnull final String look) {
-    return look.equals(layout(dataSource, look));
+  static boolean isShownIn(@Nonnull final BaseSyntheticResource card,
+      @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String look) {
+    final String picked = layout(dataSource, look);
+    return look.equals(picked)
+        || OfferedVariations.of(dataSource).isLaterNameOf(card, picked, look);
   }
 
   /**

@@ -508,12 +508,6 @@ body { background: #eef0f3; }
 .hero-dek { max-width: 560px; font-size: .95rem; }
 
 /* ---- newspaper story column ---- */
-.story-lead { display: block; text-decoration: none; }
-.story-lead img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 6px; display: block; }
-.story-lead .kicker { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--acpl-sea); margin-top: .8rem; }
-.story-lead .story-title { font-size: 1.45rem; font-weight: 800; line-height: 1.2; color: var(--bulma-text-strong); margin: .25rem 0 .4rem; }
-.story-lead p { color: var(--bulma-text); }
-.story-lead .meta { font-size: .78rem; color: var(--bulma-text-weak); margin-top: .4rem; }
 .story-row {
   display: grid;
   grid-template-columns: 110px 1fr;
@@ -527,7 +521,7 @@ body { background: #eef0f3; }
 .story-row .kicker { font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--acpl-sea); }
 .story-row .story-title { font-size: .98rem; font-weight: 700; line-height: 1.25; color: var(--bulma-text-strong); margin: .15rem 0; }
 .story-row .meta { font-size: .74rem; color: var(--bulma-text-weak); }
-.story-row:hover .story-title, .story-lead:hover .story-title { color: var(--acpl-sea); }
+.story-row:hover .story-title { color: var(--acpl-sea); }
 
 /* ---- rail modules: tighter ---- */
 .card-header, .card-header.acpl-card-header {
@@ -788,7 +782,7 @@ td.standings-relegation { background: rgba(157,37,49,.10) !important; border: 0 
 
 /* Element selectors, not :where(). minireset's h1..h6 rule is an element
    selector at 0,0,1 and would beat a zero-specificity one. Component rules
-   such as .story-lead h3 still win over these. */
+   such as .story-row .story-title still win over these. */
 h1 { font-size: 2.25rem; }
 h2 { font-size: 1.9rem; letter-spacing: -.02em; }
 h3 { font-size: 1.2rem; }

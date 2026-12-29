@@ -54,7 +54,7 @@ public class ClubTrailPagesTest {
 
   @Test
   public void testTheHeadersPrintNoTrail() throws Exception {
-    for (final String look : Arrays.asList("team-header", "player-header")) {
+    for (final String look : Arrays.asList("banner-header", "profile-header")) {
       final String html = new String(Files.readAllBytes(Path.of("src/content/jcr_root/apps/kestros"
           + "/commons/components/content/card/acpl-framework/0.2.12/layouts", look,
           "content.html")));

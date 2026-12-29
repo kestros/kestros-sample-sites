@@ -6,7 +6,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A single season-statistic tile (value + label), rendered by the {@code stat-tile} card layout.
+ * A single season-statistic tile (value + label), rendered by the {@code figure} card layout.
  */
 public class SyntheticStatCard extends AbstractLeagueCard {
 
