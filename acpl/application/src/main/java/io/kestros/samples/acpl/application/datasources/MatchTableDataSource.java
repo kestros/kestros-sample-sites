@@ -192,12 +192,12 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
     final String clubLabel = fixtures
         || "page".equals(getResource().getValueMap().get("clubs", "all")) ? "Name" : "Code";
     final List<KestrosTableCell> cells = new ArrayList<>();
-    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("base"),
-        false, this, "c-" + row + "-0"));
+    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("homeName"),
+        null, m.get("base"), false, this, "c-" + row + "-0"));
     cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"),
         oneClub ? m.get("shortDate") : fixtures ? m.get("time") : null, this, "c-" + row + "-1"));
-    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("base"),
-        !fixtures, this, "c-" + row + "-2"));
+    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("awayName"),
+        null, m.get("base"), !fixtures, this, "c-" + row + "-2"));
     return cells;
   }
 
@@ -205,12 +205,12 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
   private List<KestrosTableCell> fullCells(@Nonnull final Map<String, String> m,
       final boolean fixtures, final int row) throws ComponentConfigurationException {
     final List<KestrosTableCell> cells = new ArrayList<>();
-    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("homeName"), m.get("homeRecord"),
-        m.get("base"), false, this, "c-" + row + "-0"));
+    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("homeName"), m.get("homeName"),
+        m.get("homeRecord"), m.get("base"), false, this, "c-" + row + "-0"));
     cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"), m.get("date"), this,
         "c-" + row + "-1"));
-    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("awayName"), m.get("awayRecord"),
-        m.get("base"), true, this, "c-" + row + "-2"));
+    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("awayName"), m.get("awayName"),
+        m.get("awayRecord"), m.get("base"), true, this, "c-" + row + "-2"));
     if (fixtures) {
       cells.add(LeagueTableCells.lines(m.get("time"), "KO", this, "c-" + row + "-3"));
       cells.add(LeagueTableCells.labelledLink("Preview", m.get("href"),

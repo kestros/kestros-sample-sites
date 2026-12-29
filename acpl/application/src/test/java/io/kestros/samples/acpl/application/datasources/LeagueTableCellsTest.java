@@ -77,10 +77,10 @@ public class LeagueTableCellsTest {
   @Test
   public void testClubCellCanPutTheCrestLast() throws Exception {
     final List<KestrosBasicComponentElement> content = LeagueTableCells.club("riverside", "RIV",
-        SITE, true, dataSource, "c").getCellContentElements();
+        "Riverside Town", null, SITE, true, dataSource, "c").getCellContentElements();
 
     assertEquals("RIV", ((KestrosLink) content.get(0)).getText());
-    assertEquals("RIV crest", ((KestrosImage) content.get(1)).getAltText());
+    assertEquals("Riverside Town crest", ((KestrosImage) content.get(1)).getAltText());
   }
 
   @Test
@@ -88,7 +88,7 @@ public class LeagueTableCellsTest {
     assertEquals("no club at all", List.of(), LeagueTableCells.club(null, null, SITE, false,
         dataSource, "c").getCellContentElements());
     final List<KestrosBasicComponentElement> nameOnly = LeagueTableCells.club("", "Riverside Town",
-        "(1-0-0)", SITE, true, dataSource, "c").getCellContentElements();
+        "Riverside Town", "(1-0-0)", SITE, true, dataSource, "c").getCellContentElements();
     assertEquals("record, then the name with nothing to link to", 2, nameOnly.size());
     assertEquals("(1-0-0)", ((KestrosText) nameOnly.get(0)).getText());
     assertEquals("Riverside Town", ((KestrosText) nameOnly.get(1)).getText());
@@ -138,18 +138,21 @@ public class LeagueTableCellsTest {
   @Test
   public void testClubCellPutsTheRecordBesideTheName() throws Exception {
     final List<KestrosBasicComponentElement> home = LeagueTableCells.club("riverside",
-        "Riverside Town", "(10-2-5)", SITE, false, dataSource, "c").getCellContentElements();
+        "Riverside Town", "Riverside Town", "(10-2-5)", SITE, false, dataSource, "c")
+        .getCellContentElements();
     assertEquals("Riverside Town", ((KestrosLink) home.get(1)).getText());
     assertEquals("(10-2-5)", ((KestrosText) home.get(2)).getText());
 
     final List<KestrosBasicComponentElement> away = LeagueTableCells.club("riverside",
-        "Riverside Town", "(10-2-5)", SITE, true, dataSource, "c").getCellContentElements();
+        "Riverside Town", "Riverside Town", "(10-2-5)", SITE, true, dataSource, "c")
+        .getCellContentElements();
     assertEquals("(10-2-5)", ((KestrosText) away.get(0)).getText());
     assertEquals("Riverside Town", ((KestrosLink) away.get(1)).getText());
     assertEquals("Riverside Town crest", ((KestrosImage) away.get(2)).getAltText());
 
     assertEquals("a blank record adds nothing", 2, LeagueTableCells.club("riverside",
-        "Riverside Town", "", SITE, false, dataSource, "c").getCellContentElements().size());
+        "Riverside Town", "Riverside Town", "", SITE, false, dataSource, "c")
+        .getCellContentElements().size());
   }
 
   @Test

@@ -64,7 +64,8 @@ public final class CardMarkup {
         .render(bindings).replaceAll("\\s+", " ").trim();
   }
 
-  private String include(final Object included) {
+  /** Prints a component that sits in a card or in a table cell. */
+  String include(final Object included) {
     final Object element = included instanceof Map ? ((Map<?, ?>) included).get("element")
         : included;
     if (element instanceof KestrosCard) {

@@ -43,7 +43,7 @@ final class LeagueTableCells {
       @Nonnull final String siteRoot, final boolean crestLast,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
-    return club(slug, label, null, siteRoot, crestLast, dataSource, name);
+    return club(slug, label, label, null, siteRoot, crestLast, dataSource, name);
   }
 
   /**
@@ -52,6 +52,7 @@ final class LeagueTableCells {
    *
    * @param slug club slug; names the crest and the club page
    * @param label the club's name or short code
+   * @param clubName the club's name, which says whose crest it is
    * @param record the club's record, such as "(10-2-5)", or null for none
    * @param siteRoot root of the site the club page is on
    * @param crestLast whether the crest follows the name instead of leading it
@@ -62,7 +63,8 @@ final class LeagueTableCells {
    */
   @Nonnull
   static SyntheticTableCell club(@Nullable final String slug, @Nullable final String label,
-      @Nullable final String record, @Nonnull final String siteRoot, final boolean crestLast,
+      @Nullable final String clubName, @Nullable final String record,
+      @Nonnull final String siteRoot, final boolean crestLast,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String name)
       throws ComponentConfigurationException {
     final String href = isBlank(slug) ? null : siteRoot + "/teams/" + slug + ".html";
@@ -70,7 +72,7 @@ final class LeagueTableCells {
     if (href != null) {
       content.add(imageElement(
           AcplAssetPaths.root(dataSource.getResource().getPath()) + "/crests/" + slug + ".svg",
-          isBlank(label) ? "Club crest" : label + " crest", href, dataSource));
+          isBlank(clubName) ? "Club crest" : clubName + " crest", href, dataSource));
     }
     if (!isBlank(label)) {
       content.add(crestLast ? 0 : content.size(), linkOrText(label, href, dataSource));

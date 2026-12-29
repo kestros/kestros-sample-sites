@@ -8,8 +8,8 @@
                 <row layout="plain" variations="[row]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <col layout="plain" variations="[col-lg-10,mx-auto]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                         <previewcard layout="plain" variations="[card,border-0,shadow-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <b layout="plain" variations="[card-body,p-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                <preview layout="match-list" kes:datasource="match-preview" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                            <b kes:allowedComponents="[*,*acpl/components/match-header*]" layout="plain" variations="[card-body,p-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                                <preview headingType="h1" match="next" jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-header"/>
                             </b>
                         </previewcard>
                     </col>
@@ -45,7 +45,7 @@
                 <h2h_h variations="[section-heading,mb-3,mt-4]" headingText="Recent Meetings" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                 <h2hcard layout="plain" variations="[card,border-0,shadow-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <b layout="plain" variations="[card-body,p-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                        <rows layout="match-list" kes:datasource="match-h2h" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                        <rows kes:datasource="match-meetings" match="next" layout="no-headings" variations="[two-sides,large-middle,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                     </b>
                 </h2hcard>
             </wrap>
