@@ -47,4 +47,8 @@ public interface MatchHeader extends KestrosCard {
   /** Lines under the score: date, venue and so on. */
   @Nonnull
   List<String> getDetails();
+
+  /** Referee of a match not played yet, or null when none is named or the match is played. */
+  @Nullable
+  String getReferee();
 }

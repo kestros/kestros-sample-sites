@@ -165,23 +165,42 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
     return rows;
   }
 
+  /**
+   * The season's fixtures or results by matchweek. A page can hold a table for each matchweek, so
+   * they are worked out once and kept on the request for the page's other tables. The rows name
+   * their links from the site's root, which every component of one page shares.
+   */
+  @SuppressWarnings("unchecked")
+  @Nonnull
+  private List<Map<String, Object>> weeks(final boolean fixtures, @Nonnull final String path) {
+    final SlingHttpServletRequest request = getRequest();
+    final String name =
+        MatchTableDataSource.class.getName() + (fixtures ? ".fixtures" : ".results");
+    final Object kept = request == null ? null : request.getAttribute(name);
+    if (kept != null) {
+      return (List<Map<String, Object>>) kept;
+    }
+    final List<Map<String, Object>> weeks = fixtures ? scheduleService.getFixturesByMatchweek(path)
+        : scheduleService.getResultsByMatchweek(path);
+    if (request != null) {
+      request.setAttribute(name, weeks);
+    }
+    return weeks;
+  }
+
   @Nonnull
   private List<Map<String, String>> matches(final boolean fixtures, final boolean full) {
     final int limit = getResource().getValueMap().get("limit", 0);
     final String matchweek = getResource().getValueMap().get("matchweek", "");
     final String path = getResource().getPath();
     if (isOneClubOnly()) {
-      return clubMatches(fixtures ? scheduleService.getFixturesByMatchweek(path)
-              : scheduleService.getResultsByMatchweek(path),
-          getClub(), limit);
+      return clubMatches(weeks(fixtures, path), getClub(), limit);
     }
     if (!full && matchweek.isBlank()) {
       return fixtures ? scheduleService.getUpcomingFixtureRows(path, limit)
           : scheduleService.getRecentResultRows(path, limit);
     }
-    final List<Map<String, String>> matches = matchesOf(
-        fixtures ? scheduleService.getFixturesByMatchweek(path)
-            : scheduleService.getResultsByMatchweek(path), matchweek);
+    final List<Map<String, String>> matches = matchesOf(weeks(fixtures, path), matchweek);
     return limit > 0 && limit < matches.size() ? matches.subList(0, limit) : matches;
   }
 
@@ -192,12 +211,12 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
     final String clubLabel = fixtures
         || "page".equals(getResource().getValueMap().get("clubs", "all")) ? "Name" : "Code";
     final List<KestrosTableCell> cells = new ArrayList<>();
-    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("base"),
-        false, this, "c-" + row + "-0"));
+    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("homeName"),
+        null, m.get("base"), false, this, "c-" + row + "-0"));
     cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"),
         oneClub ? m.get("shortDate") : fixtures ? m.get("time") : null, this, "c-" + row + "-1"));
-    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("base"),
-        !fixtures, this, "c-" + row + "-2"));
+    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("awayName"),
+        null, m.get("base"), !fixtures, this, "c-" + row + "-2"));
     return cells;
   }
 
@@ -205,12 +224,12 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
   private List<KestrosTableCell> fullCells(@Nonnull final Map<String, String> m,
       final boolean fixtures, final int row) throws ComponentConfigurationException {
     final List<KestrosTableCell> cells = new ArrayList<>();
-    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("homeName"), m.get("homeRecord"),
-        m.get("base"), false, this, "c-" + row + "-0"));
+    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("homeName"), m.get("homeName"),
+        m.get("homeRecord"), m.get("base"), false, this, "c-" + row + "-0"));
     cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"), m.get("date"), this,
         "c-" + row + "-1"));
-    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("awayName"), m.get("awayRecord"),
-        m.get("base"), true, this, "c-" + row + "-2"));
+    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("awayName"), m.get("awayName"),
+        m.get("awayRecord"), m.get("base"), true, this, "c-" + row + "-2"));
     if (fixtures) {
       cells.add(LeagueTableCells.lines(m.get("time"), "KO", this, "c-" + row + "-3"));
       cells.add(LeagueTableCells.labelledLink("Preview", m.get("href"),

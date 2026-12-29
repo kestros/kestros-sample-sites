@@ -64,4 +64,10 @@ public class MatchHeaderComponent extends CardDataSourceComponent implements Mat
   public List<String> getDetails() {
     return getMatchHeader().getDetails();
   }
+
+  @Nullable
+  @Override
+  public String getReferee() {
+    return getMatchHeader().getReferee();
+  }
 }

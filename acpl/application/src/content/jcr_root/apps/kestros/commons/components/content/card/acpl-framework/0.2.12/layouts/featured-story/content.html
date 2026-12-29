@@ -9,7 +9,7 @@
         <div class="${card.imageElement ? 'column is-half' : 'column'}">
             <div class="p-5">
                 <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'labelElement'}" class="is-uppercase has-text-weight-bold is-size-7 mb-2 card-text-part"><sly data-sly-resource="${child}"/></div></sly>
-                <h2 data-sly-test="${card.titleElement}" class="title is-3 mb-3"><a data-sly-unwrap="${!href}" class="has-text-inherit" href="${href}">${card.titleElement.headingText}</a></h2>
+                <h2 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="title is-3 mb-3"><a data-sly-unwrap="${!href}" class="has-text-inherit" href="${href}">${card.titleElement.headingText}</a></h2>
                 <p data-sly-test="${card.description}" class="mb-4">${card.description}</p>
                 <div data-sly-test="${byline || card.primaryButton}" class="d-flex justify-content-between align-items-center pt-3 border-top">
                     <div class="is-size-7 mb-0 card-text-part"><sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.name == 'detailElement'}" data-sly-resource="${child}"/></sly></div>

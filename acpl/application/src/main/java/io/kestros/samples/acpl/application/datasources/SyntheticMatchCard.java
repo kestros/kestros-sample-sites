@@ -15,11 +15,10 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A single match row (result or fixture), rendered through the {@code result-row} / {@code fixture-row}
- * card layout. The match-up line is its title and its button goes to the match; there is no image. The
- * two crests, the two clubs and the score or kickoff are basic images, links and a text next to
- * those. The plain strings are for the released framework versions, whose layouts read them as
- * {@code properties.homeSlug} etc.
+ * A single match (result or fixture). The match-up line is its title and its button goes to the
+ * match; there is no image. The plain strings are for the released framework versions, whose
+ * {@code result-row} and {@code fixture-row} layouts read them as {@code properties.homeSlug} etc. A
+ * page on a later version shows match rows with the ACPL Matches table.
  */
 public class SyntheticMatchCard extends BaseContainerSyntheticResource implements KestrosCard {
 
@@ -39,10 +38,6 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
   private String subText = "";
   private String homeGoals = "";
   private String awayGoals = "";
-  private boolean wide;
-  private String homeRecord;
-  private String awayRecord;
-  private String buttonText = "Match centre";
   private final BaseSlingModelDataSource cardDataSource;
 
   public SyntheticMatchCard(@Nonnull String layoutName, @Nonnull String base,
@@ -83,7 +78,7 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
 
   @Override
   public String getLayout() {
-    return wide ? layoutName : LeagueCardElements.layout(cardDataSource, layoutName);
+    return LeagueCardElements.layout(cardDataSource, layoutName);
   }
 
   public String getBase() {
@@ -154,7 +149,7 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
   @Nullable
   @Override
   public KestrosButtonGroup getButtonGroupElement() {
-    return LeagueCardElements.buttonGroup(buttonText, matchHref, cardDataSource);
+    return LeagueCardElements.buttonGroup("Match centre", matchHref, cardDataSource);
   }
 
   @Nonnull
@@ -166,45 +161,7 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
     final List<KestrosBasicComponentElement> children = new ArrayList<>();
     LeagueCardElements.add(children, getTitleElement());
     LeagueCardElements.add(children, getButtonGroupElement());
-    LeagueCardElements.add(children, LeagueCardElements.crest(homeSlug, "crest", base,
-        "homeImageElement", cardDataSource));
-    LeagueCardElements.add(children, LeagueCardElements.club(homeShort, homeSlug, base,
-        "homeShortElement", cardDataSource));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(mid, "scoreElement", cardDataSource));
-    LeagueCardElements.add(children, LeagueCardElements.club(awayShort, awaySlug, base,
-        "awayShortElement", cardDataSource));
-    LeagueCardElements.add(children, LeagueCardElements.crest(awaySlug, "crest", base,
-        "awayImageElement", cardDataSource));
-    if (wide) {
-      LeagueCardElements.add(children, LeagueCardElements.club(homeName, homeSlug, base,
-          "homeElement", cardDataSource));
-      LeagueCardElements.add(children,
-          LeagueCardElements.text(homeRecord, "homeRecordElement", cardDataSource));
-      LeagueCardElements.add(children, LeagueCardElements.club(awayName, awaySlug, base,
-          "awayElement", cardDataSource));
-      LeagueCardElements.add(children,
-          LeagueCardElements.text(awayRecord, "awayRecordElement", cardDataSource));
-    }
     return children;
-  }
-
-  /**
-   * Makes this the full-width row of a matchweek: the clubs' full names and records are shown too,
-   * and the layout stays the row's own whatever layout the author picked for the list.
-   *
-   * @param homeRecord the home club's record, may be blank
-   * @param awayRecord the away club's record, may be blank
-   * @param buttonText text of the button to the match
-   * @return this card.
-   */
-  SyntheticMatchCard asWideRow(@Nullable final String homeRecord,
-      @Nullable final String awayRecord, @Nonnull final String buttonText) {
-    this.wide = true;
-    this.homeRecord = homeRecord;
-    this.awayRecord = awayRecord;
-    this.buttonText = buttonText;
-    return this;
   }
 
   /** Optional context line under the score box (e.g. "MW8 · 2025-26" on head-to-head rows). */

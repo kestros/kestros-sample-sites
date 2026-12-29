@@ -1,15 +1,10 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import org.apache.commons.lang3.StringUtils;
 
 /**
  * Pre-match info block for an unplayed match, rendered by the {@code match-preview-info} card
@@ -41,12 +36,7 @@ public class SyntheticMatchPreviewCard extends AbstractLeagueCard {
   @Nullable
   @Override
   public String getDescription() {
-    return joined(getDate(), getKickoff(), getVenue());
-  }
-
-  @Nonnull
-  private static String joined(final String... parts) {
-    return Stream.of(parts).filter(StringUtils::isNotBlank).collect(Collectors.joining(" · "));
+    return LeagueCardElements.line(getDate(), getKickoff(), getVenue());
   }
 
   @Nullable
@@ -59,39 +49,6 @@ public class SyntheticMatchPreviewCard extends AbstractLeagueCard {
   @Override
   protected String getCardLinkText() {
     return "Read the match preview";
-  }
-
-  /**
-   * The card, with both clubs' crests, names and league places, and the match's kickoff, date and
-   * ground, and referee as elements of their own.
-   */
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    final List<KestrosBasicComponentElement> children = super.getChildElements();
-    LeagueCardElements.add(children, LeagueCardElements.crest(getHomeSlug(),
-        getHomeName() + " crest", getBase(), "homeImageElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.club(getHomeName(), getHomeSlug(), getBase(),
-            "homeElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(getHomePos(), "homePositionElement", getCardDataSource()));
-    LeagueCardElements.add(children, LeagueCardElements.crest(getAwaySlug(),
-        getAwayName() + " crest", getBase(), "awayImageElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.club(getAwayName(), getAwaySlug(), getBase(),
-            "awayElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(getAwayPos(), "awayPositionElement", getCardDataSource()));
-    LeagueCardElements.add(children, LeagueCardElements.text(
-        getHomeName() + " vs " + getAwayName(), "breadcrumbElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(getKickoff(), "kickoffElement", getCardDataSource()));
-    LeagueCardElements.add(children, LeagueCardElements.text(
-        joined(getDate(), getVenue()), "venueElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(getReferee(), "refereeElement", getCardDataSource()));
-    return children;
   }
 
   public String getBase() {

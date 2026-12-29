@@ -209,18 +209,10 @@
 .hero-category { font-size: .8rem; font-weight: 700; text-transform: uppercase; color: #fff; }
 .hero-headline { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.05; color: #fff; }
 .hero-dek { color: rgba(255,255,255,.85); margin-top: .6rem; max-width: 640px; }
-
-.stat-bar-row { }
-.stat-bar { height: 8px; border-radius: var(--bulma-radius); overflow: hidden; background: var(--bulma-background); display: flex; }
-.stat-bar-home { background: var(--bulma-link); }
-.stat-bar-away { background: var(--bulma-text-weak); }
-.stat-bar-label { font-size: .7rem; letter-spacing: .05em; }
-
 .match-header .match-score { font-size: 3rem; font-weight: 800; }
 .team-header { padding: 1.5rem 0; }
 .acpl-page-band { padding: .55rem 0; border-bottom: 1px solid var(--bulma-border); margin-bottom: 1.5rem; }
 .acpl-crumb { font-size: .85rem; }
-.acpl-mw-group h5 { font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; }
 .acpl-title-strip { padding: .4rem 0; text-align: center; font-size: .8rem; font-weight: 600; background: var(--bulma-background); }
 .acpl-title-strip p { margin: 0; }
 .acpl-footer { padding: 2rem 0; background: var(--bulma-background); }
@@ -257,9 +249,6 @@ body > .container { flex-grow: 0; }
 /* A6: standings zones — markers on rows, matching swatches in the legend */
 /* A12: section headings govern their sections */
 .section-heading { font-size: 1.3rem; font-weight: 700; margin-bottom: .75rem; }
-
-/* A14: away side of stat bars gets a real fill (two-segment bar) */
-.stat-bar-away { background: var(--bulma-text-strong); }
 
 /* A8: results rows carry the report affordance column */
 .result-row.result-row-full { grid-template-columns: 1fr auto 1fr auto; }
@@ -394,10 +383,6 @@ body > .container { flex-grow: 0; }
 }
 .story-card .card-title { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 
-/* ---- stat bars: accent vs navy (away no longer reads as empty track) ---- */
-.stat-bar-home { background: var(--acpl-sea); }
-.stat-bar-away { background: var(--acpl-navy); }
-
 /* ---- small mobile polish from the audit ---- */
 @media (max-width: 576px) {
   .hero-headline { font-size: 1.6rem; }
@@ -438,17 +423,6 @@ body { font-variant-numeric: tabular-nums lining-nums; }
 .fixture-vs { min-width: 74px; }
 
 
-/* ---- matchweek group headings: eyebrow + hairline ---- */
-.acpl-mw-group h5 {
-  font-size: .78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--bulma-text-weak);
-  border-bottom: 1px solid var(--bulma-border);
-  padding-bottom: .35rem;
-}
-
 /* ---- schedule KO: one baseline, label first ---- */
 .fixture-time { display: flex; align-items: baseline; justify-content: flex-end; gap: .35rem; }
 .fixture-time p { margin: 0; }
@@ -469,7 +443,7 @@ body { font-variant-numeric: tabular-nums lining-nums; }
 .fixture-club .text-muted, .result-club .text-muted { font-size: .78em; color: var(--bulma-text-weak) !important; }
 
 /* ---- editorial ladder ---- */
-.bg-primary h1, .acpl-page-head h1.title { font-size: 1.75rem; }
+.bg-primary h1, .acpl-page-head .title { font-size: 1.75rem; }
 .lead { font-size: 1.25rem; color: hsl(213deg, 25%, 35%); }
 
 .featured-story .title { font-size: 1.6rem; }
@@ -510,12 +484,7 @@ a.result-score-box:hover, .score-link:hover { color: var(--acpl-sea) !important;
 .acpl-page-head .badge.bg-secondary { background: rgba(255,255,255,.14); color: #fff; }
 
 /* ---- club-color theming: values arrive contrast-gated from the service ---- */
-.club-keyline { border-top: 4px solid var(--club-color, var(--acpl-sea)); }
-.stat-bar-home { background: var(--home-color, var(--acpl-sea)); }
-.stat-bar-away { background: var(--away-color, var(--acpl-navy)); }
-.stat-legend-home { color: var(--home-color, var(--acpl-sea)); font-weight: 700; }
-.stat-legend-away { color: var(--away-color, var(--acpl-navy)); font-weight: 700; }
-
+.club-keyline { border-top: 4px solid var(--club-keyline, var(--club-color, var(--acpl-sea))); }
 /* ---- standings slice: ellipsis row between non-adjacent positions ---- */
 .standings-gap td { text-align: center !important; color: var(--bulma-text-weak); padding: .1rem !important; font-weight: 700; letter-spacing: .3em; }
 
@@ -539,8 +508,6 @@ a.result-score-box:hover, .score-link:hover { color: var(--acpl-sea) !important;
 }
 
 /* stat labels keep their natural case (xG stays xG) */
-.stat-bar-label { text-transform: none; }
-
 /* ==========================================================================
    0.2.6 — COMPOSITION REBUILD
    The page is a composed front page, not stacked equal boxes: gray field,
@@ -572,7 +539,7 @@ body { background: #eef0f3; }
 .story-lead { display: block; text-decoration: none; }
 .story-lead img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 6px; display: block; }
 .story-lead .kicker { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--acpl-sea); margin-top: .8rem; }
-.story-lead h3 { font-size: 1.45rem; font-weight: 800; line-height: 1.2; color: var(--bulma-text-strong); margin: .25rem 0 .4rem; }
+.story-lead .story-title { font-size: 1.45rem; font-weight: 800; line-height: 1.2; color: var(--bulma-text-strong); margin: .25rem 0 .4rem; }
 .story-lead p { color: var(--bulma-text); }
 .story-lead .meta { font-size: .78rem; color: var(--bulma-text-weak); margin-top: .4rem; }
 .story-row {
@@ -586,9 +553,9 @@ body { background: #eef0f3; }
 }
 .story-row img { width: 110px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; display: block; }
 .story-row .kicker { font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--acpl-sea); }
-.story-row h4 { font-size: .98rem; font-weight: 700; line-height: 1.25; color: var(--bulma-text-strong); margin: .15rem 0; }
+.story-row .story-title { font-size: .98rem; font-weight: 700; line-height: 1.25; color: var(--bulma-text-strong); margin: .15rem 0; }
 .story-row .meta { font-size: .74rem; color: var(--bulma-text-weak); }
-.story-row:hover h4, .story-lead:hover h3 { color: var(--acpl-sea); }
+.story-row:hover .story-title, .story-lead:hover .story-title { color: var(--acpl-sea); }
 
 /* ---- rail modules: tighter ---- */
 .card-header, .card-header.acpl-card-header {
@@ -667,8 +634,6 @@ body { background: #eef0f3; }
 .card .fixture-row, .card .result-row { padding: .55rem .85rem; }
 
 /* match page: the datasource legend carries club names — hide the static Home/Away pair */
-.card-body > .d-flex.justify-content-between.small.mb-3:has(~ * .stat-bar-row) { display: none; }
-
 /* home dashboard cards breathe evenly */
 .card { margin-bottom: 0; }
 .col-md-4 > .card:only-child, .col-lg-4 > .card:only-child { height: 100%; }
@@ -688,8 +653,6 @@ body { background: #eef0f3; }
 
 /* full-width list rows: fixed center column so every score/vs shares one axis,
    home left-anchored, away right-anchored, meta far right */
-.acpl-mw-group .result-row, .acpl-mw-group .fixture-row { column-gap: 1.25rem; }
-
 /* M5: ticker keeps its payload on mobile (JS trims the league name) + gutter */
 .acpl-title-strip { padding-left: .9rem; padding-right: .9rem; }
 
@@ -747,27 +710,9 @@ td.standings-relegation { background: rgba(157,37,49,.10) !important; border: 0 
 .player-idline { font-size: 1rem; color: rgba(255,255,255,.85); letter-spacing: .02em; }
 .player-idline b { color: #fff; }
 .acpl-page-head { position: relative; overflow: hidden; }
-.player-big-num {
-  position: absolute;
-  right: 2rem; top: 50%;
-  transform: translateY(-50%);
-  font-size: 9rem;
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(255,255,255,.08);
-  pointer-events: none;
-}
-
 /* match page type floor comes up a step */
-.goal-row-line { font-size: 1rem; }
-.stat-bar-row .d-flex.small { font-size: .92rem !important; }
-.stat-bar-label { font-size: .78rem; }
 .match-header .text-muted { font-size: .95rem; }
-.acpl-mw-group .result-row, .acpl-mw-group .fixture-row { font-size: .95rem; }
-
 /* portraits in scorer lists */
-.goal-portrait { width: 26px; height: 26px; border-radius: 9999px; object-fit: cover; flex-shrink: 0; }
-
 /* ==========================================================================
    0.2.10 — primed round 3 closeout
    ========================================================================== */
@@ -781,8 +726,6 @@ td.standings-relegation { background: rgba(157,37,49,.10) !important; border: 0 
 .card .row.g-3.align-items-end > .col-md-4:last-child { margin-left: auto; width: auto; display: flex; justify-content: flex-end; }
 
 /* minute chips share one rail */
-.goal-row-line .badge { min-width: 2.5rem; justify-content: center; }
-
 /* legend keys read as two entries */
 .table-borderless td.standings-relegation { border-top: 5px solid #fff !important; }
 
@@ -889,6 +832,16 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--acpl-navy-deep);
 }
 p:not(:last-child) { margin-bottom: 1rem; }
+
+/* A card's heading level is the author's. These looks do not follow it. */
+.card-title { font-size: 1rem; letter-spacing: -.01em; }
+.club-card .card-body .h5 { color: inherit; line-height: inherit; letter-spacing: normal; }
+.acpl-crumb .acpl-crumb-title {
+  margin: 0;
+  color: rgba(255, 255, 255, .7);
+  font: inherit;
+  letter-spacing: normal;
+}
 
 /* --- Spacing scale ------------------------------------------------------- */
 
@@ -1097,28 +1050,158 @@ html { overflow-x: hidden; }
   line-height: 1.5;
 }
 
-/* ---- Elements a card has besides its title, text, image and buttons (D-CMS-146) ----
-   The card layouts include them as basic components: the layout's wrapper carries the look and the
-   picture, text or link inside takes it over. */
-.card-part { display: contents; }
-.card-part-block img { display: block; }
-.crest-part-sm img { width: 24px; height: 24px; object-fit: contain; }
-.crest-part-md img { width: 32px; height: 32px; object-fit: contain; }
-.crest-part-xl img { width: 64px; height: 64px; object-fit: contain; }
-.crest-part-gap img { margin-right: .5rem; }
-.crest-part-below img { margin-bottom: .5rem; }
-.goal-portrait-part img { width: 26px; height: 26px; border-radius: 9999px; object-fit: cover; flex-shrink: 0; }
-@media (max-width: 576px) {
-  .fixture-club .crest-part-sm img, .result-club .crest-part-sm img { width: 18px; height: 18px; }
-}
+/* ---- A story's category and byline ----
+   Basic texts the story layouts include: the wrapper carries the look and the text takes it over. */
 .card-text-part p { display: contents; color: inherit; font: inherit; }
-.card-link-plain a { color: inherit !important; }
-.card-button-part a { color: inherit; }
-.card-button-part a::after { content: ""; position: absolute; inset: 0; }
-
-/* A card without those elements, in a layout made for a league row. */
+/* A card with more than a result in it, in the form badge layout. */
 .card-plain-row { display: flex; align-items: center; gap: .5rem; }
 .card-plain-row > .btn { margin-left: auto; flex-shrink: 0; }
 .card-plain-row img { flex-shrink: 0; }
-/* The row is white in both colour schemes. */
-.result-row.card-plain-row > .btn { color: var(--acpl-sea) !important; }
+
+/* ---- Clubs ----
+   Data sources name a club with one class on a card, a table cell or a table heading. A light club
+   colour is darkened so it can be read on white; a navy club's line uses its second colour, which
+   shows on the navy page head. */
+.club-harborside { --club-color: #0b1e3f; --club-keyline: #aa8c2c; }
+.club-albion { --club-color: #c8102e; }
+.club-cape-rangers { --club-color: #1b4332; }
+.club-saint-marys { --club-color: #d7141a; }
+.club-riverside { --club-color: #14746f; }
+.club-westmoreland { --club-color: #6b2c8a; }
+.club-bayview { --club-color: #00b0c6; }
+.club-highland { --club-color: #5995c5; }
+.club-bridgeport { --club-color: #b28e00; }
+.club-northgate { --club-color: #f3781e; }
+.club-oakvale { --club-color: #7b1e2b; }
+.club-marshall { --club-color: #e91e63; }
+
+/* ---- Match tables: two clubs either side of a score, a "vs" or a value ----
+   A row is a grid, so the middle column sits on one line down the page. */
+.headings-hidden:where(.table *) th { padding: 0 !important; border: 0 !important; font-size: 0 !important; line-height: 0 !important; }
+.two-sides, .two-sides thead, .two-sides tbody { display: block; }
+.table.two-sides { background: transparent; font-size: 1rem; }
+.two-sides tr:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+.two-sides .headings-hidden tr:not([hidden]) { display: block; height: 0; overflow: hidden; }
+.two-sides tbody tr { padding: .85rem 1rem; border-bottom: 1px solid var(--bulma-border); background: #fff; }
+.two-sides tbody tr:hover { background: #fafbfc; }
+.two-sides tbody tr:first-child { border-radius: 6px 6px 0 0; }
+.two-sides tbody tr:last-child { border-bottom: 0; border-radius: 0 0 6px 6px; }
+.two-sides tbody tr:only-child { border-radius: 6px; }
+.table.two-sides td { display: block; padding: 0 !important; border: 0; background: transparent; color: #404654; line-height: 1.5; }
+.table.two-sides td:nth-child(1), .table.two-sides td:nth-child(3) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  font-weight: 600;
+}
+.table.two-sides td:nth-child(3) { justify-content: flex-end; text-align: right; }
+.two-sides td a:has(img) { flex: none; line-height: 0; }
+.two-sides td:nth-child(3) p { order: 1; }
+.two-sides td:nth-child(3) a:has(img) { order: 2; }
+.two-sides td img { width: 24px; height: 24px; object-fit: contain; }
+.two-sides td p { margin: 0; }
+.two-sides td:nth-child(odd) p { color: var(--bulma-text-weak); font-size: .78em; }
+.two-sides td:nth-child(2) { min-width: 74px; text-align: center; font-weight: 700; }
+.two-sides td:nth-child(2) a { display: block; color: var(--acpl-navy); text-decoration: none; white-space: nowrap; }
+.two-sides td:nth-child(2) > a:hover { color: var(--acpl-sea); }
+.two-sides td:nth-child(2) p { color: var(--bulma-text-weak); font-size: .75em; font-weight: 400; }
+.large-middle td:nth-child(2) { min-width: 66px; }
+.large-middle td:nth-child(2) > :first-child { color: var(--acpl-navy); font-size: 1.1rem; font-weight: 800; white-space: nowrap; }
+.card .two-sides tbody tr { padding: .55rem .85rem; }
+.card .table.two-sides { font-size: .9rem; }
+
+/* full-width lists: larger crests, and the kick-off and preview columns of a fixture */
+.card .table.wide-rows { font-size: .95rem; }
+.wide-rows tr:not([hidden]) { column-gap: 1.25rem; }
+.wide-rows td img { width: 32px; height: 32px; }
+.wide-rows tr:has(> :nth-child(5)) { grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 1fr) 70px auto; }
+.table.wide-rows td:nth-child(4) { display: flex; align-items: baseline; justify-content: flex-end; gap: .35rem; font-size: .85em; }
+.wide-rows td:nth-child(4) p + p { order: -1; color: var(--bulma-text-weak); font-size: .75em; }
+.wide-rows tr:has(> :nth-child(5)) > td:nth-child(2) a { font-weight: 400; }
+.wide-rows td:nth-child(5) a { padding: 0 .25rem; font-size: .75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* the heading of a full-width match list is a small label on a line */
+.section-heading:has(+ * .wide-rows) {
+  display: block;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--bulma-border);
+  color: var(--bulma-text-weak);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.section-heading:has(+ * .wide-rows)::after { content: none; }
+
+/* what the match filter hides stays hidden, whatever its look */
+.section-heading[hidden], .card[hidden] { display: none; }
+
+@media (max-width: 576px) {
+  .two-sides tr:not([hidden]) { gap: .5rem; }
+  .table.two-sides td:nth-child(odd) { gap: .3rem; font-size: .8rem; overflow-wrap: break-word; }
+  .two-sides td img { width: 18px; height: 18px; }
+  .two-sides td:nth-child(2):not(.large-middle *) { min-width: 0; color: var(--bulma-text-weak); font-size: .75rem; font-weight: 500; }
+  .wide-rows td:nth-child(odd) { flex-wrap: wrap; }
+  .wide-rows td:nth-child(odd) a:not(:has(img)) { flex: 1 1 0; min-width: 0; }
+  .wide-rows td:nth-child(odd) p { flex: 0 0 100%; }
+  .wide-rows td:nth-child(3) p { order: 3; }
+  .wide-rows tr:has(> :nth-child(5)) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .table.wide-rows td:nth-child(4) { grid-column: 1 / span 2; justify-content: flex-start; }
+  .table.wide-rows td:nth-child(5) { text-align: right; }
+}
+
+/* ---- Match table values as bars: a cell marked with a length draws it under the row ---- */
+.bar-0 { --bar: 0%; } .bar-5 { --bar: 5%; } .bar-10 { --bar: 10%; } .bar-15 { --bar: 15%; }
+.bar-20 { --bar: 20%; } .bar-25 { --bar: 25%; } .bar-30 { --bar: 30%; } .bar-35 { --bar: 35%; }
+.bar-40 { --bar: 40%; } .bar-45 { --bar: 45%; } .bar-50 { --bar: 50%; } .bar-55 { --bar: 55%; }
+.bar-60 { --bar: 60%; } .bar-65 { --bar: 65%; } .bar-70 { --bar: 70%; } .bar-75 { --bar: 75%; }
+.bar-80 { --bar: 80%; } .bar-85 { --bar: 85%; } .bar-90 { --bar: 90%; } .bar-95 { --bar: 95%; }
+.bar-100 { --bar: 100%; }
+.table.two-sides:has(td[class*="bar-"]) { font-size: .92rem; font-weight: 600; }
+.two-sides:has(td[class*="bar-"]) thead th { padding: 0; border: 0; color: var(--club-color, var(--acpl-sea)); font-size: .875em; font-weight: 700; letter-spacing: normal; text-transform: none; }
+.two-sides:has(td[class*="bar-"]) thead th:last-child { color: var(--club-color, var(--acpl-navy)); text-align: right; }
+.two-sides:has(td[class*="bar-"]) thead th:nth-child(2) { font-size: 0; }
+.two-sides:has(td[class*="bar-"]) thead tr { margin-bottom: 1rem; }
+.two-sides tbody tr:has(> td[class*="bar-"]) { position: relative; margin-bottom: 1rem; padding: 0 0 12px; border: 0; background: transparent; }
+.table.two-sides td[class*="bar-"] { color: var(--bulma-text); font-weight: 600; }
+.two-sides td[class*="bar-"] + td:nth-child(2) { color: var(--bulma-text-weak); font-size: .78rem; font-weight: 600; letter-spacing: .05em; }
+.two-sides td[class*="bar-"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--bar);
+  height: 8px;
+  border-radius: var(--bulma-radius) 0 0 var(--bulma-radius);
+  background: var(--club-color, var(--acpl-sea));
+}
+.two-sides td[class*="bar-"]:last-child::after {
+  right: 0;
+  left: auto;
+  border-radius: 0 var(--bulma-radius) var(--bulma-radius) 0;
+  background: var(--club-color, var(--acpl-navy));
+}
+
+/* ---- Event table: a minute, a name and a note on one line ---- */
+.table.event-table, .event-table tbody { display: block; background: transparent; font-size: 1rem; }
+.event-table .headings-hidden { display: block; height: 0; overflow: hidden; }
+.event-table tbody tr { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+.table.event-table td { padding: 0 !important; border: 0; }
+.event-table td:first-child {
+  min-width: 2.5rem;
+  padding: .25em .5em !important;
+  border-radius: var(--bulma-radius);
+  background: var(--bulma-background);
+  color: var(--bulma-text-strong);
+  font-size: .75rem;
+  font-weight: 700;
+  text-align: center;
+}
+.event-table td a { font-weight: 600; text-decoration: none; }
+.event-table td p { display: inline; color: var(--bulma-text-weak); font-size: .875em; }

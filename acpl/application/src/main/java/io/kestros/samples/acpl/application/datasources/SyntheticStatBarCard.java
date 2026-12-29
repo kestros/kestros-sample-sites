@@ -1,9 +1,7 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -49,18 +47,6 @@ public class SyntheticStatBarCard extends AbstractLeagueCard {
   @Override
   public String getDescription() {
     return homeValue + " – " + awayValue;
-  }
-
-  /** The card, with each side's value as a text of its own. */
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    final List<KestrosBasicComponentElement> children = super.getChildElements();
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(homeValue, "homeValueElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(awayValue, "awayValueElement", getCardDataSource()));
-    return children;
   }
 
   public String getLabel() {

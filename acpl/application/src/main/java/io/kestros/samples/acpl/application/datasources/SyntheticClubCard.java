@@ -1,18 +1,18 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * A club in the club directory: crest, name, one line on its season and ground, and a link to the
- * club's page. Which card layout shows it is the author's choice on the list ({@code cardLayout}).
+ * club's page. Which card layout shows it is the author's choice on the list ({@code cardLayout}); in
+ * the club's own look, {@code club-card}, the line has the city and the manager too.
  *
  * <p>The separate club values ({@code clubName}, {@code city} and the rest) stay in the resource for
- * the card layouts of the released framework versions; the later ones show the basic texts.
+ * the card layouts of the released framework versions.
  */
 public class SyntheticClubCard extends AbstractLeagueCard {
 
@@ -42,24 +42,6 @@ public class SyntheticClubCard extends AbstractLeagueCard {
     this.record = record;
     this.base = base;
     this.href = href;
-  }
-
-  /** The card, with the club's city, league place, record, ground and manager as its own texts. */
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    final List<KestrosBasicComponentElement> children = super.getChildElements();
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(city, "cityElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(pos, "positionElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(record, "recordElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(stadium, "stadiumElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(mgr, "managerElement", getCardDataSource()));
-    return children;
   }
 
   public String getSlug() {
@@ -107,13 +89,24 @@ public class SyntheticClubCard extends AbstractLeagueCard {
   @Nullable
   @Override
   public String getDescription() {
-    return pos + " (" + record + ") · " + stadium;
+    final String season = StringUtils.isBlank(record) ? pos : pos + " (" + record + ")";
+    if (!LeagueCardElements.isPicked(getCardDataSource(), "club-card")) {
+      return LeagueCardElements.line(season, stadium);
+    }
+    return LeagueCardElements.line(city, season, stadium,
+        StringUtils.isBlank(mgr) ? null : "Manager: " + mgr);
   }
 
   @Nullable
   @Override
   protected String getCardImageSrc() {
-    return getAssetRoot() + "/crests/" + slug + ".svg";
+    return crestOf(slug);
+  }
+
+  @Nullable
+  @Override
+  protected String getCardImageAlt() {
+    return clubName + " crest";
   }
 
   @Nullable
