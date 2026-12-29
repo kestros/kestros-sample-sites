@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 
 import java.lang.reflect.Field;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 import org.junit.Before;
@@ -54,6 +55,21 @@ public class MatchPageRowsTest {
     assertTrue(((String) summary.get("title")).contains(" 2–1 "));
     assertEquals(List.of("ACPL Matchweek 17", "Sun, 8 February 2026 · 16:30", "Albion Park",
         "Att: 20,502 · Ref: M. Fenton"), summary.get("lines"));
+  }
+
+  @Test
+  public void testAttendanceReadsTheSameWhateverTheServersLanguage() {
+    final Locale before = Locale.getDefault();
+    try {
+      Locale.setDefault(Locale.GERMANY);
+      assertTrue(((List<?>) matchService.getMatchSummary(PLAYED).get("lines"))
+          .contains("Att: 20,502 · Ref: M. Fenton"));
+      assertTrue(column(matchService.getMatchInfoRows(PLAYED), "value").contains("20,502"));
+      assertTrue(matchService.getMatchHeader(PLAYED, PATH).get("meta")
+          .contains("Attendance: 20,502"));
+    } finally {
+      Locale.setDefault(before);
+    }
   }
 
   @Test

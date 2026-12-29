@@ -68,7 +68,7 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
       final int att = asInt(m.get("attendance"));
       if (att > 0) {
         meta.append(meta.length() > 0 ? " · " : "")
-            .append("Attendance: ").append(String.format("%,d", att));
+            .append("Attendance: ").append(String.format(Locale.US, "%,d", att));
       }
     }
     header.put("meta", meta.toString());
@@ -155,7 +155,7 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
   private static String attendanceAndReferee(final Map<String, Object> m) {
     final List<String> parts = new ArrayList<>();
     if (asInt(m.get("attendance")) > 0) {
-      parts.add("Att: " + String.format("%,d", asInt(m.get("attendance"))));
+      parts.add("Att: " + String.format(Locale.US, "%,d", asInt(m.get("attendance"))));
     }
     if (!str(m.get("referee")).isEmpty()) {
       parts.add("Ref: " + str(m.get("referee")));
@@ -178,7 +178,7 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
     addFact(rows, "Kick-off", str(m.get("kickoff")));
     addFact(rows, "Venue", str(m.get("venue")));
     if (played && asInt(m.get("attendance")) > 0) {
-      addFact(rows, "Attendance", String.format("%,d", asInt(m.get("attendance"))));
+      addFact(rows, "Attendance", String.format(Locale.US, "%,d", asInt(m.get("attendance"))));
     }
     addFact(rows, "Referee", str(m.get("referee")));
     if (played) {

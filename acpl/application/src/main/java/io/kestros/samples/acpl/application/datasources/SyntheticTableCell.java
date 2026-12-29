@@ -16,6 +16,11 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
   /** Crest and name side by side, lined up on their middle. */
   private static final List<String> CLUB_LOOK = List.of("d-flex", "align-items-center", "gap-2");
 
+  private static final String DEFAULT_LAYOUT = "default";
+
+  /** ACPL Framework cell layout that shows the cell's text in bold. */
+  private static final String BOLD_NUMBER_LAYOUT = "numbold";
+
   private final String text;
   private final List<KestrosBasicComponentElement> content;
 
@@ -75,6 +80,25 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
   SyntheticTableCell asClub() {
     this.club = true;
     return this;
+  }
+
+  private boolean boldNumber;
+
+  /** A squad table's shirt number: bold where the site's framework has a layout for it. */
+  SyntheticTableCell asBoldNumber() {
+    this.boldNumber = true;
+    return this;
+  }
+
+  /**
+   * The cell's layout. A layout or variations the author set for the table's cells win over the
+   * bold number. A framework without the bold number layout renders its default one.
+   */
+  @Override
+  public String getLayout() {
+    final String chosen = super.getLayout();
+    return boldNumber && DEFAULT_LAYOUT.equals(chosen) && super.getVariations().isEmpty()
+        ? BOLD_NUMBER_LAYOUT : chosen;
   }
 
   /** The cell's variations, with the club look where the site's framework offers it. */
