@@ -10,13 +10,14 @@
     <packaging>pom</packaging>
 
     <name>ACPL Sample Site</name>
-    <description>Atlantic Coast Premier League sample site — api, core, application (UI framework, views, components), and content.</description>
+    <description>Atlantic Coast Premier League sample site — api, core, application (UI framework, views, components), content (assets, tags, league data and the bundles), and checkpoints (the sample sites).</description>
 
     <modules>
         <module>api</module>
         <module>core</module>
         <module>application</module>
         <module>content</module>
+        <module>checkpoints</module>
     </modules>
 
 </project>

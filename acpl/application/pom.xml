@@ -12,7 +12,7 @@
 
     <groupId>io.kestros.samples</groupId>
     <artifactId>acpl-application</artifactId>
-    <version>0.3.2-SNAPSHOT</version>
+    <version>0.3.4-SNAPSHOT</version>
     <packaging>bundle</packaging>
 
     <name>ACPL — Application</name>
@@ -131,6 +131,31 @@
                         <Sling-Model-Packages>io.kestros.samples.acpl.application</Sling-Model-Packages>
                     </instructions>
                 </configuration>
+            </plugin>
+            <plugin>
+                <!-- The module's own artifact is the content package. This publishes the bundle next
+                     to it, so acpl-content can carry it. -->
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.2.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-bundle</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>attach-artifact</goal>
+                        </goals>
+                        <configuration>
+                            <artifacts>
+                                <artifact>
+                                    <file>${project.build.directory}/${project.build.finalName}.jar</file>
+                                    <type>jar</type>
+                                    <classifier>bundle</classifier>
+                                </artifact>
+                            </artifacts>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

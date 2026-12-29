@@ -10,6 +10,8 @@ import os
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(BASE, "..", "core", "src", "main", "resources", "data")
 ROOT = os.path.join(BASE, "src", "content", "jcr_root")
+# The sites are in the checkpoints package, the tags in the content package.
+SITES_ROOT = os.path.join(BASE, "..", "checkpoints", "src", "content", "jcr_root")
 SITE = "/content/sites/acpl"
 TEMPLATE = "/libs/kestros/commons/base-site-template"
 THEME = "/etc/ui-frameworks/acpl-framework/versions/0.2.12/themes/default"
@@ -135,6 +137,6 @@ def story_page(s):
 if __name__ == "__main__":
     build_tags()
     for s in stories:
-        path = os.path.join(ROOT, "content", "sites", "acpl", "stories", s["slug"], ".content.xml")
+        path = os.path.join(SITES_ROOT, "content", "sites", "acpl", "stories", s["slug"], ".content.xml")
         write_node(path, story_page(s))
         print(f"story: stories/{s['slug']} (tags: {[s['category']] + teams_in(s['slug'])})")

@@ -13,11 +13,11 @@ import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-/** The pages of the sample sites, as the content package installs them. */
+/** The pages of the sample sites, as the checkpoints package installs them. */
 final class SamplePages {
 
   private static final Path SITES =
-      Paths.get("..", "content", "src", "content", "jcr_root", "content", "sites");
+      Paths.get("..", "checkpoints", "src", "content", "jcr_root", "content", "sites");
 
   private SamplePages() {
   }

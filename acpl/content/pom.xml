@@ -12,11 +12,31 @@
 
     <groupId>io.kestros.samples</groupId>
     <artifactId>acpl-content</artifactId>
-    <version>0.0.3-SNAPSHOT</version>
+    <version>0.2.0-SNAPSHOT</version>
     <packaging>content-package</packaging>
 
     <name>ACPL — Content</name>
-    <description>Atlantic Coast Premier League — bootstrap-classic sample site (league-framework-v2)</description>
+    <description>Atlantic Coast Premier League — the api, core and application bundles, the images, the tags and the league data. Brings no site.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.kestros.samples</groupId>
+            <artifactId>acpl-api</artifactId>
+            <version>0.0.2-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>io.kestros.samples</groupId>
+            <artifactId>acpl-core</artifactId>
+            <version>0.0.2-SNAPSHOT</version>
+        </dependency>
+        <!-- The bundle. Without the classifier this is the module's content package. -->
+        <dependency>
+            <groupId>io.kestros.samples</groupId>
+            <artifactId>acpl-application</artifactId>
+            <version>0.3.4-SNAPSHOT</version>
+            <classifier>bundle</classifier>
+        </dependency>
+    </dependencies>
 
     <build>
         <plugins>
@@ -35,8 +55,29 @@
                 </executions>
                 <configuration>
                     <group>io.kestros.samples</group>
+                    <packageType>mixed</packageType>
                     <accessControlHandling>ignore</accessControlHandling>
+                    <failOnMissingEmbed>true</failOnMissingEmbed>
                     <filterSource>${basedir}/src/content/META-INF/vault/filter.xml</filterSource>
+                    <!-- Sling starts the jars of this folder. It looks no deeper than /apps/x/y/install. -->
+                    <embeddeds>
+                        <embedded>
+                            <groupId>io.kestros.samples</groupId>
+                            <artifactId>acpl-api</artifactId>
+                            <target>/apps/kestros-acpl/install</target>
+                        </embedded>
+                        <embedded>
+                            <groupId>io.kestros.samples</groupId>
+                            <artifactId>acpl-core</artifactId>
+                            <target>/apps/kestros-acpl/install</target>
+                        </embedded>
+                        <embedded>
+                            <groupId>io.kestros.samples</groupId>
+                            <artifactId>acpl-application</artifactId>
+                            <classifier>bundle</classifier>
+                            <target>/apps/kestros-acpl/install</target>
+                        </embedded>
+                    </embeddeds>
                 </configuration>
             </plugin>
         </plugins>
