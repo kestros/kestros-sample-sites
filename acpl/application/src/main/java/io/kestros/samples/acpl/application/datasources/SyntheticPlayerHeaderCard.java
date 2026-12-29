@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
  */
 public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
 
+  /** Its first name; framework 0.2.12 has it as {@code profile-header}. */
   private static final String OWN_LOOK = "player-header";
 
   private final String name;
@@ -63,7 +64,7 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   }
 
   private boolean inOwnLook() {
-    return LeagueCardElements.isShownIn(getCardDataSource(), OWN_LOOK);
+    return LeagueCardElements.isShownIn(this, getCardDataSource(), OWN_LOOK);
   }
 
   @Nullable

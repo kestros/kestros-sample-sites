@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Season-statistics tiles for a team-detail page. Thin adapter over
  * {@link TeamService#getTeamStatTiles}; each tile is a {@link SyntheticStatCard} rendered by the
- * {@code stat-tile} card layout.
+ * {@code figure} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TeamStatsCardListDataSource extends AbstractLeagueCardListDataSource {

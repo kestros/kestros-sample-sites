@@ -52,11 +52,11 @@ public class CardLayoutsTest {
 
   /** Layouts whose title is a name in a row or a figure, not a heading of the page. */
   private static final List<String> WITHOUT_HEADING =
-      Arrays.asList("form-badge", "next-fixture", "scorer-row", "stat-tile");
+      Arrays.asList("badge", "figure", "row", "side-logo");
 
   /** Layouts that show a story, which has a category and a byline besides a card's fields. */
   private static final List<String> OF_STORIES =
-      Arrays.asList("featured-story", "story-card", "story-hero", "story-lead", "story-row");
+      Arrays.asList("featured", "hero", "image-card", "side-image");
 
   private static final Pattern EXPRESSION = Pattern.compile("[$][{][^}]*[}]");
 
@@ -84,8 +84,13 @@ public class CardLayoutsTest {
     when(source.getElementVariations(anyString(), anyString())).thenReturn(new ArrayList<>());
     when(source.getComponentVariationRetrievalService()).thenReturn(
         mock(ComponentVariationRetrievalService.class));
-    when(source.getComponentUiFrameworkViewRetrievalService()).thenReturn(
-        mock(ComponentUiFrameworkViewRetrievalService.class));
+    onFramework(VERSION);
+  }
+
+  /** The framework version of the site the cards are on. */
+  private void onFramework(final String version) throws Exception {
+    final ComponentUiFrameworkViewRetrievalService views = FrameworkSite.views(context, version);
+    when(source.getComponentUiFrameworkViewRetrievalService()).thenReturn(views);
   }
 
   private List<String> layouts() throws Exception {
@@ -224,8 +229,8 @@ public class CardLayoutsTest {
 
   @Test
   public void testClubCard() throws Exception {
-    settings("cardLayout", "club-card");
-    final String html = print("club-card", club());
+    settings("cardLayout", "logo-card");
+    final String html = print("logo-card", club());
     assertHas(html, ">Harborside</h3>",
         ">Port City · 1st (9-2-1) · Harbor Park · Manager: D. Lane</p>", ">Club page</a>",
         "href=\"" + PAGE + "\"", "alt=\"Harborside crest\"");
@@ -233,8 +238,8 @@ public class CardLayoutsTest {
 
   @Test
   public void testTeamHeader() throws Exception {
-    settings("cardLayout", "team-header");
-    final String html = print("team-header", team("harborside"));
+    settings("cardLayout", "banner-header");
+    final String html = print("banner-header", team("harborside"));
     assertHas(html, ">Harborside</h3>", ">Premier — 1st · Harbor Park · est. 1901</p>",
         "href=\"" + CardMarkup.SITE + "/results.html?club=harborside\" role=\"button\">All results"
             + " →</a>",
@@ -246,34 +251,66 @@ public class CardLayoutsTest {
   /** The club's place and links are only part of the card's fields where nothing else has them. */
   @Test
   public void testAHeaderInAnotherLayoutKeepsItsTwoShortTexts() throws Exception {
+    settings("cardLayout", "side-image");
+    assertShortTexts();
     settings("cardLayout", "banner-header");
+    assertWhole(team("harborside"), "Premier — 1st · Harbor Park · est. 1901");
+    settings("cardLayout", "profile-header");
+    assertWhole(player("FWD", IMAGE), "#9 · FWD · 27 years");
+  }
+
+  /** 0.1.4 has other looks under the same two names, with a place for the short texts. */
+  @Test
+  public void testTheHeadersOfFramework014KeepTheirTwoShortTexts() throws Exception {
+    onFramework("0.1.4");
+    for (final String look : Arrays.asList("banner-header", "profile-header")) {
+      settings("cardLayout", look);
+      assertShortTexts();
+    }
+  }
+
+  /** What a page saved on 0.2.11 or older still has as its pick. */
+  @Test
+  public void testTheFirstNamesStillWork() throws Exception {
+    for (final String version : Arrays.asList("0.2.11", VERSION)) {
+      onFramework(version);
+      settings("cardLayout", "team-header");
+      assertWhole(team("harborside"), "Premier — 1st · Harbor Park · est. 1901");
+      settings("cardLayout", "player-header");
+      assertWhole(player("FWD", IMAGE), "#9 · FWD · 27 years");
+      settings("cardLayout", "club-card");
+      assertTrue(club().getDescription().contains("Manager: D. Lane"));
+    }
+  }
+
+  private void assertShortTexts() throws Exception {
     assertEquals("Harbor Park · est. 1901", team("harborside").getDescription());
     assertEquals(Arrays.asList("titleElement", "imageElement", "labelElement", "detailElement"),
         names(team("harborside")));
     assertEquals("27 years", player("FWD", IMAGE).getDescription());
-    settings("cardLayout", "team-header");
-    assertEquals(Arrays.asList("titleElement", "imageElement", "buttonGroupElement"),
-        names(team("harborside")));
-    settings("cardLayout", "player-header");
-    assertEquals(Arrays.asList("titleElement", "imageElement", "buttonGroupElement"),
-        names(player("FWD", IMAGE)));
+    assertFalse(club().getDescription().contains("Manager"));
+  }
+
+  private static void assertWhole(final KestrosCard card, final String text) {
+    assertEquals(text, card.getDescription());
+    assertEquals(Arrays.asList("titleElement", "imageElement", "buttonGroupElement"), names(card));
   }
 
   /** A list an author just added has no look picked: its cards say all they say in their own. */
   @Test
   public void testACardWithoutAPickedLookIsWhole() throws Exception {
-    settings("cardLayout", "club-card");
+    settings("cardLayout", "logo-card");
     final String club = club().getDescription();
-    settings("cardLayout", "team-header");
+    settings("cardLayout", "banner-header");
     final String team = team("harborside").getDescription();
-    settings("cardLayout", "player-header");
+    settings("cardLayout", "profile-header");
     final String player = player("FWD", IMAGE).getDescription();
     settings();
     assertEquals(club, club().getDescription());
     assertEquals(team, team("harborside").getDescription());
     assertTrue(names(team("harborside")).contains("buttonGroupElement"));
     assertEquals(player, player("FWD", IMAGE).getDescription());
-    settings("cardLayout", "team-header");
+    settings("cardLayout", "banner-header");
     assertFalse(player.equals(player("FWD", IMAGE).getDescription()));
   }
 
@@ -284,12 +321,12 @@ public class CardLayoutsTest {
 
   @Test
   public void testPlayerHeader() throws Exception {
-    settings("cardLayout", "player-header");
-    final String html = print("player-header", player("FWD", IMAGE));
+    settings("cardLayout", "profile-header");
+    final String html = print("profile-header", player("FWD", IMAGE));
     assertHas(html, ">A. Reid</h3>", ">Harborside</a>", ">#9 · FWD · 27 years</", IMAGE);
     assertFalse(html, html.contains("style="));
 
-    final String bare = print("player-header", player("", null));
+    final String bare = print("profile-header", player("", null));
     assertHas(bare, ">#9 · 27 years</");
     assertFalse("no portrait, no image", bare.contains("<img"));
   }
@@ -297,13 +334,13 @@ public class CardLayoutsTest {
   /** Same rule as the trail: a club without a page is named, and links nowhere (#2756). */
   @Test
   public void testPlayerHeaderOfAClubWithoutAPage() throws Exception {
-    for (final String look : Arrays.asList("player-header", "banner-header")) {
+    for (final String look : Arrays.asList("profile-header", "side-image")) {
       settings("cardLayout", look);
       final SyntheticPlayerHeaderCard card = new SyntheticPlayerHeaderCard("A. Reid",
           "Harborside", "", "#9", "FWD", "27 years", IMAGE, CardMarkup.SITE, source, "card", "p");
       assertEquals(null, card.getButtonGroupElement());
       assertTrue(card.getDescription(), card.getDescription().startsWith("Harborside · "));
-      final String html = print("player-header", card);
+      final String html = print("profile-header", card);
       assertHas(html, "Harborside · ", "27 years");
       assertFalse(html, html.contains("<a"));
     }
@@ -311,10 +348,10 @@ public class CardLayoutsTest {
 
   @Test
   public void testScorerAndNextFixture() throws Exception {
-    final String scorer = print("scorer-row",
+    final String scorer = print("row",
         new SyntheticScorerCard("A. Reid", "14", PAGE, source, "card", "s"));
     assertHas(scorer, ">A. Reid</a>", ">14 goals<", "href=\"" + PAGE + "\"");
-    final String fixture = print("next-fixture", new SyntheticFixtureCard("oakvale", "Oakvale",
+    final String fixture = print("side-logo", new SyntheticFixtureCard("oakvale", "Oakvale",
         "Sat · 15:00", CardMarkup.SITE, PAGE, source, "card", "f"));
     assertHas(fixture, ">Oakvale<", "Sat · 15:00", AWAY_LINK, "alt=\"Oakvale crest\"",
         "href=\"" + PAGE + "\" role=\"button\">Match preview →</a>");
@@ -323,7 +360,7 @@ public class CardLayoutsTest {
   /** A story has a category and a byline; a club's or a player's header has no place for them. */
   @Test
   public void testAStoryUnderATeamOrPlayerHeader() throws Exception {
-    for (final String layout : Arrays.asList("team-header", "player-header")) {
+    for (final String layout : Arrays.asList("banner-header", "profile-header")) {
       final String html = print(layout, story());
       assertHas(html, ">Late winner</h3>", "It was close.", IMAGE, "href=\"" + PAGE + "\"");
       assertFalse(layout + ": " + html, html.contains("Match report"));
@@ -339,7 +376,7 @@ public class CardLayoutsTest {
   /** Nothing is known of the club but its name: no crest that is not there, no broken address. */
   @Test
   public void testAClubWithoutASlug() throws Exception {
-    settings("cardLayout", "team-header");
+    settings("cardLayout", "banner-header");
     for (final KestrosCard card : Arrays.asList(team(""), new SyntheticFixtureCard("",
         "Harborside", "Sat · 15:00", CardMarkup.SITE, PAGE, source, "card", "f"),
         new SyntheticClubCard("", "Harborside", "", "", "", "", "", CardMarkup.SITE, "", source,
@@ -366,10 +403,10 @@ public class CardLayoutsTest {
     final TeamService teams = mock(TeamService.class);
     when(teams.getTeamHeader(anyString(), anyString())).thenReturn(club);
     final KestrosCard team = FrameworkSite.prepare(context, new TeamHeaderCardListDataSource(),
-        "teamService", teams, VERSION, Collections.singletonMap("cardLayout", "team-header"))
+        "teamService", teams, VERSION, Collections.singletonMap("cardLayout", "banner-header"))
         .getCardElements().get(0);
     assertEquals("club-harborside", team.getInlineVariations());
-    assertHas(print("team-header", team), "club-keyline club-harborside\"");
+    assertHas(print("banner-header", team), "club-keyline club-harborside\"");
 
     final Map<String, String> reid = new HashMap<>();
     reid.put("name", "A. Reid");
@@ -384,13 +421,13 @@ public class CardLayoutsTest {
     final PlayerService players = mock(PlayerService.class);
     when(players.getPlayerHeader(anyString(), anyString())).thenReturn(reid);
     final KestrosCard player = FrameworkSite.prepare(context, new PlayerHeaderCardListDataSource(),
-        "playerService", players, VERSION, Collections.singletonMap("cardLayout", "player-header"))
+        "playerService", players, VERSION, Collections.singletonMap("cardLayout", "profile-header"))
         .getCardElements().get(0);
-    assertHas(print("player-header", player), "club-keyline club-harborside\"");
+    assertHas(print("profile-header", player), "club-keyline club-harborside\"");
 
     club.put("slug", "");
     assertEquals("", FrameworkSite.prepare(context, new TeamHeaderCardListDataSource(),
-        "teamService", teams, VERSION, Collections.singletonMap("cardLayout", "team-header"))
+        "teamService", teams, VERSION, Collections.singletonMap("cardLayout", "banner-header"))
         .getCardElements().get(0).getInlineVariations());
     club.put("slug", "harborside");
     assertEquals("a framework without the marks shows a plain card", "",
@@ -405,7 +442,7 @@ public class CardLayoutsTest {
     colours.put("D", "bg-warning");
     colours.put("L", "bg-danger");
     for (final Map.Entry<String, String> one : colours.entrySet()) {
-      final String html = print("form-badge", new SyntheticFormCard(one.getKey(), one.getValue(),
+      final String html = print("badge", new SyntheticFormCard(one.getKey(), one.getValue(),
           "2-1 v Oakvale", source, "card", "f"));
       assertHas(html, "badge " + one.getValue(), "title=\"2-1 v Oakvale\"", ">" + one.getKey()
           + "<");
@@ -414,15 +451,14 @@ public class CardLayoutsTest {
 
   @Test
   public void testStories() throws Exception {
-    for (final String layout : Arrays.asList("featured-story", "story-card", "story-hero",
-        "story-lead", "story-row")) {
+    for (final String layout : OF_STORIES) {
       final String html = print(layout, new SyntheticStoryCard("Late winner", "It was close.",
           IMAGE, PAGE, "Match report", "By J. Pell", source, "card", "s"));
       assertHas(html, "Late winner", ">Match report<", ">By J. Pell<", IMAGE,
           "href=\"" + PAGE + "\"");
       assertFalse(layout, html.contains("Read the full story"));
     }
-    assertHas(print("story-hero", story()), ">Read story →</a>");
+    assertHas(print("hero", story()), ">Read story →</a>");
   }
 
   /**

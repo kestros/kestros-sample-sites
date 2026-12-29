@@ -68,7 +68,9 @@ public class HeroStoryCardListDataSourceTest {
   /** The words on the button are the source's; the look prints them as they are. */
   @Test
   public void testTheButtonNamesTheFullStoryInTheHeroLook() throws Exception {
-    assertEquals("Read the full story →", button("0.2.12", Map.of("cardLayout", "story-hero")));
+    assertEquals("Read the full story →", button("0.2.12", Map.of("cardLayout", "hero")));
+    assertEquals("Read the full story →", button("0.2.11", Map.of("cardLayout", "story-hero")));
+    assertEquals("Read story →", button("0.1.4", Map.of("cardLayout", "hero")));
     assertEquals("Read story →", button("0.2.12", Map.of("cardLayout", "horizontal")));
   }
 

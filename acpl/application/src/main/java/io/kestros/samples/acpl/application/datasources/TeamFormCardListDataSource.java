@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Recent-form badges for a team-detail page. Thin adapter over {@link TeamService#getFormBadges};
- * each result is a {@link SyntheticFormCard} rendered by the {@code form-badge} card layout.
+ * each result is a {@link SyntheticFormCard} rendered by the {@code badge} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TeamFormCardListDataSource extends AbstractLeagueCardListDataSource {

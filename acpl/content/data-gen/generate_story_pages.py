@@ -113,7 +113,7 @@ def story_page(s):
         f'</col></row></wrap>'
         f'<related layout="plain" variations="[container,my-5,pt-4,border-top]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
         f'<rh variations="[section-heading,mb-4]" headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>'
-        f'<rl layout="default" kes:datasource="related-stories" cardLayout="story-card" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>'
+        f'<rl layout="default" kes:datasource="related-stories" cardLayout="image-card" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>'
         f'</related>')
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

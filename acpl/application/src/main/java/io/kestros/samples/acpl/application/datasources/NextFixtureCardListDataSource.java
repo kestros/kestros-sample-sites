@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Next-fixture card for a team-detail page. Thin adapter over {@link TeamService#getNextFixtureCard};
- * one {@link SyntheticFixtureCard} rendered by the {@code next-fixture} card layout.
+ * one {@link SyntheticFixtureCard} rendered by the {@code side-logo} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class NextFixtureCardListDataSource extends AbstractLeagueCardListDataSource {

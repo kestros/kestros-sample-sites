@@ -21,6 +21,7 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -70,21 +71,7 @@ final class FrameworkSite {
     doReturn(mock(UiFramework.class)).when(table).getUiFramework();
     doReturn("default").when(table).getLayout(anyString());
 
-    final ComponentUiFrameworkViewRetrievalService views =
-        mock(ComponentUiFrameworkViewRetrievalService.class);
-    when(views.getResolvedComponentUiFrameworkView(anyString(), any(), any()))
-        .thenAnswer(call -> {
-          final ComponentUiFrameworkView view = mock(ComponentUiFrameworkView.class);
-          final String path = call.getArgument(0) + "/acpl-framework/" + framework;
-          when(view.getPath()).thenReturn(path);
-          final String[] layouts = view(call.getArgument(0), framework, "layouts").list();
-          for (final String layout : layouts == null ? new String[0] : layouts) {
-            if (context.resourceResolver().getResource(path + "/layouts/" + layout) == null) {
-              context.create().resource(path + "/layouts/" + layout);
-            }
-          }
-          return view;
-        });
+    final ComponentUiFrameworkViewRetrievalService views = views(context, framework);
     final ComponentVariationRetrievalService variations =
         mock(ComponentVariationRetrievalService.class);
     when(variations.getComponentVariation(anyString(), any())).thenAnswer(call -> {
@@ -102,6 +89,37 @@ final class FrameworkSite {
           .filter(variation -> set.contains(variation.getName())).collect(Collectors.toList());
     }).when(table).getElementVariations(anyString(), anyString());
     return table;
+  }
+
+  /** The views of one framework version, with the layouts it has. */
+  static ComponentUiFrameworkViewRetrievalService views(final SlingContext context,
+      final String framework) throws Exception {
+    final ComponentUiFrameworkViewRetrievalService views =
+        mock(ComponentUiFrameworkViewRetrievalService.class);
+    when(views.getResolvedComponentUiFrameworkView(anyString(), any(), any()))
+        .thenAnswer(call -> {
+          final ComponentUiFrameworkView view = mock(ComponentUiFrameworkView.class);
+          final String path = call.getArgument(0) + "/acpl-framework/" + framework;
+          when(view.getPath()).thenReturn(path);
+          final File[] layouts = view(call.getArgument(0), framework, "layouts")
+              .listFiles(File::isDirectory);
+          for (final File layout : layouts == null ? new File[0] : layouts) {
+            final String layoutPath = path + "/layouts/" + layout.getName();
+            if (context.resourceResolver().getResource(layoutPath) == null) {
+              context.create().resource(layoutPath, replaces(layout));
+            }
+          }
+          return view;
+        });
+    return views;
+  }
+
+  /** The first name of a layout's look, where the layout has one. */
+  private static Map<String, Object> replaces(final File layout) throws Exception {
+    final File content = new File(layout, ".content.xml");
+    final String first = !content.isFile() ? "" : DocumentBuilderFactory.newInstance()
+        .newDocumentBuilder().parse(content).getDocumentElement().getAttribute("replaces");
+    return first.isEmpty() ? Collections.emptyMap() : Collections.singletonMap("replaces", first);
   }
 
   /** The data source definition the author picked, which says whether it lists results or fixtures. */

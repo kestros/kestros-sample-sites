@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Top-scorers list for a team-detail page. Thin adapter over {@link TeamService#getTopScorerRows};
- * each scorer is a {@link SyntheticScorerCard} rendered by the {@code scorer-row} card layout.
+ * each scorer is a {@link SyntheticScorerCard} rendered by the {@code row} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TopScorersCardListDataSource extends AbstractLeagueCardListDataSource {

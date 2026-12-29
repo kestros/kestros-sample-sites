@@ -16,6 +16,9 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class SyntheticClubCard extends AbstractLeagueCard {
 
+  /** Its first name; framework 0.2.12 has it as {@code logo-card}. */
+  private static final String OWN_LOOK = "club-card";
+
   private final String slug;
   private final String clubName;
   private final String city;
@@ -90,7 +93,7 @@ public class SyntheticClubCard extends AbstractLeagueCard {
   @Override
   public String getDescription() {
     final String season = StringUtils.isBlank(record) ? pos : pos + " (" + record + ")";
-    if (!LeagueCardElements.isShownIn(getCardDataSource(), "club-card")) {
+    if (!LeagueCardElements.isShownIn(this, getCardDataSource(), OWN_LOOK)) {
       return LeagueCardElements.line(season, stadium);
     }
     return LeagueCardElements.line(city, season, stadium,

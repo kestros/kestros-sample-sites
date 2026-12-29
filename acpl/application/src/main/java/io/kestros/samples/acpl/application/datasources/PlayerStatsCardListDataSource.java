@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Current-season statistic tiles for a player-detail page. Thin adapter over
- * {@link PlayerService#getPlayerStatTiles}; reuses {@link SyntheticStatCard} + the {@code stat-tile}
+ * {@link PlayerService#getPlayerStatTiles}; reuses {@link SyntheticStatCard} + the {@code figure}
  * card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
