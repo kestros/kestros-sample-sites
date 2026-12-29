@@ -68,17 +68,23 @@ public class HeroStoryCardListDataSourceTest {
   /** The words on the button are the source's; the look prints them as they are. */
   @Test
   public void testTheButtonNamesTheFullStoryInTheHeroLook() throws Exception {
+    assertEquals("Read the full story →", button("0.2.12", Map.of("cardLayout", "story-hero")));
+    assertEquals("Read story →", button("0.2.12", Map.of("cardLayout", "horizontal")));
+  }
+
+  /** Without a pick the story is drawn as the hero, on a framework that has that look. */
+  @Test
+  public void testTheButtonIsTheSameWithoutAPickedLook() throws Exception {
+    assertEquals("Read the full story →", button("0.2.12", Map.of()));
+    assertEquals("Read story →", button("0.0.1", Map.of()));
+  }
+
+  private String button(final String framework, final Map<String, Object> settings)
+      throws Exception {
     when(storyService.getFeaturedStoryCard(anyString())).thenReturn(new HashMap<>(Map.of(
         "headline", "Late winner", "excerpt", "It was close.", "image", "/late.jpg", "category",
         "Match report", "byline", "By J. Pell", "href", "/content/sites/acpl/stories/late.html")));
-
-    assertEquals("Read the full story →", button("story-hero"));
-    assertEquals("Read story →", button("horizontal"));
-  }
-
-  private String button(final String look) throws Exception {
     return FrameworkSite.prepare(context, new HeroStoryCardListDataSource(), "storyService",
-        storyService, "0.2.12", Map.of("cardLayout", look)).getCardElements().get(0)
-        .getPrimaryButton().getText();
+        storyService, framework, settings).getCardElements().get(0).getPrimaryButton().getText();
   }
 }

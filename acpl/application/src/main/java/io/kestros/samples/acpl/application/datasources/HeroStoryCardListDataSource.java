@@ -47,11 +47,13 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
       return cards;
     }
     try {
-      cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
+      final SyntheticStoryCard card = new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
           ownStory ? "" : s.get("href"), s.get("category"), s.get("byline"), this, "card",
-          LOOK).withButton(LOOK.equals(getResource().getValueMap().get("cardLayout", String.class))
-              ? "Read the full story →" : "Read story →")
-          .withSecondButton("Full match stats", s.get("matchHref")));
+          LOOK).withSecondButton("Full match stats", s.get("matchHref"));
+      if (LeagueCardElements.isShownIn(this, LOOK) && offeredVariations().hasLayout(card, LOOK)) {
+        card.withButton("Read the full story →");
+      }
+      cards.add(card);
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe
