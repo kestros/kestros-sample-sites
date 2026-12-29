@@ -1,9 +1,15 @@
-<sly data-sly-test.acplAssets="${properties.assetRoot}"/>
-<div>
-    <a class="d-flex align-items-center gap-2 mb-2 text-decoration-none" href="${properties.base}/teams/${properties.oppSlug}.html">
-        <img class="crest-sm" src="${acplAssets}/crests/${properties.oppSlug}.svg" alt="${properties.oppName} crest"/>
-        <span class="fw-semibold mb-0">${properties.oppName}</span>
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.club="${club || child.name == 'clubElement'}"/></sly>
+<div class="${card.inlineVariations}">
+    <div data-sly-test="${club}" class="d-flex align-items-center gap-2 mb-2">
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'clubImageElement'}" class="card-part card-part-block crest-part-sm"><sly data-sly-resource="${child}"/></div></sly>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'clubElement'}" class="fw-semibold mb-0"><sly data-sly-resource="${child}"/></div></sly>
+    </div>
+    <a data-sly-test="${!club && (card.imageElement || card.titleElement)}" data-sly-element="${href ? 'a' : 'div'}" class="d-flex align-items-center gap-2 mb-2 text-decoration-none" href="${href}">
+        <img data-sly-test="${card.imageElement}" class="crest-sm" src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}"/>
+        <span data-sly-test="${card.titleElement}" class="fw-semibold mb-0">${card.titleElement.headingText}</span>
     </a>
-    <p class="text-muted small mb-2">${properties.meta}</p>
-    <a class="btn btn-sm btn-outline-primary" data-sly-test="${properties.href}" href="${properties.href}" role="button">Match preview →</a>
+    <p data-sly-test="${card.description}" class="text-muted small mb-2">${card.description}</p>
+    <a data-sly-test="${card.primaryButton}" class="btn btn-sm btn-outline-primary" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
 </div>

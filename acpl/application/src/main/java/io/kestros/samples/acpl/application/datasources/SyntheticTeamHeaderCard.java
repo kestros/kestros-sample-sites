@@ -1,16 +1,17 @@
 package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
-import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.apache.commons.lang3.StringUtils;
 
 /**
- * Header card for a team-detail page. Serializes crest slug, club name, standings-position line and
- * stadium/manager/founded line into the value map for the {@code team-header} card layout.
+ * Header card for a team-detail page: the crest is its image, the club its title, the line on its
+ * ground, manager and founding year its description. The league, the club's place in it and the links
+ * to the club's results and fixtures are basic elements next to those.
  */
 public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
 
@@ -71,13 +72,15 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
   @Override
   public List<KestrosBasicComponentElement> getChildElements() {
     final List<KestrosBasicComponentElement> children = super.getChildElements();
-    final KestrosText label = LeagueCardElements.text(league, "labelElement", getCardDataSource());
-    if (label != null) {
-      children.add(label);
-    }
-    final KestrosText detail = LeagueCardElements.text(rank, "detailElement", getCardDataSource());
-    if (detail != null) {
-      children.add(detail);
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(league, "labelElement", getCardDataSource()));
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(rank, "detailElement", getCardDataSource()));
+    if (StringUtils.isNotBlank(slug)) {
+      LeagueCardElements.add(children, LeagueCardElements.link("All results →",
+          base + "/results.html?club=" + slug, "resultsElement", getCardDataSource()));
+      LeagueCardElements.add(children, LeagueCardElements.link("Fixtures →",
+          base + "/schedule.html?club=" + slug, "fixturesElement", getCardDataSource()));
     }
     return children;
   }

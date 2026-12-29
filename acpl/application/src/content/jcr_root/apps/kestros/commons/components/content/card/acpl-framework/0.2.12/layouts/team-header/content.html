@@ -1,23 +1,31 @@
-<sly data-sly-test.acplAssets="${properties.assetRoot}"/>
-<section class="section pt-4 pb-4 acpl-page-head club-keyline" style="${['--club-color: ', properties.color] @ join='', context='styleString'}">
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-use.context="${'io.kestros.cms.sitebuilding.api.models.ComponentRequestContext'}" data-sly-test.base="${context.currentPage.site.path}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.league="${league || child.name == 'labelElement'}"/><sly data-sly-test.rank="${rank || child.name == 'detailElement'}"/><sly data-sly-test.club="${club || child.name == 'resultsElement'}"/></sly>
+<!--/* The club's colour is not a card field. */-->
+<section class="section pt-4 pb-4 acpl-page-head club-keyline ${card.inlineVariations}" style="${[properties.color ? '--club-color: ' : '', properties.color] @ join='', context='styleString'}">
     <div class="container">
         <nav class="breadcrumb is-small" aria-label="breadcrumbs">
             <ul>
-                <li><a href="${properties.base}.html">Home</a></li>
-                <li><a href="${properties.base}/teams.html">Clubs</a></li>
-                <li class="is-active"><a aria-current="page">${properties.clubName}</a></li>
+                <li data-sly-test="${base}"><a href="${base}.html">Home</a></li>
+                <li data-sly-test="${base && club}"><a href="${base}/teams.html">Clubs</a></li>
+                <li data-sly-test="${card.titleElement}" class="is-active"><a aria-current="page">${card.titleElement.headingText}</a></li>
             </ul>
         </nav>
         <div class="d-flex align-items-center gap-4 mb-4">
-            <img class="crest-xxl" src="${acplAssets}/crests/${properties.slug}.svg" alt="${properties.clubName} crest"/>
+            <img data-sly-test="${card.imageElement}" class="crest-xxl" src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}"/>
             <div>
-                <h1 class="title is-2 mb-1">${properties.clubName}</h1>
-                <p class="subtitle is-6 mb-2">${properties.place}</p>
-                <p class="text-muted mb-2">${properties.meta}</p>
-                <div class="d-flex gap-2">
-                    <a class="button is-small" href="${properties.base}/results.html?club=${properties.slug}">All results →</a>
-                    <a class="button is-small" href="${properties.base}/schedule.html?club=${properties.slug}">Fixtures →</a>
+                <h1 data-sly-test="${card.titleElement}" class="title is-2 mb-1">${card.titleElement.headingText}</h1>
+                <div data-sly-test="${league || rank}" class="subtitle is-6 mb-2 card-text-part">
+                    <sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.name == 'labelElement'}" data-sly-resource="${child}"/></sly>
+                    <sly data-sly-test="${league && rank}"> — </sly>
+                    <sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.name == 'detailElement'}" data-sly-resource="${child}"/></sly>
                 </div>
+                <p data-sly-test="${card.description}" class="text-muted mb-2">${card.description}</p>
+                <div data-sly-test="${club}" class="d-flex gap-2">
+                    <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'resultsElement'}" class="button is-small card-button-part"><sly data-sly-resource="${child}"/></span></sly>
+                    <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'fixturesElement'}" class="button is-small card-button-part"><sly data-sly-resource="${child}"/></span></sly>
+                </div>
+                <a data-sly-test="${!club && card.primaryButton}" class="button is-small" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
             </div>
         </div>
     </div>

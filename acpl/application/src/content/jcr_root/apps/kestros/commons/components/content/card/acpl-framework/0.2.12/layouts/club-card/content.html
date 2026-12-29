@@ -1,23 +1,26 @@
-<sly data-sly-test.acplAssets="${properties.assetRoot}"/>
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.facts="${facts || child.name == 'positionElement'}"/></sly>
 <div class="col-md-6 col-lg-4">
-    <div class="card club-card h-100 border-0 shadow-sm">
+    <div class="card club-card h-100 border-0 shadow-sm ${card.inlineVariations}">
         <div class="card-body">
-            <a class="d-flex align-items-center gap-3 mb-3 text-decoration-none text-reset" href="${properties.href}">
-                <img class="crest-lg" src="${acplAssets}/crests/${properties.slug}.svg" alt="${properties.clubName} crest"/>
+            <a data-sly-element="${href ? 'a' : 'div'}" class="d-flex align-items-center gap-3 mb-3 text-decoration-none text-reset" href="${href}">
+                <img data-sly-test="${card.imageElement}" class="crest-lg" src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}"/>
                 <span>
-                    <span class="h5 fw-bold d-block mb-0">${properties.clubName}</span>
-                    <span class="text-muted small">${properties.city}</span>
+                    <span data-sly-test="${card.titleElement}" class="h5 fw-bold d-block mb-0">${card.titleElement.headingText}</span>
+                    <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'cityElement'}" class="text-muted small card-text-part"><sly data-sly-resource="${child}"/></span></sly>
                 </span>
             </a>
-            <div class="d-flex gap-2 mb-3">
-                <span class="badge bg-primary">${properties.pos}</span>
-                <span class="badge bg-light text-dark border">${properties.record}</span>
+            <div data-sly-test="${facts}" class="d-flex gap-2 mb-3">
+                <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'positionElement'}" class="badge bg-primary card-text-part"><sly data-sly-resource="${child}"/></span></sly>
+                <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'recordElement'}" class="badge bg-light text-dark border card-text-part"><sly data-sly-resource="${child}"/></span></sly>
             </div>
-            <p class="text-muted small mb-1">${properties.stadium}</p>
-            <p class="text-muted small mb-0">Manager: ${properties.mgr}</p>
+            <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'stadiumElement'}" class="text-muted small mb-1 card-text-part"><sly data-sly-resource="${child}"/></div></sly>
+            <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'managerElement'}" class="text-muted small mb-0 card-text-part">Manager: <sly data-sly-resource="${child}"/></div></sly>
+            <p data-sly-test="${!facts && card.description}" class="text-muted small mb-0">${card.description}</p>
         </div>
-        <div class="card-footer bg-transparent">
-            <a class="btn btn-sm btn-outline-primary" href="${properties.href}" role="button">Club page →</a>
+        <div data-sly-test="${card.primaryButton}" class="card-footer bg-transparent">
+            <a class="btn btn-sm btn-outline-primary" href="${card.primaryButton.href}" role="button">${facts ? 'Club page →' : card.primaryButton.text}</a>
         </div>
     </div>
 </div>

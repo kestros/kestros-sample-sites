@@ -1,10 +1,12 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.content.AnchorTarget;
 import io.kestros.cms.components.basic.api.content.KestrosButton;
 import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
 import io.kestros.cms.components.basic.api.content.KestrosHeading;
 import io.kestros.cms.components.basic.api.content.KestrosImage;
+import io.kestros.cms.components.basic.api.content.KestrosLink;
 import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
@@ -12,7 +14,9 @@ import io.kestros.cms.components.basic.core.content.button.KestrosButtonImpl;
 import io.kestros.cms.components.basic.core.content.buttongroup.KestrosButtonGroupImpl;
 import io.kestros.cms.components.basic.core.content.heading.KestrosHeadingImpl;
 import io.kestros.cms.components.basic.core.content.image.KestrosImageImpl;
+import io.kestros.cms.components.basic.core.content.link.KestrosLinkImpl;
 import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
+import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -22,13 +26,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Builds the title / image / button-group elements that the stock card layout renders.
+ * Builds the elements a league card is made of: the title, image and button group every card layout
+ * shows, and the basic texts, images and links a league card has besides those.
  *
- * <p>The ACPL cards carry their data as plain strings, because the ACPL card layouts read them as
- * {@code properties.*}. A UI framework that ships no card layout of its own - ACPL Framework 0.0.1,
- * which the p3 home page uses - falls through to the stock card layout instead, and that layout
- * renders {@code getTitle()}, {@code getImage()} and {@code getButtonGroup()}. Those bridge to the
- * three element getters, so a card with the string data but no elements renders as an empty box.
+ * <p>Those others are named children of the card. A card layout that knows a name shows that child
+ * where it belongs; every other layout leaves it out. The plain strings the cards also carry are for
+ * the released framework versions, whose card layouts read them as {@code properties.*}.
  *
  * <p>Each factory logs and returns null rather than throwing when the element cannot be built, which
  * leaves the card rendering exactly as it did before instead of failing the whole list.
@@ -91,12 +94,29 @@ final class LeagueCardElements {
   @Nullable
   static KestrosImage image(@Nullable final String imagePath, @Nullable final String altText,
       @Nullable final String href, @Nonnull final BaseSlingModelDataSource dataSource) {
+    return image(imagePath, altText, href, "imageElement", dataSource);
+  }
+
+  /**
+   * An image the card has under a name of its own, or null when there is no image path.
+   *
+   * @param imagePath image path or URL
+   * @param altText alternative text
+   * @param href link the image points at, may be null
+   * @param name resource name of the element
+   * @param dataSource data source the card was built by
+   * @return Image element or null.
+   */
+  @Nullable
+  static KestrosImage image(@Nullable final String imagePath, @Nullable final String altText,
+      @Nullable final String href, @Nonnull final String name,
+      @Nonnull final BaseSlingModelDataSource dataSource) {
     if (StringUtils.isBlank(imagePath)) {
       return null;
     }
     try {
       return new KestrosImageImpl(imagePath, StringUtils.defaultString(altText), null, null, href,
-          null, null, AnchorTarget.SAME_WINDOW, dataSource, "image", "imageElement", null);
+          null, null, AnchorTarget.SAME_WINDOW, dataSource, "image", name, null);
     } catch (final ComponentConfigurationException e) {
       LOG.error("card image skipped for path '{}': {}", imagePath, e.getMessage(), e);
       return null;
@@ -176,6 +196,86 @@ final class LeagueCardElements {
     } catch (final ComponentConfigurationException e) {
       LOG.error("card text '{}' skipped: {}", text, e.getMessage(), e);
       return null;
+    }
+  }
+
+  /**
+   * A link the card has besides its buttons, or null when it has no text or no target.
+   *
+   * @param text link text
+   * @param href link target
+   * @param name resource name of the element
+   * @param dataSource data source the card was built by
+   * @return Link element or null.
+   */
+  @Nullable
+  static KestrosLink link(@Nullable final String text, @Nullable final String href,
+      @Nonnull final String name, @Nonnull final BaseSlingModelDataSource dataSource) {
+    if (StringUtils.isAnyBlank(text, href)) {
+      return null;
+    }
+    try {
+      return new KestrosLinkImpl(text, href, null, AnchorTarget.SAME_WINDOW, null, null, null, null,
+          dataSource, "link", name);
+    } catch (final ComponentConfigurationException e) {
+      LOG.error("card link '{}' skipped: {}", text, e.getMessage(), e);
+      return null;
+    }
+  }
+
+  /**
+   * A club's crest, linked to the club's page, or null when there is no club.
+   *
+   * @param slug club slug
+   * @param altText alternative text
+   * @param base path of the site's pages; null for a crest without a link
+   * @param name resource name of the element
+   * @param dataSource data source the card was built by
+   * @return Image element or null.
+   */
+  @Nullable
+  static KestrosImage crest(@Nullable final String slug, @Nullable final String altText,
+      @Nullable final String base, @Nonnull final String name,
+      @Nonnull final BaseSlingModelDataSource dataSource) {
+    if (StringUtils.isBlank(slug)) {
+      return null;
+    }
+    return image(AcplAssetPaths.root(dataSource.getResource().getPath()) + "/crests/" + slug
+        + ".svg", altText, base == null ? null : clubPage(slug, base), name, dataSource);
+  }
+
+  /**
+   * A club's name, linked to the club's page, or null when there is no club.
+   *
+   * @param text the club's name or short code
+   * @param slug club slug
+   * @param base path of the site's pages
+   * @param name resource name of the element
+   * @param dataSource data source the card was built by
+   * @return Link element or null.
+   */
+  @Nullable
+  static KestrosLink club(@Nullable final String text, @Nullable final String slug,
+      @Nullable final String base, @Nonnull final String name,
+      @Nonnull final BaseSlingModelDataSource dataSource) {
+    return StringUtils.isBlank(slug) ? null : link(text, clubPage(slug, base), name, dataSource);
+  }
+
+  @Nonnull
+  private static String clubPage(@Nonnull final String slug, @Nullable final String base) {
+    return StringUtils.defaultString(base) + "/teams/" + slug + ".html";
+  }
+
+  /**
+   * Adds an element to the card's children, unless there is none.
+   *
+   * @param children the card's children
+   * @param element the element, may be null
+   */
+  static void add(@Nonnull final List<KestrosBasicComponentElement> children,
+      @Nullable final KestrosBasicComponentElement element) {
+    if (element != null) {
+      children.add(element);
     }
   }
 }

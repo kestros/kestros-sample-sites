@@ -1,16 +1,19 @@
-<div class="card featured-story mb-5">
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.byline="${byline || child.name == 'detailElement'}"/></sly>
+<div class="card featured-story mb-5 ${card.inlineVariations}">
     <div class="columns is-gapless is-vcentered m-0">
-        <div class="column is-half">
-            <a href="${properties.href}"><img src="${properties.imageSrc}" alt="${properties.headline}" class="featured-story-img"/></a>
+        <div data-sly-test="${card.imageElement}" class="column is-half">
+            <a data-sly-unwrap="${!href}" href="${href}"><img src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}" class="featured-story-img"/></a>
         </div>
-        <div class="column is-half">
+        <div class="${card.imageElement ? 'column is-half' : 'column'}">
             <div class="p-5">
-                <p class="is-uppercase has-text-weight-bold is-size-7 mb-2">${properties.category}</p>
-                <h2 class="title is-3 mb-3"><a class="has-text-inherit" href="${properties.href}">${properties.headline}</a></h2>
-                <p class="mb-4">${properties.excerpt}</p>
-                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                    <p class="is-size-7 mb-0">${properties.byline}</p>
-                    <a class="button is-link is-small" href="${properties.href}" role="button">Read story →</a>
+                <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'labelElement'}" class="is-uppercase has-text-weight-bold is-size-7 mb-2 card-text-part"><sly data-sly-resource="${child}"/></div></sly>
+                <h2 data-sly-test="${card.titleElement}" class="title is-3 mb-3"><a data-sly-unwrap="${!href}" class="has-text-inherit" href="${href}">${card.titleElement.headingText}</a></h2>
+                <p data-sly-test="${card.description}" class="mb-4">${card.description}</p>
+                <div data-sly-test="${byline || card.primaryButton}" class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <div class="is-size-7 mb-0 card-text-part"><sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.name == 'detailElement'}" data-sly-resource="${child}"/></sly></div>
+                    <a data-sly-test="${card.primaryButton}" class="button is-link is-small" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
                 </div>
             </div>
         </div>

@@ -1,15 +1,30 @@
-<sly data-sly-test.acplAssets="${properties.assetRoot}"/>
-<div class="result-row">
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.clubs="${clubs || child.name == 'homeShortElement'}"/><sly data-sly-test.wide="${wide || child.name == 'homeElement'}"/></sly>
+<div data-sly-test="${clubs}" class="result-row ${wide ? 'result-row-full' : card.inlineVariations}">
     <div class="result-club">
-        <a href="${properties.base}/teams/${properties.homeSlug}.html"><img src="${acplAssets}/crests/${properties.homeSlug}.svg" alt="crest" class="img-fluid crest-sm"/></a>
-        <a href="${properties.base}/teams/${properties.homeSlug}.html" class="club-link">${properties.homeShort}</a>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'homeImageElement'}" class="card-part ${wide ? 'crest-part-md crest-part-gap' : 'crest-part-sm'}"><sly data-sly-resource="${child}"/></div></sly>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'homeElement'}" class="club-link d-none d-sm-inline"><sly data-sly-resource="${child}"/></div></sly>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'homeShortElement'}" class="club-link ${wide ? 'd-inline d-sm-none' : ''}"><sly data-sly-resource="${child}"/></div></sly>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'homeRecordElement'}" class="small text-muted card-text-part" title="Won-Drawn-Lost"><sly data-sly-resource="${child}"/></div></sly>
     </div>
     <div class="text-center">
-        <a href="${properties.matchHref}" class="result-score-box score-link">${properties.mid}</a>
-        <p class="result-date" data-sly-test="${properties.subText}">${properties.subText}</p>
+        <a data-sly-element="${card.primaryButton ? 'a' : 'span'}" href="${card.primaryButton.href}" class="result-score-box score-link card-text-part"><sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.name == 'scoreElement'}" data-sly-resource="${child}"/></sly></a>
+        <p data-sly-test="${card.description}" class="result-date">${card.description}</p>
     </div>
     <div class="result-club away">
-        <a href="${properties.base}/teams/${properties.awaySlug}.html" class="club-link">${properties.awayShort}</a>
-        <a href="${properties.base}/teams/${properties.awaySlug}.html"><img src="${acplAssets}/crests/${properties.awaySlug}.svg" alt="crest" class="img-fluid crest-sm"/></a>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'awayRecordElement'}" class="small text-muted mb-3 card-text-part" title="Won-Drawn-Lost"><sly data-sly-resource="${child}"/></div></sly>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'awayElement'}" class="club-link d-none d-sm-inline"><sly data-sly-resource="${child}"/></div></sly>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'awayShortElement'}" class="club-link ${wide ? 'd-inline d-sm-none' : ''}"><sly data-sly-resource="${child}"/></div></sly>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'awayImageElement'}" class="card-part ${wide ? 'crest-part-md' : 'crest-part-sm'}"><sly data-sly-resource="${child}"/></div></sly>
     </div>
+    <div data-sly-test="${wide && card.primaryButton}" class="ms-2">
+        <a class="button is-small" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
+    </div>
+</div>
+<div data-sly-test="${!clubs}" class="result-row card-plain-row ${card.inlineVariations}">
+    <a data-sly-test="${card.imageElement}" data-sly-unwrap="${!href}" href="${href}"><img src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}" class="crest-sm"/></a>
+    <a data-sly-test="${card.titleElement}" data-sly-element="${href ? 'a' : 'span'}" class="fw-semibold" href="${href}">${card.titleElement.headingText}</a>
+    <p data-sly-test="${card.description}" class="small text-muted mb-0">${card.description}</p>
+    <a data-sly-test="${card.primaryButton}" class="btn btn-sm btn-outline-primary" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
 </div>
