@@ -12,12 +12,15 @@ import javax.annotation.Nullable;
 public class SyntheticTableHeader extends BaseSyntheticResource implements KestrosTableHeader {
 
   private final String text;
+  private final OfferedVariations offeredVariations;
+  private boolean numeric;
 
   public SyntheticTableHeader(@Nonnull String text,
       @Nonnull BaseSlingModelDataSource dataSource,
       @Nonnull String resourcePrefix,
       @Nullable String forcedResourceName) throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
+    this.offeredVariations = OfferedVariations.of(dataSource);
     this.text = text;
   }
 
@@ -26,8 +29,6 @@ public class SyntheticTableHeader extends BaseSyntheticResource implements Kestr
   public String getText() {
     return text;
   }
-
-  private boolean numeric;
 
   /** Marks the heading as standing over figures, so it lines up with them. */
   public SyntheticTableHeader asNumeric() {
@@ -40,11 +41,11 @@ public class SyntheticTableHeader extends BaseSyntheticResource implements Kestr
     return numeric;
   }
 
-  /** The heading's variations, with the figures mark where the site's framework offers it. */
+  /** The heading's variations, with the figures mark where the site's framework knows it. */
   @Nonnull
   @Override
   public List<ComponentVariation> getVariations() {
-    return OfferedVariations.addTo(super.getVariations(), this,
+    return offeredVariations.addTo(super.getVariations(), this,
         numeric ? List.of(SyntheticTableCell.NUMERIC_CLASS) : List.of());
   }
 }

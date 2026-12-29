@@ -1,4 +1,13 @@
-<div class="d-flex justify-content-between mb-1">
-    <a class="mb-0 text-decoration-none" href="${properties.href}">${properties.playerName}</a>
-    <span class="fw-bold mb-0">${properties.goals}</span>
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.scorer="${scorer || child.name == 'goalsElement'}"/></sly>
+<div data-sly-test="${scorer}" class="d-flex justify-content-between mb-1 ${card.inlineVariations}">
+    <a data-sly-test="${card.titleElement}" data-sly-element="${href ? 'a' : 'span'}" class="mb-0 text-decoration-none" href="${href}">${card.titleElement.headingText}</a>
+    <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'goalsElement'}" class="fw-bold mb-0 card-text-part"><sly data-sly-resource="${child}"/></span></sly>
+</div>
+<div data-sly-test="${!scorer}" class="card-plain-row mb-1 ${card.inlineVariations}">
+    <a data-sly-test="${card.imageElement}" data-sly-unwrap="${!href}" href="${href}"><img src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}" class="crest-sm"/></a>
+    <a data-sly-test="${card.titleElement}" data-sly-element="${href ? 'a' : 'span'}" class="text-decoration-none" href="${href}">${card.titleElement.headingText}</a>
+    <p data-sly-test="${card.description}" class="small text-muted mb-0">${card.description}</p>
+    <a data-sly-test="${card.primaryButton}" class="btn btn-sm btn-outline-primary" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
 </div>

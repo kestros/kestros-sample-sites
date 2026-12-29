@@ -1,11 +1,9 @@
 package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.ScheduleService;
@@ -28,8 +26,7 @@ import org.slf4j.LoggerFactory;
  * fixtures by their full name.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class MatchTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class MatchTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(MatchTableDataSource.class);
 

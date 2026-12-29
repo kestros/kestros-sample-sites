@@ -15,14 +15,13 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Base for the ACPL team-detail synthetic cards. Concrete subclasses supply a {@link #getLayout()}
- * name and plain-string getters that serialize into the synthetic resource value map (read as
- * {@code properties.*} by the matching card layout).
+ * Base for the ACPL league cards. Subclasses say what their title, image and link are through
+ * {@link #getCardTitleText()}, {@link #getCardImageSrc()} and {@link #getCardHref()}; those elements
+ * are built here, and every card layout can show them.
  *
- * <p>A UI framework that ships no card layout of its own falls through to the stock card layout,
- * which renders the {@link KestrosCard} element getters rather than {@code properties.*}. Subclasses
- * therefore say what their title, image and link are through {@link #getCardTitleText()},
- * {@link #getCardImageSrc()} and {@link #getCardHref()}, and those elements are built here.
+ * <p>What a card has besides those, a subclass adds in {@link #getChildElements()} as named basic
+ * texts, images and links. Its plain string getters stay in the resource for the card layouts of the
+ * released framework versions, which read them as {@code properties.*}.
  */
 public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
     implements KestrosCard {

@@ -2,7 +2,6 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.content.KestrosImage;
-import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import java.util.List;
@@ -85,14 +84,10 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   @Override
   public List<KestrosBasicComponentElement> getChildElements() {
     final List<KestrosBasicComponentElement> children = super.getChildElements();
-    final KestrosText label = LeagueCardElements.text(number, "labelElement", getCardDataSource());
-    if (label != null) {
-      children.add(label);
-    }
-    final KestrosText detail = LeagueCardElements.text(pos, "detailElement", getCardDataSource());
-    if (detail != null) {
-      children.add(detail);
-    }
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(number, "labelElement", getCardDataSource()));
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(pos, "detailElement", getCardDataSource()));
     return children;
   }
 

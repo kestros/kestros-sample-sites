@@ -16,6 +16,7 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
 
   private final List<KestrosTableCell> cells;
   private final String rowClass;
+  private final OfferedVariations offeredVariations;
 
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -26,8 +27,8 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
 
   /**
    * Row the data source marks with a look of its own (e.g. {@code league-qualify}). A framework
-   * version that offers the look as a table row variation gets it as one of the row's variations;
-   * versions before 0.1.4 read {@link #getRowClass()} instead (D-CMS-107).
+   * version that knows the mark gets it as one of the row's variations; versions before 0.1.4 read
+   * {@link #getRowClass()} instead (D-CMS-107).
    */
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -35,6 +36,7 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
       @Nullable String forcedResourceName,
       @Nullable String rowClass) throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
+    this.offeredVariations = OfferedVariations.of(dataSource);
     this.cells = cells;
     this.rowClass = rowClass;
   }
@@ -45,11 +47,11 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
     return rowClass;
   }
 
-  /** The row's variations, with the one the data source marked it with when the site offers it. */
+  /** The row's variations, with its mark where the site's framework knows it. */
   @Nonnull
   @Override
   public List<ComponentVariation> getVariations() {
-    return OfferedVariations.addTo(super.getVariations(), this,
+    return offeredVariations.addTo(super.getVariations(), this,
         rowClass == null ? List.of() : List.of(rowClass));
   }
 

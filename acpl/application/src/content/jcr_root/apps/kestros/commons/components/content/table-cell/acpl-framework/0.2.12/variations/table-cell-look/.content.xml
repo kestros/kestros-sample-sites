@@ -13,24 +13,4 @@
                          jcr:title="Relegation place"
                          jcr:description="Marks a team in a relegation place."
                          inline="true"/>
-    <league-club jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Club"
-             jcr:description="With Full league table: a small crest and the name side by side."
-             inline="true"/>
-    <league-number jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Shirt number"
-             jcr:description="With Full league table: the number in bold."
-             inline="true"/>
-    <league-portrait jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Portrait"
-             jcr:description="With Full league table: the picture small and round."
-             inline="true"/>
-    <league-player jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Player"
-             jcr:description="With Full league table: the name in bold."
-             inline="true"/>
-    <league-position jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Position"
-             jcr:description="With Full league table: the text as a badge."
-             inline="true"/>
 </jcr:root>

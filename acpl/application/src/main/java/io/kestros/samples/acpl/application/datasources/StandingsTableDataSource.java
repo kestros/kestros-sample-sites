@@ -2,17 +2,16 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.StandingsService;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.Nonnull;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
@@ -31,8 +30,7 @@ import org.slf4j.LoggerFactory;
  * look is the ACPL framework's League table variation (D-CMS-107).
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class StandingsTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(StandingsTableDataSource.class);
 
@@ -135,7 +133,7 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
         final List<KestrosTableCell> cells = new ArrayList<>();
         for (int c = 0; c < columns.length; c++) {
           if ("club".equals(columns[c])) {
-            cells.add(clubCell(String.valueOf(row.get("club")), clubDisplay, i, c));
+            cells.add(clubCell(Objects.toString(row.get("club"), ""), clubDisplay, i, c));
           } else {
             final Object v = row.get(columns[c]);
             final SyntheticTableCell dataCell = cell(v == null ? "" : String.valueOf(v), i, c);
@@ -233,6 +231,9 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
 
   private KestrosTableCell clubCell(final String slug, final String clubDisplay, final int row,
       final int col) throws ComponentConfigurationException {
+    if (slug.isBlank()) {
+      return cell("", row, col);
+    }
     final Map<String, String> cell =
         standingsService.getClubCell(slug, clubDisplay, getResource().getPath());
     if (!clubDisplay.startsWith("rich")) {

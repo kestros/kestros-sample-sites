@@ -1,7 +1,11 @@
-<a class="story-lead" href="${properties.href}">
-    <img src="${properties.imageSrc}" alt="${properties.headline}"/>
-    <p class="kicker">${properties.category}</p>
-    <h3>${properties.headline}</h3>
-    <p>${properties.excerpt}</p>
-    <p class="meta">${properties.byline}</p>
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.byline="${byline || child.name == 'detailElement'}"/></sly>
+<a data-sly-element="${href ? 'a' : 'div'}" class="story-lead ${card.inlineVariations}" href="${href}">
+    <img data-sly-test="${card.imageElement}" src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}"/>
+    <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'labelElement'}" class="kicker mb-3 card-text-part"><sly data-sly-resource="${child}"/></div></sly>
+    <h3 data-sly-test="${card.titleElement}">${card.titleElement.headingText}</h3>
+    <p data-sly-test="${card.description}">${card.description}</p>
+    <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'detailElement'}" class="meta card-text-part"><sly data-sly-resource="${child}"/></div></sly>
+    <div data-sly-test="${!byline && card.primaryButton}" class="meta">${card.primaryButton.text}</div>
 </a>

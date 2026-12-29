@@ -1,29 +1,19 @@
-<sly data-sly-test.acplAssets="${properties.assetRoot}"/>
-<div class="acpl-mw-group">
-    <h5 class="fw-bold mb-3">${properties.matchweek}</h5>
-    <div class="card border-0 shadow-sm mb-4">
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<!--/* The rows are the cards inside this one. */-->
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.rows="${rows || child.resourceType == '/libs/kestros/commons/components/content/card'}"/></sly>
+<div class="acpl-mw-group ${card.inlineVariations}">
+    <h5 data-sly-test="${card.titleElement}" class="fw-bold mb-3">${card.titleElement.headingText}</h5>
+    <div data-sly-test="${rows}" class="card border-0 shadow-sm mb-4">
         <div class="card-body p-0">
-            <sly data-sly-list.m="${properties.matches}">
-                <div class="result-row result-row-full" data-acpl-home="${m.homeSlug}" data-acpl-away="${m.awaySlug}">
-                    <div class="result-club">
-                        <a href="${properties.base}/teams/${m.homeSlug}.html"><img src="${acplAssets}/crests/${m.homeSlug}.svg" alt="crest" class="img-fluid crest-md me-2"/></a>
-                        <a href="${properties.base}/teams/${m.homeSlug}.html" class="club-link"><span class="d-none d-sm-inline">${m.homeName}</span><span class="d-inline d-sm-none">${m.homeShort}</span></a>
-                        <p class="small text-muted" title="Won-Drawn-Lost">${m.homeRec}</p>
-                    </div>
-                    <div class="text-center">
-                        <a href="${m.href}" class="result-score-box score-link">${m.score}</a>
-                        <p class="result-date">${m.date}</p>
-                    </div>
-                    <div class="result-club away">
-                        <p class="small text-muted" title="Won-Drawn-Lost">${m.awayRec}</p>
-                        <a href="${properties.base}/teams/${m.awaySlug}.html" class="club-link"><span class="d-none d-sm-inline">${m.awayName}</span><span class="d-inline d-sm-none">${m.awayShort}</span></a>
-                        <a href="${properties.base}/teams/${m.awaySlug}.html"><img src="${acplAssets}/crests/${m.awaySlug}.svg" alt="crest" class="img-fluid crest-md"/></a>
-                    </div>
-                    <div class="ms-2">
-                        <a class="button is-small" href="${m.href}" role="button">Report</a>
-                    </div>
-                </div>
-            </sly>
+            <sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.resourceType == '/libs/kestros/commons/components/content/card'}" data-sly-resource="${child}"/></sly>
+        </div>
+    </div>
+    <div data-sly-test="${!rows && (card.imageElement || card.description || card.primaryButton)}" class="card border-0 shadow-sm mb-4">
+        <div class="card-body card-plain-row">
+            <a data-sly-test="${card.imageElement}" data-sly-unwrap="${!href}" href="${href}"><img src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}" class="crest-lg"/></a>
+            <p data-sly-test="${card.description}" class="mb-0">${card.description}</p>
+            <a data-sly-test="${card.primaryButton}" class="btn btn-sm btn-outline-primary" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
         </div>
     </div>
 </div>

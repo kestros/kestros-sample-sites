@@ -2,11 +2,9 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.samples.acpl.api.services.PlayerService;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,8 +25,7 @@ import org.slf4j.LoggerFactory;
  * dynamic route, else the node's {@code player} property.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class PlayerCareerTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class PlayerCareerTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(PlayerCareerTableDataSource.class);
 

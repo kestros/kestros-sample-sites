@@ -1,7 +1,9 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -31,6 +33,18 @@ public class SyntheticStatLegendCard extends AbstractLeagueCard {
   @Override
   protected String getCardTitleText() {
     return homeName + " v " + awayName;
+  }
+
+  /** The card, with each club's name as a text of its own. */
+  @Nonnull
+  @Override
+  public List<KestrosBasicComponentElement> getChildElements() {
+    final List<KestrosBasicComponentElement> children = super.getChildElements();
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(homeName, "homeElement", getCardDataSource()));
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(awayName, "awayElement", getCardDataSource()));
+    return children;
   }
 
   public String getHomeName() {

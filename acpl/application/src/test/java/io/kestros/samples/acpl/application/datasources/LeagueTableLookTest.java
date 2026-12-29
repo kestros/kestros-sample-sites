@@ -6,10 +6,14 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.endsWith;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
@@ -18,7 +22,9 @@ import io.kestros.cms.components.basic.api.content.KestrosLink;
 import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
+import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.exceptions.ComponentVariationRetrievalException;
 import io.kestros.cms.componenttypes.api.models.ComponentUiFrameworkView;
 import io.kestros.cms.componenttypes.api.models.ComponentVariation;
 import io.kestros.cms.componenttypes.api.services.ComponentUiFrameworkViewRetrievalService;
@@ -52,7 +58,8 @@ import org.w3c.dom.NodeList;
 /**
  * The league data sources mark their own rows and cells with fixed classes and set nothing on the
  * pictures, links and texts in them; the ACPL framework's League table variation does the rest
- * (D-CMS-107). What a framework offers is read from its own variation folders.
+ * (D-CMS-107). The marks a framework knows are read from the {@code marks} folder of its views; an
+ * author never sees them, because the editor lists only what is in {@code variations}.
  */
 public class LeagueTableLookTest {
 
@@ -76,6 +83,9 @@ public class LeagueTableLookTest {
   private static final Map<String, String> PLAYER = Map.of("num", "9", "name", "Jo Reed", "href",
       "/jo-reed.html", "portrait", "/jo-reed.png", "pos", "FW", "age", "24", "apps", "17", "goals",
       "8", "assists", "3");
+
+  private static final Pattern MARK = Pattern.compile(
+      "league-(club|number|portrait|player|position|qualify|relegation)|is-numeric|booking-.*");
 
   @Rule
   public SlingContext context = new SlingContext();
@@ -211,6 +221,102 @@ public class LeagueTableLookTest {
     }
   }
 
+  /** No editor change (D-CMS-107): what the author can pick is what 0.2.11 and 0.1.3 offered. */
+  @Test
+  public void testTheEditorOffersNoMark() throws Exception {
+    for (final String framework : List.of(BULMA, BOOTSTRAP)) {
+      for (final String part : List.of("table", "table-header", "table-row", "table-cell")) {
+        for (final ComponentVariation variation : offered(part, framework)) {
+          assertFalse(framework + " " + part + " " + variation.getName(),
+              MARK.matcher(variation.getName()).matches());
+        }
+      }
+    }
+    for (final String part : List.of("table-header", "table-row", "table-cell")) {
+      assertEquals(part, names(offered(part, BULMA_BEFORE)), names(offered(part, BULMA)));
+    }
+  }
+
+  @Test
+  public void testRowsKeepTheirMarksOnBootstrap() throws Exception {
+    assertEquals("league-qualify", standings(BOOTSTRAP, Map.of("zones", "true")).getRowElements()
+        .get(0).getInlineVariations());
+    assertEquals(new TreeSet<>(List.of("booking-red", "booking-yellow", "league-qualify",
+        "league-relegation")), names(marksOf("table-row", BOOTSTRAP)));
+  }
+
+  /** Pages stay quick: one look at the framework for a whole table, however many rows it has. */
+  @Test
+  public void testEachMarkIsLookedUpOncePerTable() throws Exception {
+    final StandingsTableDataSource table = (StandingsTableDataSource) standings(BULMA,
+        Map.of("zones", "true"));
+    for (int i = 0; i < 2; i++) {
+      table.getHeaderElements().forEach(KestrosBasicComponentElement::getInlineVariations);
+      for (final KestrosTableRow row : table.getRowElements()) {
+        row.getInlineVariations();
+        row.getCellElements().forEach(KestrosBasicComponentElement::getInlineVariations);
+      }
+    }
+    final ComponentUiFrameworkViewRetrievalService views =
+        table.getComponentUiFrameworkViewRetrievalService();
+    final ComponentVariationRetrievalService variations =
+        table.getComponentVariationRetrievalService();
+    for (final Map.Entry<String, List<String>> marks : Map.of("table-header", List.of(NUM),
+        "table-row", List.of("league-qualify"), "table-cell", List.of(NUM, "league-club"))
+        .entrySet()) {
+      verify(views, times(1)).getResolvedComponentUiFrameworkView(
+          endsWith("/" + marks.getKey()), any(), any());
+      for (final String mark : marks.getValue()) {
+        verify(variations, times(1)).getComponentVariation(
+            endsWith("/" + marks.getKey() + "/acpl-framework/" + BULMA + "/marks/" + mark), any());
+      }
+    }
+    verify(variations, never()).getComponentVariations(any());
+  }
+
+  /** A row the league has no club for shows no name, crest or link, and keeps its columns. */
+  @Test
+  public void testAStandingsRowWithoutAClub() throws Exception {
+    for (final String none : new String[] {null, "", " "}) {
+      for (final String display : List.of("", "name", "rich", "rich-name")) {
+        final Map<String, Object> row = new HashMap<>(Map.of("pos", "1", "p", "17", "pts", "40"));
+        row.put("club", none);
+        final StandingsService service = mock(StandingsService.class);
+        when(service.getStandingsRows(anyInt())).thenReturn(List.of(row));
+        when(service.getClubCell(any(), anyString(), anyString())).thenAnswer(
+            call -> Map.of("slug", String.valueOf(call.<String>getArgument(0)), "label",
+                String.valueOf(call.<String>getArgument(0)), "base", SITE));
+        final KestrosTable table = prepare(new StandingsTableDataSource(), "standingsService",
+            service, BULMA, Map.of("clubDisplay", display));
+        assertEquals(10, table.getRowElements().get(0).getCellElements().size());
+        final KestrosTableCell club = table.getRowElements().get(0).getCellElements().get(1);
+        assertEquals(display, List.of(), club.getCellContentElements());
+        assertEquals(display, "", club.getText());
+      }
+    }
+  }
+
+  @Test
+  public void testHeadingsSayTheyHeadAColumn() throws Exception {
+    for (final String framework : List.of(BULMA, BOOTSTRAP)) {
+      assertTrue(framework, Files.readString(Path.of(VIEWS + "table-header/acpl-framework/"
+          + framework + "/layouts/default/content.html")).contains("scope=\"col\""));
+    }
+  }
+
+  /** An author's picture in any other table keeps its size. */
+  @Test
+  public void testOnlyLeagueTablesSizeTheirPictures() throws Exception {
+    final Matcher rules = Pattern.compile("\\.img-fluid[^{]*td[^{]*\\{").matcher(
+        Files.readString(Path.of(FRAMEWORKS + BULMA + "/css/main.css")));
+    int found = 0;
+    while (rules.find()) {
+      assertTrue(rules.group(), rules.group().contains(".league-table"));
+      found++;
+    }
+    assertTrue("league crests have a size", found > 0);
+  }
+
   /** Taking League table off a table takes the whole league look with it. */
   @Test
   public void testOnlyTheLeagueTableVariationStylesTheMarks() throws Exception {
@@ -326,19 +432,22 @@ public class LeagueTableLookTest {
     doReturn(mock(UiFramework.class)).when(table).getUiFramework();
     doReturn("default").when(table).getLayout(anyString());
 
-    final Map<ComponentUiFrameworkView, List<ComponentVariation>> offers = new HashMap<>();
     final ComponentUiFrameworkViewRetrievalService views =
         mock(ComponentUiFrameworkViewRetrievalService.class);
     when(views.getResolvedComponentUiFrameworkView(anyString(), any(), any()))
         .thenAnswer(call -> {
           final ComponentUiFrameworkView view = mock(ComponentUiFrameworkView.class);
-          offers.put(view, offered(call.getArgument(0), framework));
+          when(view.getPath()).thenReturn(call.getArgument(0) + "/acpl-framework/" + framework);
           return view;
         });
     final ComponentVariationRetrievalService variations =
         mock(ComponentVariationRetrievalService.class);
-    when(variations.getComponentVariations(any()))
-        .thenAnswer(call -> offers.get(call.<ComponentUiFrameworkView>getArgument(0)));
+    when(variations.getComponentVariation(anyString(), any())).thenAnswer(call -> {
+      final String[] path = call.<String>getArgument(0).split("/acpl-framework/[^/]*/marks/");
+      return marksOf(path[0], framework).stream()
+          .filter(mark -> mark.getName().equals(path[1])).findFirst().orElseThrow(
+              () -> new ComponentVariationRetrievalException(call.getArgument(0), "not there"));
+    });
     doReturn(views).when(table).getComponentUiFrameworkViewRetrievalService();
     doReturn(variations).when(table).getComponentVariationRetrievalService();
     doAnswer(call -> {
@@ -354,27 +463,46 @@ public class LeagueTableLookTest {
   private static List<ComponentVariation> offered(final String resourceType,
       final String framework) throws Exception {
     final List<ComponentVariation> found = new ArrayList<>();
-    final File[] groups = new File(VIEWS + resourceType.substring(resourceType.lastIndexOf('/') + 1)
-        + "/acpl-framework/" + framework + "/variations").listFiles(File::isDirectory);
-    if (groups == null) {
+    final File[] groups = view(resourceType, framework, "variations").listFiles(File::isDirectory);
+    if (groups != null) {
+      for (final File group : groups) {
+        found.addAll(variationsIn(group));
+      }
+    }
+    return found;
+  }
+
+  /** The marks a component's view knows. */
+  private static List<ComponentVariation> marksOf(final String resourceType,
+      final String framework) throws Exception {
+    return variationsIn(view(resourceType, framework, "marks"));
+  }
+
+  private static File view(final String resourceType, final String framework, final String folder) {
+    return new File(VIEWS + resourceType.substring(resourceType.lastIndexOf('/') + 1)
+        + "/acpl-framework/" + framework + "/" + folder);
+  }
+
+  private static Set<String> names(final List<ComponentVariation> variations) {
+    return variations.stream().map(ComponentVariation::getName)
+        .collect(Collectors.toCollection(TreeSet::new));
+  }
+
+  private static List<ComponentVariation> variationsIn(final File folder) throws Exception {
+    final List<ComponentVariation> found = new ArrayList<>();
+    final File content = new File(folder, ".content.xml");
+    if (!content.isFile()) {
       return found;
     }
-    for (final File group : groups) {
-      final File content = new File(group, ".content.xml");
-      if (!content.isFile()) {
-        continue;
-      }
-      final NodeList nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder()
-          .parse(content).getElementsByTagName("*");
-      for (int i = 0; i < nodes.getLength(); i++) {
-        final Element node = (Element) nodes.item(i);
-        if ("kes:ComponentVariation".equals(node.getAttribute("jcr:primaryType"))) {
-          final ComponentVariation variation = mock(ComponentVariation.class);
-          when(variation.getName()).thenReturn(node.getTagName());
-          when(variation.isInlineVariation()).thenReturn(
-              node.getAttribute("inline").endsWith("true"));
-          found.add(variation);
-        }
+    final NodeList nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+        .parse(content).getElementsByTagName("*");
+    for (int i = 0; i < nodes.getLength(); i++) {
+      final Element node = (Element) nodes.item(i);
+      if ("kes:ComponentVariation".equals(node.getAttribute("jcr:primaryType"))) {
+        final ComponentVariation variation = mock(ComponentVariation.class);
+        when(variation.getName()).thenReturn(node.getTagName());
+        when(variation.isInlineVariation()).thenReturn(node.getAttribute("inline").endsWith("true"));
+        found.add(variation);
       }
     }
     return found;

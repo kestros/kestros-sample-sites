@@ -1,7 +1,9 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -10,7 +12,7 @@ import javax.annotation.Nullable;
  * club's page. Which card layout shows it is the author's choice on the list ({@code cardLayout}).
  *
  * <p>The separate club values ({@code clubName}, {@code city} and the rest) stay in the resource for
- * the card layouts of the earlier framework versions.
+ * the card layouts of the released framework versions; the later ones show the basic texts.
  */
 public class SyntheticClubCard extends AbstractLeagueCard {
 
@@ -40,6 +42,24 @@ public class SyntheticClubCard extends AbstractLeagueCard {
     this.record = record;
     this.base = base;
     this.href = href;
+  }
+
+  /** The card, with the club's city, league place, record, ground and manager as its own texts. */
+  @Nonnull
+  @Override
+  public List<KestrosBasicComponentElement> getChildElements() {
+    final List<KestrosBasicComponentElement> children = super.getChildElements();
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(city, "cityElement", getCardDataSource()));
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(pos, "positionElement", getCardDataSource()));
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(record, "recordElement", getCardDataSource()));
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(stadium, "stadiumElement", getCardDataSource()));
+    LeagueCardElements.add(children,
+        LeagueCardElements.text(mgr, "managerElement", getCardDataSource()));
+    return children;
   }
 
   public String getSlug() {

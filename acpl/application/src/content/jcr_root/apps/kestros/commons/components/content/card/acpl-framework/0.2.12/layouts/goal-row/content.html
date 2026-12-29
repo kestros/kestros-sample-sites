@@ -1,8 +1,17 @@
-<sly data-sly-test.acplAssets="${properties.assetRoot}"/>
-<div class="d-flex align-items-center gap-2 mb-2 goal-row-line ${properties.side == 'away' ? 'flex-row-reverse text-end' : ''}">
-    <span class="badge bg-light text-dark">${properties.minute}'</span>
-    <img class="goal-portrait" src="${properties.portrait}" alt="" data-sly-test="${properties.portrait}"/>
-    <img class="crest-sm" src="${acplAssets}/crests/${properties.teamSlug}.svg" alt="crest"/>
-    <a class="fw-semibold text-decoration-none" href="${properties.href}">${properties.scorer}</a>
-    <span class="text-muted small" data-sly-test="${properties.assist}">(assist: ${properties.assist})</span>
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.goal="${goal || child.name == 'minuteElement'}"/><sly data-sly-test.away="${away || child.name == 'awayImageElement'}"/></sly>
+<div data-sly-test="${goal}" class="d-flex align-items-center gap-2 mb-2 goal-row-line ${away ? 'flex-row-reverse text-end' : ''} ${card.inlineVariations}">
+    <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'minuteElement'}" class="badge bg-light text-dark card-text-part"><sly data-sly-resource="${child}"/></span></sly>
+    <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'portraitElement'}" class="card-part goal-portrait-part"><sly data-sly-resource="${child}"/></div></sly>
+    <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'homeImageElement'}" class="card-part crest-part-sm"><sly data-sly-resource="${child}"/></div></sly>
+    <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'awayImageElement'}" class="card-part crest-part-sm"><sly data-sly-resource="${child}"/></div></sly>
+    <a data-sly-test="${card.titleElement}" data-sly-element="${href ? 'a' : 'span'}" class="fw-semibold text-decoration-none" href="${href}">${card.titleElement.headingText}</a>
+    <sly data-sly-list.child="${resource.children}"><span data-sly-test="${child.name == 'assistElement'}" class="text-muted small card-text-part"><sly data-sly-resource="${child}"/></span></sly>
+</div>
+<div data-sly-test="${!goal}" class="card-plain-row mb-2 goal-row-line ${card.inlineVariations}">
+    <a data-sly-test="${card.imageElement}" data-sly-unwrap="${!href}" href="${href}"><img src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}" class="crest-sm"/></a>
+    <a data-sly-test="${card.titleElement}" data-sly-element="${href ? 'a' : 'span'}" class="fw-semibold text-decoration-none" href="${href}">${card.titleElement.headingText}</a>
+    <p data-sly-test="${card.description}" class="small text-muted mb-0">${card.description}</p>
+    <a data-sly-test="${card.primaryButton}" class="btn btn-sm btn-outline-primary" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
 </div>

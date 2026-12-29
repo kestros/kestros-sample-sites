@@ -13,12 +13,4 @@
                          jcr:title="Relegation place"
                          jcr:description="Marks a team in a relegation place."
                          inline="true"/>
-    <league-qualify jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Top places"
-             jcr:description="With Full league table: shades the row green."
-             inline="true"/>
-    <league-relegation jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Bottom places"
-             jcr:description="With Full league table: shades the row red."
-             inline="true"/>
 </jcr:root>

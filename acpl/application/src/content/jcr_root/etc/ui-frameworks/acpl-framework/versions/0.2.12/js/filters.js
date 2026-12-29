@@ -1,5 +1,6 @@
 // Client-side match filter (results / schedule). No page reload: the datasource renders every match,
 // the match-filter component renders the dropdowns, and this hides non-matching rows/matchweek groups.
+// A row belongs to a club when it links to the club's page.
 (function () {
   var mwSelect = document.getElementById('acpl-filter-mw');
   var clubSelect = document.getElementById('acpl-filter-club');
@@ -19,8 +20,7 @@
       var visible = 0;
       rows.forEach(function (row) {
         var clubMatches = !club
-          || row.getAttribute('data-acpl-home') === club
-          || row.getAttribute('data-acpl-away') === club;
+          || Boolean(row.querySelector('a[href$="/teams/' + club + '.html"]'));
         var show = mwMatches && clubMatches;
         row.style.display = show ? '' : 'none';
         if (show) {
