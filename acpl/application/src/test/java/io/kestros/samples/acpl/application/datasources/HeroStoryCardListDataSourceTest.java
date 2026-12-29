@@ -1,5 +1,6 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -11,7 +12,9 @@ import static org.mockito.Mockito.when;
 import io.kestros.cms.componenttypes.api.services.ComponentUiFrameworkViewRetrievalService;
 import io.kestros.cms.componenttypes.api.services.ComponentVariationRetrievalService;
 import io.kestros.samples.acpl.api.services.StoryService;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.Map;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
 import org.junit.Before;
 import org.junit.Rule;
@@ -60,5 +63,22 @@ public class HeroStoryCardListDataSourceTest {
 
     verify(storyService).getStoryCard(anyString(), anyString());
     verify(storyService, never()).getFeaturedStoryCard(anyString());
+  }
+
+  /** The words on the button are the source's; the look prints them as they are. */
+  @Test
+  public void testTheButtonNamesTheFullStoryInTheHeroLook() throws Exception {
+    when(storyService.getFeaturedStoryCard(anyString())).thenReturn(new HashMap<>(Map.of(
+        "headline", "Late winner", "excerpt", "It was close.", "image", "/late.jpg", "category",
+        "Match report", "byline", "By J. Pell", "href", "/content/sites/acpl/stories/late.html")));
+
+    assertEquals("Read the full story →", button("story-hero"));
+    assertEquals("Read story →", button("horizontal"));
+  }
+
+  private String button(final String look) throws Exception {
+    return FrameworkSite.prepare(context, new HeroStoryCardListDataSource(), "storyService",
+        storyService, "0.2.12", Map.of("cardLayout", look)).getCardElements().get(0)
+        .getPrimaryButton().getText();
   }
 }

@@ -25,6 +25,8 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
 
   private static final Logger LOG = LoggerFactory.getLogger(HeroStoryCardListDataSource.class);
 
+  private static final String LOOK = "story-hero";
+
   @OSGiService
   @Optional
   private StoryService storyService;
@@ -47,7 +49,8 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
     try {
       cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
           ownStory ? "" : s.get("href"), s.get("category"), s.get("byline"), this, "card",
-          "story-hero")
+          LOOK).withButton(LOOK.equals(getResource().getValueMap().get("cardLayout", String.class))
+              ? "Read the full story →" : "Read story →")
           .withSecondButton("Full match stats", s.get("matchHref")));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);

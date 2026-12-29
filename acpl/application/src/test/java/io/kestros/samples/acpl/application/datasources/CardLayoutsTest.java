@@ -405,7 +405,9 @@ public class CardLayoutsTest {
           IMAGE, PAGE, "Match report", "By J. Pell", source, "card", "s"));
       assertHas(html, "Late winner", ">Match report<", ">By J. Pell<", IMAGE,
           "href=\"" + PAGE + "\"");
+      assertFalse(layout, html.contains("Read the full story"));
     }
+    assertHas(print("story-hero", story()), ">Read story →</a>");
   }
 
   /**
