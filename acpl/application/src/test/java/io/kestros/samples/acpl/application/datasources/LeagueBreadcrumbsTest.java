@@ -199,4 +199,13 @@ public class LeagueBreadcrumbsTest {
     doReturn(context.request()).when(source).getRequest();
     return source;
   }
+
+  /** The framework colours every heading navy, so the title in a navy band needs its own colour. */
+  @Test
+  public void testTheTitleInANavyBandIsWhite() throws Exception {
+    final String css = Files.readString(Path.of("src/content/jcr_root/etc/ui-frameworks/acpl-framework"
+        + "/versions/0.2.12/css/main.css"));
+    assertTrue(css.contains("  color: var(--acpl-navy-deep);\n}\np:not(:last-child)"));
+    assertTrue(css.contains(".bg-primary h1, .bg-primary h2, .bg-primary h3 { color: #fff; }"));
+  }
 }
