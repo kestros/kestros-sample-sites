@@ -25,13 +25,13 @@ public final class MatchHeaderClub {
     return name;
   }
 
-  /** Path of the club's crest. */
+  /** Path of the club's crest; empty for a club without a page. */
   @Nonnull
   public String getCrest() {
     return crest;
   }
 
-  /** Address of the club's page. */
+  /** Address of the club's page; empty when it has none. */
   @Nonnull
   public String getPage() {
     return page;

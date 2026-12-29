@@ -4,8 +4,8 @@
     <div class="container"><div class="row align-items-center g-3">
         <div class="col-4 scoreboard-club">
             <sly data-sly-test.club="${header.homeClub}">
-                <a href="${club.page}" class="scoreboard-link">
-                    <img src="${club.crest}" alt="" class="crest-xxl mb-2"/>
+                <a data-sly-element="${club.page ? 'a' : 'div'}" href="${club.page}" class="${club.page ? 'scoreboard-link' : ''}">
+                    <img data-sly-test="${club.crest}" src="${club.crest}" alt="" class="crest-xxl mb-2"/>
                     <span class="scoreboard-name">${club.name}</span>
                 </a>
                 <p data-sly-test="${club.record}" class="scoreboard-line mb-0">${club.record}</p>
@@ -19,8 +19,8 @@
         </div>
         <div class="col-4 scoreboard-club">
             <sly data-sly-test.club="${header.awayClub}">
-                <a href="${club.page}" class="scoreboard-link">
-                    <img src="${club.crest}" alt="" class="crest-xxl mb-2"/>
+                <a data-sly-element="${club.page ? 'a' : 'div'}" href="${club.page}" class="${club.page ? 'scoreboard-link' : ''}">
+                    <img data-sly-test="${club.crest}" src="${club.crest}" alt="" class="crest-xxl mb-2"/>
                     <span class="scoreboard-name">${club.name}</span>
                 </a>
                 <p data-sly-test="${club.record}" class="scoreboard-line mb-0">${club.record}</p>

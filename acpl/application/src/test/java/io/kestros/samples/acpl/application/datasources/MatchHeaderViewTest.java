@@ -140,6 +140,40 @@ public class MatchHeaderViewTest {
     verify(matches, times(1)).getPreviewInfo(any(), any());
   }
 
+  /** A club without a page has no crest either; it is named, and links nowhere (#2756). */
+  @Test
+  public void testAClubWithoutAPage() throws Exception {
+    final Map<String, String> gone = club("gone-fc", "Gone FC");
+    gone.put("href", "");
+    gone.put("crest", "");
+    when(matches.getMatchClubs(any(), any())).thenReturn(Arrays.asList(gone, gone));
+    played(REPORT);
+    assertNamedOnly(print());
+    assertNamedOnly(printBefore());
+    final Map<String, Object> summary = new HashMap<>();
+    summary.put("kickoff", "15:00");
+    summary.put("title", "Gone FC vs Gone FC");
+    when(matches.getMatchSummary(any())).thenReturn(summary);
+    when(matches.getPreviewInfo(any(), any())).thenReturn(new HashMap<>());
+    assertNamedOnly(print());
+    assertNamedOnly(printBefore());
+  }
+
+  private static void assertNamedOnly(final String html) {
+    assertHas(html, ">Gone FC</");
+    assertFalse(html, html.contains("<img") || html.contains("/teams/") || html.contains("\"\"")
+        || html.contains("<a>") || html.contains("<a class=\"h5"));
+  }
+
+  /** The same header in the Bootstrap framework. */
+  private String printBefore() throws Exception {
+    final MatchHeaderDataSource header = FrameworkSite.prepare(context,
+        new MatchHeaderDataSource(), "matchService", matches, "0.1.4",
+        Collections.singletonMap("headingType", "h1"));
+    doReturn(Collections.emptyList()).when(header).getVariations();
+    return new CardMarkup("0.1.4").print(header);
+  }
+
   @Test
   public void testNoMatch() throws Exception {
     when(matches.getMatchClubs(any(), any())).thenReturn(Collections.emptyList());
