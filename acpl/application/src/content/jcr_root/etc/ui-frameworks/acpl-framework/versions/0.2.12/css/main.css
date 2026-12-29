@@ -100,7 +100,8 @@
 .align-middle td, .align-middle th, .align-middle { vertical-align: middle !important; }
 .sticky-top { position: sticky; top: 0; z-index: 30; }
 .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.card-img-top { width: 100%; display: block; object-fit: cover; }
+/* one shape, whatever the photo is, so the titles of a row of cards line up */
+.card-img-top { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
 
 /* ---- 1e. color/background vocabulary → Bulma theme variables (no invention) ---- */
 .text-muted { color: var(--bulma-text-weak) !important; }
