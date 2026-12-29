@@ -22,7 +22,8 @@ public interface StandingsService {
   String getZone(int pos);
 
   /**
-   * Club cell data: slug (empty when the club has no page), label, linkClass, base (site root from contextPath).
+   * Club cell data: slug (empty when the club has no page), label, linkClass, base (site root from
+   * contextPath).
    *
    * <p>The label is the full club name for "name" and "rich-name", and the abbreviation for
    * anything else. A "rich-*" mode additionally tells the datasource to build the cell from a crest

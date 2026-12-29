@@ -357,6 +357,16 @@ public class CardLayoutsTest {
         "href=\"" + PAGE + "\" role=\"button\">Match preview →</a>");
   }
 
+  /** The button's link is to the match, so it is not the link of a club that has none (#2756). */
+  @Test
+  public void testAnOpponentWithoutAPageIsPlainText() throws Exception {
+    final String html = print("side-logo", new SyntheticFixtureCard("", "Oakvale", "Sat · 15:00",
+        CardMarkup.SITE, PAGE, source, "card", "f"));
+    assertHas(html, ">Oakvale</span>");
+    assertEquals(html, 1, count(html, "<a "));
+    assertHas(html, "href=\"" + PAGE + "\" role=\"button\">Match preview →</a>");
+  }
+
   /** A story has a category and a byline; a club's or a player's header has no place for them. */
   @Test
   public void testAStoryUnderATeamOrPlayerHeader() throws Exception {
