@@ -1,13 +1,6 @@
 <sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
-<sly data-sly-use.context="${'io.kestros.cms.sitebuilding.api.models.ComponentRequestContext'}" data-sly-test.base="${context.currentPage.site.path}"/>
 <section class="section pt-4 pb-4 acpl-page-head club-keyline ${card.inlineVariations}">
     <div class="container">
-        <nav class="breadcrumb is-small" aria-label="breadcrumbs">
-            <ul>
-                <li data-sly-test="${base}"><a href="${base}.html">Home</a></li>
-                <li data-sly-test="${card.titleElement}" class="is-active"><a aria-current="page">${card.titleElement.headingText}</a></li>
-            </ul>
-        </nav>
         <div class="row g-4 align-items-center mb-0">
             <div data-sly-test="${card.imageElement}" class="col-md-3">
                 <img class="player-portrait img-fluid" src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}"/>

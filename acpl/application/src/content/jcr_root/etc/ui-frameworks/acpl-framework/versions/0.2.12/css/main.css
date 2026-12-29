@@ -342,10 +342,10 @@ body > .container { flex-grow: 0; }
 }
 .acpl-page-head .title, .acpl-page-head .subtitle, .acpl-page-head h1 { color: #fff; }
 .acpl-page-head .text-muted { color: rgba(255,255,255,.75) !important; }
-.acpl-page-head .breadcrumb a, .acpl-page-band .breadcrumb a { color: rgba(255,255,255,.8); }
-.acpl-page-head .breadcrumb a:hover, .acpl-page-band .breadcrumb a:hover { color: #fff; }
-.acpl-page-head .breadcrumb .is-active a, .acpl-page-band .breadcrumb .is-active a { color: #fff; }
-.acpl-page-head .breadcrumb li + li::before, .acpl-page-band .breadcrumb li + li::before { color: rgba(255,255,255,.5); }
+.bg-primary .breadcrumb a { color: rgba(255,255,255,.8); }
+.bg-primary .breadcrumb a:hover { color: #fff; }
+.bg-primary .breadcrumb .is-active a { color: #fff; }
+.bg-primary .breadcrumb li + li::before { color: rgba(255,255,255,.5); }
 .acpl-page-head .subtitle a { color: rgba(255,255,255,.9); text-decoration: underline; text-underline-offset: 3px; }
 .acpl-page-head .badge.bg-primary { background: rgba(255,255,255,.14); }
 .acpl-page-head .badge.bg-secondary { background: var(--acpl-sea); color: #fff; }
