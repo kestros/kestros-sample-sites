@@ -66,6 +66,15 @@ public class MatchHeaderViewTest {
     return html;
   }
 
+  /** The trail is on the page (#2756). The page still needs its main heading. */
+  @Test
+  public void testTheHeadingIsForScreenReadersAndThereIsNoTrail() throws Exception {
+    played(REPORT);
+    final String html = print();
+    assertHas(html, "<h1 class=\"is-sr-only\">Harborside 3–1 Albion FC</h1>");
+    assertFalse(html, html.contains("crumb") || html.contains(">Home<"));
+  }
+
   private static void assertHas(final String html, final String... parts) {
     for (final String part : parts) {
       assertTrue(part + " is missing in " + html, html.contains(part));
@@ -90,7 +99,7 @@ public class MatchHeaderViewTest {
   public void testAPlayedMatch() throws Exception {
     played(REPORT);
     final String html = print();
-    assertHas(html, ">Harborside 3–1 Albion FC</h1>", ">3 – 1</span>", ">Results</a>", RESULTS,
+    assertHas(html, ">Harborside 3–1 Albion FC</h1>", ">3 – 1</span>", RESULTS,
         "alt=\"Harborside crest\"", "alt=\"Albion FC crest\"",
         "href=\"" + CardMarkup.SITE + "/teams/albion.html\"",
         ">Matchweek 17 · Harbor Park · Referee: P. Lee</p>", ">← All results</a>",
@@ -122,7 +131,7 @@ public class MatchHeaderViewTest {
     preview.put("previewHref", PREVIEW);
     when(matches.getPreviewInfo(any(), any())).thenReturn(preview);
     final String html = print();
-    assertHas(html, ">Harborside vs Albion FC</h1>", ">Schedule</a>", ">VS</p>", ">15:00</div>",
+    assertHas(html, ">Harborside vs Albion FC</h1>", ">VS</p>", ">15:00</div>",
         ">1st in the table</div>", ">Saturday, 14 March 2026 · Harbor Park</div>",
         ">Referee: P. Lee</div>",
         "href=\"" + PREVIEW + "\" role=\"button\">Read the match preview →</a>");

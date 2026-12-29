@@ -74,13 +74,30 @@ final class OfferedVariations {
     return all;
   }
 
+  /**
+   * Whether the site's framework has a look for an element.
+   *
+   * @param element card, row, cell or heading the look is for.
+   * @param layout name of the look.
+   * @return False when the element is drawn in another one.
+   */
+  boolean hasLayout(@Nonnull final BaseSyntheticResource element, @Nonnull final String layout) {
+    return viewPath(element).map(view -> element.getResourceResolver()
+        .getResource(view + "/layouts/" + layout)).isPresent();
+  }
+
+  @Nonnull
+  private Optional<String> viewPath(@Nonnull final BaseSyntheticResource element) {
+    return viewPaths.computeIfAbsent(element.getComponentResourceType(),
+        type -> findViewPath(element, type));
+  }
+
   @Nonnull
   private Optional<ComponentVariation> find(@Nonnull final BaseSyntheticResource element,
       @Nonnull final String mark) {
-    return viewPaths.computeIfAbsent(element.getComponentResourceType(),
-        type -> findViewPath(element, type)).flatMap(
-            view -> marksByPath.computeIfAbsent(view + MARKS_FOLDER + mark,
-                path -> findMark(element, path)));
+    return viewPath(element).flatMap(
+        view -> marksByPath.computeIfAbsent(view + MARKS_FOLDER + mark,
+            path -> findMark(element, path)));
   }
 
   @Nonnull

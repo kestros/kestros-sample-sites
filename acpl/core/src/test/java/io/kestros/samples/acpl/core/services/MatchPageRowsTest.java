@@ -46,6 +46,14 @@ public class MatchPageRowsTest {
   }
 
   @Test
+  public void testTheHeaderKnowsTheMatchsOwnPage() {
+    assertEquals(SITE + "/matches/" + PLAYED + ".html",
+        matchService.getMatchHeader(PLAYED, PATH).get("href"));
+    assertTrue(matchService.getMatchHeader("next", PATH).get("href")
+        .matches(SITE + "/matches/\\d+\\.html"));
+  }
+
+  @Test
   public void testSummaryOfAPlayedMatch() {
     final Map<String, Object> summary = matchService.getMatchSummary(PLAYED);
     assertEquals("Full Time", summary.get("label"));

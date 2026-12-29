@@ -75,7 +75,14 @@ final class FrameworkSite {
     when(views.getResolvedComponentUiFrameworkView(anyString(), any(), any()))
         .thenAnswer(call -> {
           final ComponentUiFrameworkView view = mock(ComponentUiFrameworkView.class);
-          when(view.getPath()).thenReturn(call.getArgument(0) + "/acpl-framework/" + framework);
+          final String path = call.getArgument(0) + "/acpl-framework/" + framework;
+          when(view.getPath()).thenReturn(path);
+          final String[] layouts = view(call.getArgument(0), framework, "layouts").list();
+          for (final String layout : layouts == null ? new String[0] : layouts) {
+            if (context.resourceResolver().getResource(path + "/layouts/" + layout) == null) {
+              context.create().resource(path + "/layouts/" + layout);
+            }
+          }
           return view;
         });
     final ComponentVariationRetrievalService variations =

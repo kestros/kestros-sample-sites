@@ -81,11 +81,16 @@
         "name": "clubNames",
         "options": {
           "jcr:primaryType": "nt:unstructured",
+          "default": {
+            "jcr:primaryType": "nt:unstructured",
+            "text": "Default",
+            "value": "",
+            "selected": true
+          },
           "full": {
             "jcr:primaryType": "nt:unstructured",
             "text": "Full name",
-            "value": "full",
-            "selected": true
+            "value": "full"
           },
           "short": {
             "jcr:primaryType": "nt:unstructured",

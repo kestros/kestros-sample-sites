@@ -73,6 +73,7 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
     }
     header.put("meta", meta.toString());
     header.put("base", siteRoot(contextPath));
+    header.put("href", siteRoot(contextPath) + "/matches/" + str(m.get("id")) + ".html");
     if (played) {
       // link the editorial report when one exists (report slugs are mw{n}-{winner}-{loser})
       final String slugA = "mw" + str(m.get("mw")) + "-" + home + "-" + away;

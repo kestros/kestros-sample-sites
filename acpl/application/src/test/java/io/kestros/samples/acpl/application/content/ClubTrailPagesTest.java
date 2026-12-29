@@ -2,6 +2,7 @@ package io.kestros.samples.acpl.application.content;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -12,8 +13,8 @@ import org.junit.Test;
 import org.w3c.dom.Element;
 
 /**
- * The trail above a club's and a player's header is the basic Breadcrumbs component on the page, not
- * part of the header's look (#2756).
+ * The trail above a club's, a player's and a match's header is the basic Breadcrumbs component on
+ * the page, not part of the header's look (#2756).
  */
 public class ClubTrailPagesTest {
 
@@ -29,6 +30,24 @@ public class ClubTrailPagesTest {
         final List<Element> trails =
             SamplePages.components(SamplePages.page(site, page), "breadcrumbs");
         assertEquals(site + " " + page, 1, trails.size());
+      }
+    }
+  }
+
+  @Test
+  public void testTheTrailIsAComponentAboveTheMatchHeader() {
+    for (final String site : Arrays.asList("acpl", "acpl-p5-bulma-versions")) {
+      for (final String page : Arrays.asList("match", "match-preview")) {
+        final List<Element> parts = SamplePages.nodes(SamplePages.page(site, page)).stream()
+            .filter(node -> node.getAttribute("sling:resourceType")
+                .matches(".*/(breadcrumbs|match-header)")).collect(Collectors.toList());
+        assertEquals(site + " " + page, 2, parts.size());
+        assertEquals("match-breadcrumbs", parts.get(0).getAttribute("kes:datasource"));
+        assertEquals("both are about the same match", parts.get(1).getAttribute("match"),
+            parts.get(0).getAttribute("match"));
+        final Element band = (Element) parts.get(0).getParentNode().getParentNode();
+        assertEquals("main", band.getParentNode().getNodeName());
+        assertTrue(band.getAttribute("variations").startsWith("[bg-primary,text-white,py-3"));
       }
     }
   }

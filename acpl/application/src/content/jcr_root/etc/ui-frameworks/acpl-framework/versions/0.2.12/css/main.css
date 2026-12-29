@@ -210,8 +210,6 @@
 .hero-dek { color: rgba(255,255,255,.85); margin-top: .6rem; max-width: 640px; }
 .match-header .match-score { font-size: 3rem; font-weight: 800; }
 .team-header { padding: 1.5rem 0; }
-.acpl-page-band { padding: .55rem 0; border-bottom: 1px solid var(--bulma-border); margin-bottom: 1.5rem; }
-.acpl-crumb { font-size: .85rem; }
 .acpl-title-strip { padding: .4rem 0; text-align: center; font-size: .8rem; font-weight: 600; background: var(--bulma-background); }
 .acpl-title-strip p { margin: 0; }
 .acpl-footer { padding: 2rem 0; background: var(--bulma-background); }
@@ -323,8 +321,7 @@ body > .container { flex-grow: 0; }
 
 /* ---- page-header system: one navy band language, AA+ everywhere ----
    List pages author bg-primary bands (navy now via primary vars). Detail
-   pages' header sections join via .acpl-page-head; crumb-only bands via
-   .acpl-page-band. All band text is white or 80% white (≥8:1 on this navy). */
+   pages' header sections join via .acpl-page-head. All band text is white or 80% white (≥8:1 on this navy). */
 .bg-primary { color: #fff; }
 .bg-primary a { color: #fff; }
 .bg-primary .text-white-50, .bg-primary a.text-white-50 { color: rgba(255,255,255,.8) !important; }
@@ -338,20 +335,14 @@ body > .container { flex-grow: 0; }
 .bg-primary .breadcrumb a:hover { color: #fff; }
 .bg-primary .breadcrumb .is-active a { color: #fff; }
 .bg-primary .breadcrumb li + li::before { color: rgba(255,255,255,.5); }
+/* a band around a trail without steps: nothing to show */
+.bg-primary:has(.component-breadcrumbs):not(:has(:not(.container, .component-breadcrumbs))) { display: none; }
 .acpl-page-head .subtitle a { color: rgba(255,255,255,.9); text-decoration: underline; text-underline-offset: 3px; }
 .acpl-page-head .badge.bg-primary { background: rgba(255,255,255,.14); }
 .acpl-page-head .badge.bg-secondary { background: var(--acpl-sea); color: #fff; }
 .acpl-page-head .button { background: transparent; border-color: rgba(255,255,255,.6); color: #fff; }
 .acpl-page-head .button:hover { border-color: #fff; }
 .acpl-page-head .section-heading, .acpl-page-head + * .section-heading { color: inherit; }
-.acpl-page-band {
-  background: var(--acpl-navy);
-  border-bottom: 0;
-  color: #fff;
-}
-.acpl-page-band .acpl-crumb a { color: rgba(255,255,255,.8); }
-.acpl-page-band .acpl-crumb a:hover { color: #fff; }
-.acpl-page-band .acpl-crumb span { color: rgba(255,255,255,.7); }
 
 /* ---- footer joins the structure color ---- */
 .acpl-footer { background: var(--acpl-navy-deep); color: rgba(255,255,255,.8); }
@@ -388,7 +379,7 @@ body > .container { flex-grow: 0; }
 /* ---- one link token: text links use the SAME darkened sea-green as controls ---- */
 a { color: var(--acpl-sea); }
 a:hover { color: hsl(173deg, 65%, 20%); }
-.acpl-navbar a, .bg-primary a, .acpl-page-head a, .acpl-page-band a, .acpl-footer a { color: inherit; }
+.acpl-navbar a, .bg-primary a, .acpl-page-head a, .acpl-footer a { color: inherit; }
 
 /* ---- deep red replaces the off-palette pink for danger/relegation ---- */
 :root { --bulma-danger-h: 354deg; --bulma-danger-s: 62%; --bulma-danger-l: 38%; }
@@ -638,8 +629,8 @@ body { background: #eef0f3; }
 .acpl-title-strip { padding-left: .9rem; padding-right: .9rem; }
 
 /* M6: the preview hero sheds its content box so both match pages share one pattern */
-.card:has(> .card-body .acpl-page-band) { border: 0; background: transparent; box-shadow: none; }
-.card:has(> .card-body .acpl-page-band) > .card-body { padding: 0 !important; }
+.card:has(> .card-body .match-header) { border: 0; background: transparent; box-shadow: none; }
+.card:has(> .card-body .match-header) > .card-body { padding: 0 !important; }
 
 /* gutter alignment: rows share the card-header's left edge */
 .card .fixture-row, .card .result-row { padding-left: .85rem; padding-right: .85rem; }
@@ -648,8 +639,8 @@ body { background: #eef0f3; }
    0.2.8 — primed round 2
    ========================================================================== */
 
-/* content-nested hero/crumb bands break out to full bleed like their siblings */
-.acpl-page-band, .acpl-page-head {
+/* content-nested hero bands break out to full bleed like their siblings */
+.acpl-page-head {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
@@ -698,9 +689,9 @@ td.standings-relegation { background: rgba(157,37,49,.10) !important; border: 0 
    0.2.10 — primed round 3 closeout
    ========================================================================== */
 
-/* the nav→band gap, closed for BOTH band classes wherever a band sits inside a content wrap */
-.container.my-4 .acpl-page-head, .container.my-4 .acpl-page-band,
-.container.my-5 .acpl-page-head, .container.my-5 .acpl-page-band { margin-top: -1.75rem; }
+/* the nav→band gap, closed wherever a band sits inside a content wrap */
+.container.my-4 .acpl-page-head,
+.container.my-5 .acpl-page-head { margin-top: -1.75rem; }
 
 /* filter bar: controls cluster left, Clear anchors to the card's right edge */
 .acpl-filter-row, .card .row.g-3.align-items-end { align-items: flex-end; }
@@ -815,12 +806,6 @@ p:not(:last-child) { margin-bottom: 1rem; }
 /* A card's heading level is the author's. These looks do not follow it. */
 .card-title { font-size: 1rem; letter-spacing: -.01em; }
 .club-card .card-body .h5 { color: inherit; line-height: inherit; letter-spacing: normal; }
-.acpl-crumb .acpl-crumb-title {
-  margin: 0;
-  color: rgba(255, 255, 255, .7);
-  font: inherit;
-  letter-spacing: normal;
-}
 
 /* --- Spacing scale ------------------------------------------------------- */
 

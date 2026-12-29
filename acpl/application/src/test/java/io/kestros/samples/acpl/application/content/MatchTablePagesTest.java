@@ -66,7 +66,7 @@ public class MatchTablePagesTest {
     }
   }
 
-  /** The Edit dialog shows the full name when nothing is saved, so a table with others says so. */
+  /** A short results table names clubs by their codes unless it says so, and these all say. */
   @Test
   public void testTheShortResultsSayHowTheyNameClubs() {
     for (final String site : Arrays.asList("acpl", "acpl-p5-bulma-versions",

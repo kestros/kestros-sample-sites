@@ -9,7 +9,10 @@ import java.util.Map;
  */
 public interface MatchService {
 
-  /** Header: homeSlug, homeName, awaySlug, awayName, score, meta (matchweek · date · venue). */
+  /**
+   * Header: homeSlug, homeName, awaySlug, awayName, score, meta (matchweek · date · venue), base
+   * (the site) and href (the match's page).
+   */
   Map<String, String> getMatchHeader(String matchId, String contextPath);
 
   /**

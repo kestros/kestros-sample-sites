@@ -1,17 +1,7 @@
 <sly data-sly-use.header="${'io.kestros.samples.acpl.application.components.MatchHeaderComponent'}"/>
 <sly data-sly-use.context="${'io.kestros.cms.sitebuilding.api.models.ComponentRequestContext'}" data-sly-test.base="${context.currentPage.site.path}"/>
 <sly data-sly-test.played="${header.homeScore}"/>
-<div data-sly-test="${base && header.titleElement}" class="acpl-page-band">
-    <div class="container">
-        <div class="acpl-crumb d-flex justify-content-start text-start gap-2 small">
-            <a href="${base}.html" class="text-decoration-none">Home</a>
-            <span>/</span>
-            <a href="${base}/${played ? 'results' : 'schedule'}.html" class="text-decoration-none">${played ? 'Results' : 'Schedule'}</a>
-            <span>/</span>
-            <h1 data-sly-element="${header.titleElement.headingType}" class="acpl-crumb-title">${header.titleElement.headingText}</h1>
-        </div>
-    </div>
-</div>
+<h1 data-sly-test="${header.titleElement}" data-sly-element="${header.titleElement.headingType}" class="is-sr-only">${header.titleElement.headingText}</h1>
 <div data-sly-test="${played}" class="match-header text-center py-4 mb-4 ${header.inlineVariations}">
     <div class="d-flex justify-content-center align-items-center gap-4">
             <div data-sly-test.home="${header.homeClub}" class="d-flex flex-column align-items-center gap-2">
