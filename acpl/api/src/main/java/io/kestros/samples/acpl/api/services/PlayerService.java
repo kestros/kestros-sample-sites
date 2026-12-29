@@ -3,10 +3,16 @@ package io.kestros.samples.acpl.api.services;
 import java.util.List;
 import java.util.Map;
 
-/** Display-ready player data for the player-detail page datasources. */
+/**
+ * Display-ready player data for the player-detail page datasources. A link to a club, player or
+ * match without a page is empty, and so is the slug of a club without one.
+ */
 public interface PlayerService {
 
-  /** Header block: name, club (full name), number (#N), pos, meta line, photo (portrait path). */
+  /**
+   * Header block: name, club (full name), clubSlug, clubHref, number (#N), pos, meta line, photo
+   * (portrait path).
+   */
   Map<String, String> getPlayerHeader(String slug, String contextPath);
 
   /** Six season-stat tiles: value + label each. */

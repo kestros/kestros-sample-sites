@@ -41,9 +41,9 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
     }
     final String home = str(m.get("home"));
     final String away = str(m.get("away"));
-    header.put("homeSlug", home);
+    header.put("homeSlug", linkedClub(leagueDataService, home));
     header.put("homeName", leagueDataService.getClubName(home));
-    header.put("awaySlug", away);
+    header.put("awaySlug", linkedClub(leagueDataService, away));
     header.put("awayName", leagueDataService.getClubName(away));
     final boolean played = Boolean.TRUE.equals(m.get("played"));
     header.put("played", played ? "true" : "false");
@@ -73,7 +73,7 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
     }
     header.put("meta", meta.toString());
     header.put("base", siteRoot(contextPath));
-    header.put("href", siteRoot(contextPath) + "/matches/" + str(m.get("id")) + ".html");
+    header.put("href", matchHref(leagueDataService, str(m.get("id")), contextPath));
     if (played) {
       // link the editorial report when one exists (report slugs are mw{n}-{winner}-{loser})
       final String slugA = "mw" + str(m.get("mw")) + "-" + home + "-" + away;
@@ -104,8 +104,9 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
       club.put("slug", slug);
       club.put("name", leagueDataService.getClubName(slug));
       club.put("record", record(slug));
-      club.put("crest", assetRoot(contextPath) + "/crests/" + slug + ".svg");
-      club.put("href", siteRoot(contextPath) + "/teams/" + slug + ".html");
+      club.put("crest", linkedClub(leagueDataService, slug).isEmpty() ? ""
+          : assetRoot(contextPath) + "/crests/" + slug + ".svg");
+      club.put("href", clubHref(leagueDataService, slug, contextPath));
       clubs.add(club);
     }
     return clubs;
@@ -209,7 +210,7 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
         row.put("detail", leagueDataService.getClubName(club) + " · " + counted(season.get("goals"), "goal")
             + ", " + counted(season.get("assists"), "assist") + " this season");
         row.put("portrait", portraitFor(str(player.get("name")), contextPath));
-        row.put("href", base + "/players/" + str(player.get("slug")) + ".html");
+        row.put("href", playerHref(leagueDataService, str(player.get("slug")), contextPath));
         row.put("base", base);
         rows.add(row);
       }
@@ -296,11 +297,10 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
     final String base = siteRoot(contextPath);
     for (final Map<String, Object> g : (List<Map<String, Object>>) m.get("goals")) {
       final Map<String, String> row = new LinkedHashMap<>();
-      final String scorerSlug = str(g.get("scorerSlug"));
       row.put("minute", str(g.get("minute")));
       row.put("scorer", str(g.get("scorer")));
       row.put("portrait", portraitFor(str(g.get("scorer")), contextPath));
-      row.put("href", scorerSlug.isEmpty() ? "" : base + "/players/" + scorerSlug + ".html");
+      row.put("href", playerHref(leagueDataService, str(g.get("scorerSlug")), contextPath));
       row.put("teamSlug", str(g.get("team")));
       row.put("teamName", leagueDataService.getClubName(str(g.get("team"))));
       row.put("note", capitalized(str(g.get("note"))));
@@ -328,8 +328,8 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
     final String home = str(m.get("home"));
     final String away = str(m.get("away"));
     info.put("base", base);
-    info.put("homeSlug", home);
-    info.put("awaySlug", away);
+    info.put("homeSlug", linkedClub(leagueDataService, home));
+    info.put("awaySlug", linkedClub(leagueDataService, away));
     info.put("date", formatDateLong(str(m.get("date"))));
     info.put("kickoff", str(m.get("kickoff")));
     info.put("venue", str(m.get("venue")));
@@ -373,17 +373,17 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
       final String home = str(meeting.get("home"));
       final String away = str(meeting.get("away"));
       final Map<String, String> row = new LinkedHashMap<>();
-      row.put("homeSlug", home);
+      row.put("homeSlug", linkedClub(leagueDataService, home));
       row.put("homeShort", leagueDataService.getClubShort(home));
       row.put("homeName", leagueDataService.getClubName(home));
-      row.put("awaySlug", away);
+      row.put("awaySlug", linkedClub(leagueDataService, away));
       row.put("awayShort", leagueDataService.getClubShort(away));
       row.put("awayName", leagueDataService.getClubName(away));
       row.put("mid", str(meeting.get("hg")) + " – " + str(meeting.get("ag")));
       // only current-season meetings have live match pages
       final String season = str(meeting.get("season"));
       row.put("href", season.equals("2025-26")
-          ? base + "/matches/" + str(meeting.get("id")) + ".html" : "");
+          ? matchHref(leagueDataService, str(meeting.get("id")), contextPath) : "");
       row.put("subText", "MW" + str(meeting.get("mw")) + " · " + season);
       row.put("base", base);
       rows.add(row);

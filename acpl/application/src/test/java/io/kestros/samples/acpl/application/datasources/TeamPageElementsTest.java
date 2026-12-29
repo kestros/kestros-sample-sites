@@ -133,9 +133,9 @@ public class TeamPageElementsTest {
 
   @Test
   public void testMatchesOfOneClub() {
-    final Map<String, String> home = Map.of("homeSlug", "riverside", "awaySlug", "oakvale");
-    final Map<String, String> away = Map.of("homeSlug", "bayview", "awaySlug", "riverside");
-    final Map<String, String> other = Map.of("homeSlug", "bayview", "awaySlug", "oakvale");
+    final Map<String, String> home = Map.of("home", "riverside", "away", "oakvale");
+    final Map<String, String> away = Map.of("home", "bayview", "away", "riverside");
+    final Map<String, String> other = Map.of("home", "bayview", "away", "oakvale");
     final List<Map<String, Object>> weeks = List.of(
         Map.of("matchweek", "Matchweek 17", "matches", List.of(other, home)),
         Map.of("matchweek", "Matchweek 16", "matches", List.of(away)));

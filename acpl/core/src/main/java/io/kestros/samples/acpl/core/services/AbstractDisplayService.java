@@ -1,10 +1,12 @@
 package io.kestros.samples.acpl.core.services;
 
 import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
+import io.kestros.samples.acpl.api.services.LeagueDataService;
 import io.kestros.samples.acpl.api.sites.AcplSitePaths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -36,6 +38,41 @@ abstract class AbstractDisplayService {
   protected String siteRoot(final String contextPath) {
     final Matcher m = SITE_ROOT.matcher(contextPath == null ? "" : contextPath);
     return m.find() ? m.group(1) : (contextPath == null ? "" : contextPath);
+  }
+
+  /**
+   * The slug a card or table cell makes a club's link and crest of: a club has a page only when the
+   * league data knows it. An empty one is shown as a name alone (#2756).
+   */
+  protected static String linkedClub(final LeagueDataService league, final String slug) {
+    return isKnown(league.getClub(slug)) ? slug : "";
+  }
+
+  /** Path of a club's page; empty when it has none. */
+  protected String clubHref(final LeagueDataService league, final String slug,
+      final String contextPath) {
+    return pageHref(isKnown(league.getClub(slug)), "/teams/", slug, contextPath);
+  }
+
+  /** Path of a player's page; empty when they have none. */
+  protected String playerHref(final LeagueDataService league, final String slug,
+      final String contextPath) {
+    return pageHref(isKnown(league.getPlayer(slug)), "/players/", slug, contextPath);
+  }
+
+  /** Path of a match's page; empty when it has none, as a match of an earlier season. */
+  protected String matchHref(final LeagueDataService league, final String id,
+      final String contextPath) {
+    return pageHref(isKnown(league.getMatch(id)), "/matches/", id, contextPath);
+  }
+
+  private static boolean isKnown(final Map<String, Object> entry) {
+    return entry != null && !entry.isEmpty();
+  }
+
+  private String pageHref(final boolean known, final String folder, final String page,
+      final String contextPath) {
+    return known ? siteRoot(contextPath) + folder + page + ".html" : "";
   }
 
   /** {@code 2026-02-08} → {@code 8 February 2026}; input unchanged if unparseable. */
