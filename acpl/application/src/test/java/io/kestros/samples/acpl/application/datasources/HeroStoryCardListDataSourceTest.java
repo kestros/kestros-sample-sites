@@ -74,7 +74,7 @@ public class HeroStoryCardListDataSourceTest {
     assertEquals("Read story →", button("0.2.12", Map.of("cardLayout", "horizontal")));
   }
 
-  /** Without a pick the story is drawn as the hero, on a framework that has that look. */
+  /** Without a pick the button keeps the hero's words, on a framework that has that look. */
   @Test
   public void testTheButtonIsTheSameWithoutAPickedLook() throws Exception {
     assertEquals("Read the full story →", button("0.2.12", Map.of()));

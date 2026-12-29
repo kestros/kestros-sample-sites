@@ -259,6 +259,17 @@ public class CardLayoutsTest {
     assertWhole(player("FWD", IMAGE), "#9 · FWD · 27 years");
   }
 
+  /** Beside the image a card says all it has: its label and byline do not replace its text. */
+  @Test
+  public void testTheImageAtTheSideLeavesNothingOut() throws Exception {
+    settings("cardLayout", "side-image");
+    final String html = print("side-image", new SyntheticStoryCard("Late winner", "It was close.",
+        IMAGE, PAGE, "Match report", "By J. Pell", source, "card", "s"));
+    assertHas(html, ">Match report<", ">Late winner</", ">It was close.</", ">By J. Pell<",
+        "href=\"" + PAGE + "\"");
+    assertHas(print("side-image", club()), ">Harborside</", ">Club page</");
+  }
+
   /** 0.1.4 has other looks under the same two names, with a place for the short texts. */
   @Test
   public void testTheHeadersOfFramework014KeepTheirTwoShortTexts() throws Exception {
