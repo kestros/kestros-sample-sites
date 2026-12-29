@@ -335,6 +335,8 @@ body > .container { flex-grow: 0; }
 .bg-primary .breadcrumb a:hover { color: #fff; }
 .bg-primary .breadcrumb .is-active a { color: #fff; }
 .bg-primary .breadcrumb li + li::before { color: rgba(255,255,255,.5); }
+/* a band around a trail without steps: nothing to show */
+.bg-primary:has(.component-breadcrumbs):not(:has(:not(.container, .component-breadcrumbs))) { display: none; }
 .acpl-page-head .subtitle a { color: rgba(255,255,255,.9); text-decoration: underline; text-underline-offset: 3px; }
 .acpl-page-head .badge.bg-primary { background: rgba(255,255,255,.14); }
 .acpl-page-head .badge.bg-secondary { background: var(--acpl-sea); color: #fff; }

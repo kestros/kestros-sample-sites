@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nonnull;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.Model;
@@ -67,23 +66,34 @@ public class LeagueBreadcrumbsDataSource extends BaseSlingModelDataSource
     return trail;
   }
 
+  /** The steps down to a club; none when the league does not know it. */
   @Nonnull
   private List<String[]> toTeam() {
     final Map<String, String> team = teamService == null ? Map.of()
         : teamService.getTeamHeader(PageClub.of(getRequest(), getResource()),
             getResource().getPath());
-    return toClub(team.get("base"), team.get("name"),
-        team.get("base") + "/teams/" + team.get("slug") + ".html");
+    final List<String[]> steps = new ArrayList<>();
+    if (!team.isEmpty()) {
+      steps.addAll(toClubs(team.get("base")));
+      steps.add(toClub(team));
+    }
+    return steps;
   }
 
+  /** The steps down to a player; their club is one only when it has a page on the site. */
   @Nonnull
   private List<String[]> toPlayer() {
     final String slug = PagePlayer.of(getRequest(), getResource());
     final Map<String, String> player = playerService == null ? Map.of()
         : playerService.getPlayerHeader(slug, getResource().getPath());
-    final List<String[]> steps =
-        toClub(player.get("base"), player.get("club"), player.get("clubHref"));
-    if (!steps.isEmpty()) {
+    final List<String[]> steps = new ArrayList<>();
+    if (!player.isEmpty()) {
+      steps.addAll(toClubs(player.get("base")));
+      final Map<String, String> team = teamService == null ? Map.of()
+          : teamService.getTeamHeader(player.get("clubSlug"), getResource().getPath());
+      if (!team.isEmpty()) {
+        steps.add(toClub(team));
+      }
       steps.add(new String[] {player.get("name"),
           player.get("base") + "/players/" + slug + ".html"});
     }
@@ -109,16 +119,16 @@ public class LeagueBreadcrumbsDataSource extends BaseSlingModelDataSource
     return steps;
   }
 
-  /** The steps down to a club; none when the league does not know it. */
   @Nonnull
-  private static List<String[]> toClub(final String base, final String club, final String href) {
-    final List<String[]> steps = new ArrayList<>();
-    if (StringUtils.isNotBlank(club)) {
-      steps.add(new String[] {"Home", base + ".html"});
-      steps.add(new String[] {"Clubs", base + "/teams.html"});
-      steps.add(new String[] {club, href});
-    }
-    return steps;
+  private static List<String[]> toClubs(final String base) {
+    return List.of(new String[] {"Home", base + ".html"},
+        new String[] {"Clubs", base + "/teams.html"});
+  }
+
+  @Nonnull
+  private static String[] toClub(final Map<String, String> team) {
+    return new String[] {team.get("name"),
+        team.get("base") + "/teams/" + team.get("slug") + ".html"};
   }
 
   /** The steps come from the league data; there are none below the component. */

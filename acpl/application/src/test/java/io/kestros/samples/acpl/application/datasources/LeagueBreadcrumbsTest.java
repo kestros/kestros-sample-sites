@@ -59,6 +59,17 @@ public class LeagueBreadcrumbsTest {
         "A. Reid " + SITE + "/players/a-reid.html"), steps(trail("player")));
   }
 
+  /** A club the league has no page for, or none at all, is no step. */
+  @Test
+  public void testAPlayerWithoutAClubsPageIsBelowTheClubs() throws Exception {
+    context.request().setAttribute("team", "albion");
+    for (final String player : List.of("no-club", "lost-club")) {
+      context.request().setAttribute("player", player);
+      assertEquals(List.of("Home " + SITE + ".html", "Clubs " + SITE + "/teams.html",
+          "B. Cole " + SITE + "/players/" + player + ".html"), steps(trail("player")));
+    }
+  }
+
   /** The address of the match, though the page asks for the next one or for none. */
   @Test
   public void testAMatchIsBelowTheResultsOrTheSchedule() throws Exception {
@@ -119,6 +130,14 @@ public class LeagueBreadcrumbsTest {
     assertEquals("", print(List.of()));
   }
 
+  /** The page's band is around the trail, so it goes when there is no trail. */
+  @Test
+  public void testTheBandGoesWithTheTrail() throws Exception {
+    assertTrue(Files.readString(Path.of("src/content/jcr_root/etc/ui-frameworks/acpl-framework"
+        + "/versions/0.2.12/css/main.css")).contains(".bg-primary:has(.component-breadcrumbs)"
+        + ":not(:has(:not(.container, .component-breadcrumbs))) { display: none; }"));
+  }
+
   private static String print(final List<KestrosBreadCrumb> trail) {
     return view("breadcrumbs", Map.of("links", trail, "inlineVariations", "is-small"),
         step -> view("breadcrumb", Map.of("text", ((KestrosBreadCrumb) step).getText(), "href",
@@ -160,6 +179,12 @@ public class LeagueBreadcrumbsTest {
     when(players.getPlayerHeader(eq("a-reid"), anyString())).thenReturn(
         new HashMap<>(Map.of("name", "A. Reid", "club", "Albion FC", "clubSlug", "albion",
             "clubHref", SITE + "/teams/albion.html", "base", SITE)));
+    when(players.getPlayerHeader(eq("no-club"), anyString())).thenReturn(
+        new HashMap<>(Map.of("name", "B. Cole", "club", "", "clubSlug", "", "clubHref",
+            SITE + "/teams/.html", "base", SITE)));
+    when(players.getPlayerHeader(eq("lost-club"), anyString())).thenReturn(
+        new HashMap<>(Map.of("name", "B. Cole", "club", "gone-fc", "clubSlug", "gone-fc",
+            "clubHref", SITE + "/teams/gone-fc.html", "base", SITE)));
     final MatchService matches = mock(MatchService.class);
     when(matches.getMatchHeader(eq("m1"), anyString())).thenReturn(new HashMap<>(
         Map.of("base", SITE, "played", "true", "href", SITE + "/matches/m1.html")));
