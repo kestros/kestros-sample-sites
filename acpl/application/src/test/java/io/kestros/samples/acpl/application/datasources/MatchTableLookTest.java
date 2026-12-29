@@ -238,7 +238,30 @@ public class MatchTableLookTest {
           options.add(option.path("value").asText() + "=" + option.path("text").asText());
         }
       });
-      assertEquals(List.of("full=Full name", "short=Short name", "code=Code"), options);
+      assertEquals("results".equals(source)
+          ? List.of("=Default", "full=Full name", "short=Short name", "code=Code")
+          : List.of("full=Full name", "short=Short name", "code=Code"), options);
+    }
+  }
+
+  /** The dialog saves the option it shows first, so a table without a choice must not change. */
+  @Test
+  public void testSavingTheDialogUntouchedKeepsTheClubNames() throws Exception {
+    for (final String mode : List.of("results", "fixtures")) {
+      final List<String> shown = new ArrayList<>();
+      new ObjectMapper().readTree(new File("src/main/resources/apps/kestros/commons/components"
+          + "/content/table/datasources/" + mode + ".json"))
+          .at("/edit/content/clubNames/options").forEach(option -> {
+            if (option.path("selected").asBoolean()) {
+              shown.add(option.path("value").asText());
+            }
+          });
+      assertEquals(mode, 1, shown.size());
+      for (final String detail : List.of("short", "full")) {
+        assertEquals(mode + " " + detail,
+            print(matches(BULMA, mode, Map.of("rowDetail", detail))),
+            print(matches(BULMA, mode, Map.of("rowDetail", detail, "clubNames", shown.get(0)))));
+      }
     }
   }
 
