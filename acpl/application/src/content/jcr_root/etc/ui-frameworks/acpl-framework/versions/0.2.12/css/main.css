@@ -1117,6 +1117,11 @@ html { overflow-x: hidden; }
   .wide-rows tr:has(> :nth-child(5)) { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
   .table.wide-rows td:nth-child(4) { grid-column: 1 / span 2; justify-content: flex-start; }
   .table.wide-rows td:nth-child(5) { text-align: right; }
+  /* a long date goes on two lines, so a long club name is not cut inside a word */
+  .wide-rows td:nth-child(2) { max-width: 4rem; }
+}
+@media (max-width: 380px) {
+  .table.wide-rows td:nth-child(odd) { gap: .2rem; font-size: .74rem; }
 }
 
 /* ---- Match table values as bars: a cell marked with a length draws it under the row ---- */
