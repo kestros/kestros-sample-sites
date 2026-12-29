@@ -217,12 +217,15 @@ public class CardLayoutsTest {
         CardMarkup.SITE, source, "card", "p");
   }
 
+  private SyntheticClubCard club() throws Exception {
+    return new SyntheticClubCard("harborside", "Harborside", "Port City", "Harbor Park", "D. Lane",
+        "1st", "9-2-1", CardMarkup.SITE, PAGE, source, "card", "c");
+  }
+
   @Test
   public void testClubCard() throws Exception {
     settings("cardLayout", "club-card");
-    final String html = print("club-card", new SyntheticClubCard("harborside", "Harborside",
-        "Port City", "Harbor Park", "D. Lane", "1st", "9-2-1", CardMarkup.SITE, PAGE, source,
-        "card", "c"));
+    final String html = print("club-card", club());
     assertHas(html, ">Harborside</h3>",
         ">Port City · 1st (9-2-1) · Harbor Park · Manager: D. Lane</p>", ">Club page</a>",
         "href=\"" + PAGE + "\"", "alt=\"Harborside crest\"");
@@ -254,6 +257,24 @@ public class CardLayoutsTest {
     settings("cardLayout", "player-header");
     assertEquals(Arrays.asList("titleElement", "imageElement", "buttonGroupElement"),
         names(player("FWD", IMAGE)));
+  }
+
+  /** A list an author just added has no look picked: its cards say all they say in their own. */
+  @Test
+  public void testACardWithoutAPickedLookIsWhole() throws Exception {
+    settings("cardLayout", "club-card");
+    final String club = club().getDescription();
+    settings("cardLayout", "team-header");
+    final String team = team("harborside").getDescription();
+    settings("cardLayout", "player-header");
+    final String player = player("FWD", IMAGE).getDescription();
+    settings();
+    assertEquals(club, club().getDescription());
+    assertEquals(team, team("harborside").getDescription());
+    assertTrue(names(team("harborside")).contains("buttonGroupElement"));
+    assertEquals(player, player("FWD", IMAGE).getDescription());
+    settings("cardLayout", "team-header");
+    assertFalse(player.equals(player("FWD", IMAGE).getDescription()));
   }
 
   private static List<String> names(final KestrosCard card) {

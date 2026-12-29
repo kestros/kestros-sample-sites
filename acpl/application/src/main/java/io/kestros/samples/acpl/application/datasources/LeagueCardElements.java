@@ -54,15 +54,15 @@ final class LeagueCardElements {
   }
 
   /**
-   * Whether the author picked a look on the list.
+   * Whether a card is shown in the look of its own: picked on the list, or because none was.
    *
    * @param dataSource data source the card was built by
-   * @param look card layout
-   * @return True when it is the one the cards are shown in.
+   * @param look the card's own layout
+   * @return True when it is the one the card is shown in.
    */
-  static boolean isPicked(@Nonnull final BaseSlingModelDataSource dataSource,
+  static boolean isShownIn(@Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String look) {
-    return look.equals(dataSource.getResource().getValueMap().get("cardLayout", String.class));
+    return look.equals(layout(dataSource, look));
   }
 
   /**

@@ -38,7 +38,8 @@ public class TeamPageElementsTest {
 
   @Before
   public void setUp() throws Exception {
-    resource = context.create().resource(SITE + "/jcr:content/main/list", "club", "riverside");
+    resource = context.create().resource(SITE + "/jcr:content/main/list", "club", "riverside",
+        "cardLayout", "chosen");
     dataSource = mock(BaseSlingModelDataSource.class);
     when(dataSource.getResourceResolver()).thenReturn(context.resourceResolver());
     when(dataSource.getResource()).thenReturn(resource);
