@@ -106,14 +106,14 @@ def story_page(s):
         f'<wrap layout="plain" variations="[container,my-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
         f'<row layout="plain" variations="[row]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
         f'<col layout="plain" variations="[col-lg-8,mx-auto]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
-        f'<hero imagePath="{SITE}/assets/{esc(s["image"])}" altText="{esc(s["headline"])}" variations="[img-fluid,rounded,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>'
+        f'<hero imagePath="/content/assets/acpl/{esc(s["image"])}" altText="{esc(s["headline"])}" variations="[img-fluid,rounded,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>'
         f'<lead variations="[lead,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="{esc(s["dek"])}"/>'
         f'{paras}'
         f'<back href="{SITE}/stories.html" variations="[btn,btn-outline-primary,btn-sm,mt-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="← Back to all stories"/>{matchbtn}'
         f'</col></row></wrap>'
         f'<related layout="plain" variations="[container,my-5,pt-4,border-top]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
         f'<rh variations="[section-heading,mb-4]" headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>'
-        f'<rl layout="default" kes:datasource="related-stories" story="{slug}" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>'
+        f'<rl layout="default" kes:datasource="related-stories" cardLayout="story-card" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>'
         f'</related>')
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
