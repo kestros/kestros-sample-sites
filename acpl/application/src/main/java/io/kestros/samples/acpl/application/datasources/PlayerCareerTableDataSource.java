@@ -70,7 +70,7 @@ public class PlayerCareerTableDataSource extends AbstractLeagueTableDataSource {
       try {
         final List<KestrosTableCell> cells = Arrays.asList(
             cell(m.get("season"), i, 0),
-            m.get("clubSlug").isEmpty() ? cell("", i, 1)
+            m.get("club").isEmpty() ? cell("", i, 1)
                 : LeagueTableCells.club(m.get("clubSlug"), m.get("club"), m.get("base"), false,
                     this, "c-" + i + "-1"),
             cell(m.get("apps"), i, 2).asNumeric(),

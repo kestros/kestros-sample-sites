@@ -265,6 +265,25 @@ public class LeagueTableLookTest {
     verify(variations, never()).getComponentVariations(any());
   }
 
+  /** A club without a page has no slug in the row; the table still names it (#2756). */
+  @Test
+  public void testACareerRowOfAClubWithoutAPage() throws Exception {
+    final PlayerService players = mock(PlayerService.class);
+    when(players.getCareerRows(anyString(), anyString())).thenReturn(List.of(
+        Map.of("season", "2025–26", "clubSlug", "", "club", "Gone FC", "base", SITE, "apps", "3",
+            "goals", "1", "assists", "0"),
+        Map.of("season", "Career", "clubSlug", "", "club", "", "base", SITE, "apps", "9",
+            "goals", "4", "assists", "2")));
+    final KestrosTable table = FrameworkSite.prepare(context, new PlayerCareerTableDataSource(),
+        "playerService", players, BULMA, Map.of());
+    final List<KestrosBasicComponentElement> named =
+        table.getRowElements().get(0).getCellElements().get(1).getCellContentElements();
+    assertEquals(1, named.size());
+    assertEquals("Gone FC", ((KestrosText) named.get(0)).getText());
+    assertEquals(List.of(),
+        table.getRowElements().get(1).getCellElements().get(1).getCellContentElements());
+  }
+
   /** A row the league has no club for shows no name, crest or link, and keeps its columns. */
   @Test
   public void testAStandingsRowWithoutAClub() throws Exception {

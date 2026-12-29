@@ -64,7 +64,7 @@ public class StandingsServiceImpl extends AbstractDisplayService implements Stan
     // built, not in what it says: "rich-*" is a crest and a link, anything else is plain text.
     final boolean useName = displayMode != null && displayMode.endsWith("name");
     final boolean rich = displayMode != null && displayMode.startsWith("rich");
-    cell.put("slug", slug);
+    cell.put("slug", linkedClub(leagueDataService, slug));
     cell.put("label", useName
         ? leagueDataService.getClubName(slug)
         : leagueDataService.getClubShort(slug));

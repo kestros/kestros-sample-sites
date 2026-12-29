@@ -40,9 +40,8 @@ public class PlayerServiceImpl extends AbstractDisplayService implements PlayerS
     final String name = str(player.get("name"));
     header.put("name", name);
     header.put("club", leagueDataService.getClubName(str(player.get("club"))));
-    header.put("clubSlug", str(player.get("club")));
-    header.put("clubHref",
-        siteRoot(contextPath) + "/teams/" + str(player.get("club")) + ".html");
+    header.put("clubSlug", linkedClub(leagueDataService, str(player.get("club"))));
+    header.put("clubHref", clubHref(leagueDataService, str(player.get("club")), contextPath));
     header.put("number", "#" + str(player.get("num")));
     header.put("pos", str(player.get("pos")));
     // position renders as its own chip in the header — keep it out of the meta line
@@ -102,13 +101,13 @@ public class PlayerServiceImpl extends AbstractDisplayService implements PlayerS
       final Map<String, String> row = new LinkedHashMap<>();
       row.put("mw", "MW" + str(m.get("mw")));
       row.put("opp", leagueDataService.getClubName(str(m.get("opp"))));
-      row.put("oppSlug", str(m.get("opp")));
+      row.put("oppSlug", linkedClub(leagueDataService, str(m.get("opp"))));
       row.put("venue", str(m.get("venue")));
       row.put("res", str(m.get("res")));
       row.put("g", str(m.get("g")));
       row.put("a", str(m.get("a")));
       row.put("rating", str(m.get("rating")));
-      row.put("href", base + "/matches/" + str(m.get("id")) + ".html");
+      row.put("href", matchHref(leagueDataService, str(m.get("id")), contextPath));
       row.put("base", base);
       // newest first — source data is oldest-to-newest
       rows.add(0, row);
@@ -137,7 +136,7 @@ public class PlayerServiceImpl extends AbstractDisplayService implements PlayerS
     }
     final Map<String, String> row = new LinkedHashMap<>();
     row.put("season", season);
-    row.put("clubSlug", club);
+    row.put("clubSlug", linkedClub(leagueDataService, club));
     row.put("club", club.isEmpty() ? "" : leagueDataService.getClubName(club));
     for (final String stat : new String[] {"apps", "goals", "assists"}) {
       row.put(stat, str(((Map<?, ?>) figures).get(stat)));
@@ -163,10 +162,10 @@ public class PlayerServiceImpl extends AbstractDisplayService implements PlayerS
       final String club = str(p.get("club"));
       row.put("name", str(p.get("name")));
       row.put("club", leagueDataService.getClubName(club));
-      row.put("clubSlug", club);
+      row.put("clubSlug", linkedClub(leagueDataService, club));
       row.put("value", String.valueOf(seasonStat(p, stat)));
-      row.put("href", base + "/players/" + str(p.get("slug")) + ".html");
-      row.put("clubHref", base + "/teams/" + club + ".html");
+      row.put("href", playerHref(leagueDataService, str(p.get("slug")), contextPath));
+      row.put("clubHref", clubHref(leagueDataService, club, contextPath));
       row.put("base", base);
       rows.add(row);
     }

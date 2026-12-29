@@ -294,6 +294,21 @@ public class CardLayoutsTest {
     assertFalse("no portrait, no image", bare.contains("<img"));
   }
 
+  /** Same rule as the trail: a club without a page is named, and links nowhere (#2756). */
+  @Test
+  public void testPlayerHeaderOfAClubWithoutAPage() throws Exception {
+    for (final String look : Arrays.asList("player-header", "banner-header")) {
+      settings("cardLayout", look);
+      final SyntheticPlayerHeaderCard card = new SyntheticPlayerHeaderCard("A. Reid",
+          "Harborside", "", "#9", "FWD", "27 years", IMAGE, CardMarkup.SITE, source, "card", "p");
+      assertEquals(null, card.getButtonGroupElement());
+      assertTrue(card.getDescription(), card.getDescription().startsWith("Harborside · "));
+      final String html = print("player-header", card);
+      assertHas(html, "Harborside · ", "27 years");
+      assertFalse(html, html.contains("<a"));
+    }
+  }
+
   @Test
   public void testScorerAndNextFixture() throws Exception {
     final String scorer = print("scorer-row",

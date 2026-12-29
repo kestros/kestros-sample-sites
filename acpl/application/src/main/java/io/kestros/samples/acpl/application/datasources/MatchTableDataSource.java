@@ -89,7 +89,7 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
         if (limit > 0 && matches.size() >= limit) {
           return matches;
         }
-        if (club.equals(match.get("homeSlug")) || club.equals(match.get("awaySlug"))) {
+        if (club.equals(match.get("home")) || club.equals(match.get("away"))) {
           matches.add(match);
         }
       }

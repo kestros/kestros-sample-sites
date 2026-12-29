@@ -109,6 +109,15 @@ public class LeagueTableCellsTest {
         SITE + "/matches/1.html", null, dataSource, "c").getCellContentElements().size());
   }
 
+  /** A link that says what it is for is nothing without a page to go to (#2756). */
+  @Test
+  public void testALabelledLinkWithoutAPageIsLeftOut() throws Exception {
+    for (final String none : new String[] {null, "", " "}) {
+      assertEquals(List.of(), LeagueTableCells.labelledLink("Preview", none,
+          "Preview Riverside Town v Albion FC", dataSource, "c").getCellContentElements());
+    }
+  }
+
   @Test
   public void testMatchTableHeadings() {
     assertArrayEquals(new String[] {"Home", "Kick-off", "Away"},

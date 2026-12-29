@@ -29,7 +29,7 @@ final class LeagueTableCells {
   /**
    * A cell showing a club: its crest and its name, both linking to the club's page.
    *
-   * @param slug club slug; names the crest and the club page
+   * @param slug club slug; names the crest and the club page. Blank for a club without a page
    * @param label the club's name or short code
    * @param siteRoot root of the site the club page is on
    * @param crestLast whether the crest follows the name instead of leading it
@@ -50,7 +50,7 @@ final class LeagueTableCells {
    * A cell showing a club and its record: crest, name, record; or record, name, crest when the
    * crest comes last.
    *
-   * @param slug club slug; names the crest and the club page
+   * @param slug club slug; names the crest and the club page. Blank for a club without a page
    * @param label the club's name or short code
    * @param clubName the club's name, which says whose crest it is
    * @param record the club's record, such as "(10-2-5)", or null for none
@@ -195,7 +195,7 @@ final class LeagueTableCells {
   }
 
   /**
-   * A cell showing one link whose text says too little on its own.
+   * A cell showing one link whose text says too little on its own, or nothing without a target.
    *
    * @param text link text.
    * @param href link target.
@@ -206,11 +206,13 @@ final class LeagueTableCells {
    * @throws ComponentConfigurationException when an element cannot be built.
    */
   @Nonnull
-  static SyntheticTableCell labelledLink(@Nonnull final String text, @Nonnull final String href,
+  static SyntheticTableCell labelledLink(@Nonnull final String text, @Nullable final String href,
       @Nonnull final String ariaLabel, @Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String name) throws ComponentConfigurationException {
     final List<KestrosBasicComponentElement> content = new ArrayList<>();
-    content.add(linkElement(text, href, ariaLabel, dataSource));
+    if (!isBlank(href)) {
+      content.add(linkElement(text, href, ariaLabel, dataSource));
+    }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
 
