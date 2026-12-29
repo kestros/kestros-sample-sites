@@ -65,6 +65,11 @@ public final class CardMarkup {
 
   /** Prints the header of a match page. */
   public String print(final MatchHeader header) {
+    return print("default", header);
+  }
+
+  /** Prints the header of a match page in one of its layouts. */
+  public String print(final String layout, final MatchHeader header) {
     final Map<String, Object> model = model(header);
     model.put("homeClub", header.getHomeClub());
     model.put("awayClub", header.getAwayClub());
@@ -75,7 +80,7 @@ public final class CardMarkup {
     model.put("details", header.getDetails());
     model.put("referee", header.getReferee());
     return new HtlScript(Paths.get("src/content/jcr_root/apps/kestros/samples/acpl/components",
-        "match-header/acpl-framework", version, "layouts/default/content.html"),
+        "match-header/acpl-framework", version, "layouts", layout, "content.html"),
         use -> use.endsWith("ComponentRequestContext") ? context() : model, this::include)
         .render(new HashMap<>()).replaceAll("\\s+", " ").trim();
   }

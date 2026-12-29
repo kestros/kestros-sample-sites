@@ -1,0 +1,33 @@
+/* Matchday: dark, broadcast */
+:root {
+  --look-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --look-body: 'Barlow', system-ui, sans-serif;
+  --look-page: #fff;
+}
+.logo-nav { background: #061026 !important; padding: .5rem 0; }
+.logo-nav-name { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.logo-nav .nav-link { font-weight: 600; padding-inline: 1rem !important; }
+.display-heading { font-weight: 700; }
+.block-heading, .overlay-card-title, .image-card .card-title { font-weight: 700; }
+.photo-band { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); text-align: center; }
+.photo-band .eyebrow { color: #f0cc5a; font-size: 1rem; }
+.photo-band .versus { max-width: 60rem; margin: clamp(1.75rem, 4vw, 3.25rem) auto 0; }
+.photo-band .btn { --bs-btn-padding-x: 1.5rem; font-size: 1.0625rem; }
+.versus-line { font-size: 1.0625rem; }
+.ribbon { background: #061026; color: #fff; --look-ink: #fff; --look-text: #c3cee0; padding: 0; }
+.ribbon .section-title { margin: 0; padding: 1.1rem 0 .7rem; }
+.ribbon .block-heading { font-size: 1.5rem; }
+.ribbon .tile-row { padding-bottom: 1.5rem; }
+.ribbon .tile-row tbody { gap: 2px; }
+.ribbon .tile-row tr { background: #12264b; }
+.ribbon .tile-row tr:hover { background: #1c3564; }
+.ribbon .tile-row td:nth-child(2) p { color: #f0cc5a; }
+.overlay-card { min-height: clamp(26rem, 44vw, 38rem); }
+.overlay-card .eyebrow { color: #f0cc5a; }
+.dark-band { background: #0b1e3f; }
+.row-card-text { font-family: var(--look-heading); font-size: 1.375rem; font-weight: 700; color: #f0cc5a; }
+.image-card .card-title { font-size: 1.625rem; line-height: 1.05; }
+@media (max-width: 576px) { .logo-nav-name { font-size: 1.15rem; max-width: 9.5rem; } .versus-large .versus-line { font-size: .875rem; } .versus-sides { gap: .5rem; } }
+/* dark crests keep an edge on navy */
+.logo-nav-img, .ribbon td img, .dark-band td img { filter: drop-shadow(0 0 1px rgba(255,255,255,.9)); }
+.overlay-card::before { background: linear-gradient(180deg, rgba(6,16,38,0) 35%, rgba(6,16,38,.9) 88%); }

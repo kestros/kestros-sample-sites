@@ -42,7 +42,8 @@ public class RelatedStoriesDataSource extends AbstractLeagueCardListDataSource {
     for (final Map<String, String> s
         : storyService.getRelatedStoryCards(story, contextPath(), limit)) {
       try {
-        cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
+        cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"),
+            storyImage(s.get("image")),
             s.get("href"), s.get("category"), s.get("byline"), this, "card", "rel-" + i));
         i++;
       } catch (final Exception e) {

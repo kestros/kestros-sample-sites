@@ -1,0 +1,16 @@
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<div class="headline-card ${card.inlineVariations}">
+    <img data-sly-test="${card.imageElement}" src="${card.imageElement.imagePath}" alt="" class="headline-card-img"/>
+    <div class="headline-card-body">
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'labelElement'}" class="eyebrow"><sly data-sly-resource="${child}"/></div></sly>
+        <h3 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="headline-card-title">
+            <a data-sly-test.titleTarget="${card.linkHref}" href="${titleTarget}" class="">${card.titleElement.headingText}</a>
+            <sly data-sly-test="${!titleTarget}">${card.titleElement.headingText}</sly>
+        </h3>
+        <p data-sly-test="${card.description}" class="headline-card-text">${card.description}</p>
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'detailElement'}" class="card-byline"><sly data-sly-resource="${child}"/></div></sly>
+        <div data-sly-test="${card.primaryButton}" class="headline-card-links">
+            <sly data-sly-list.button="${card.buttonGroupElement.buttonsElements}"><a href="${button.href}">${button.text}</a></sly>
+        </div>
+    </div>
+</div>

@@ -48,7 +48,8 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
       return cards;
     }
     try {
-      final SyntheticStoryCard card = new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
+      final SyntheticStoryCard card = new SyntheticStoryCard(s.get("headline"), s.get("excerpt"),
+          storyImage(s.get("image")),
           ownStory ? "" : s.get("href"), s.get("category"), s.get("byline"), this, "card",
           LOOK).withSecondButton("Full match stats", s.get("matchHref"));
       if (LeagueCardElements.isShownIn(card, this, LOOK) && offeredVariations().hasLayout(card, LOOK)) {

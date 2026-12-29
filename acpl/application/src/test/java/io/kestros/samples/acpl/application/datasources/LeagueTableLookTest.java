@@ -60,6 +60,7 @@ public class LeagueTableLookTest {
   private static final String BULMA = "0.2.12";
   private static final String BULMA_BEFORE = "0.2.11";
   private static final String BOOTSTRAP = "0.1.4";
+  private static final String SHOWPIECE = "0.3.0";
   private static final String NO_VARIATIONS = "0.0.1";
   private static final String NUM = "is-numeric";
 
@@ -126,7 +127,8 @@ public class LeagueTableLookTest {
 
   @Test
   public void testNoPictureLinkOrTextIsGivenALook() throws Exception {
-    for (final String framework : List.of(BULMA, BULMA_BEFORE, BOOTSTRAP, NO_VARIATIONS)) {
+    for (final String framework : List.of(BULMA, BULMA_BEFORE, BOOTSTRAP, SHOWPIECE,
+        NO_VARIATIONS)) {
       for (final KestrosTable table : List.of(standings(framework, Map.of()),
           standings(framework, Map.of("columns", "mini")), leaders(framework, LEADER),
           lastMatches(framework, LAST_MATCH), squad(framework, Map.of(), PLAYER))) {
@@ -214,7 +216,7 @@ public class LeagueTableLookTest {
   /** No editor change (D-CMS-107): what the author can pick is what 0.2.11 and 0.1.3 offered. */
   @Test
   public void testTheEditorOffersNoMark() throws Exception {
-    for (final String framework : List.of(BULMA, BOOTSTRAP)) {
+    for (final String framework : List.of(BULMA, BOOTSTRAP, SHOWPIECE)) {
       for (final String part : List.of("table", "table-header", "table-row", "table-cell")) {
         for (final ComponentVariation variation : FrameworkSite.offered(part, framework)) {
           assertFalse(framework + " " + part + " " + variation.getName(),
@@ -230,10 +232,31 @@ public class LeagueTableLookTest {
 
   @Test
   public void testRowsKeepTheirMarksOnBootstrap() throws Exception {
-    assertEquals("league-qualify", standings(BOOTSTRAP, Map.of("zones", "true")).getRowElements()
-        .get(0).getInlineVariations());
-    assertEquals(new TreeSet<>(List.of("booking-red", "booking-yellow", "league-qualify",
-        "league-relegation")), FrameworkSite.names(FrameworkSite.marksOf("table-row", BOOTSTRAP)));
+    for (final String framework : List.of(BOOTSTRAP, SHOWPIECE)) {
+      assertEquals(framework, "league-qualify", standings(framework, Map.of("zones", "true"))
+          .getRowElements().get(0).getInlineVariations());
+      assertEquals(framework, new TreeSet<>(List.of("booking-red", "booking-yellow",
+          "league-qualify", "league-relegation")),
+          FrameworkSite.names(FrameworkSite.marksOf("table-row", framework)));
+    }
+  }
+
+  /** The showpiece's crest and club name sit side by side, and its styles know every mark. */
+  @Test
+  public void testTheShowpieceMarksTheClub() throws Exception {
+    assertEquals("league-club", marks(standings(SHOWPIECE, Map.of())).get(1));
+    assertEquals("league-club",
+        marks(standings(SHOWPIECE, Map.of("columns", "mini"))).get(1));
+    assertEquals("league-club", marks(leaders(SHOWPIECE, LEADER)).get(2));
+    assertEquals(Set.of("league-club"),
+        FrameworkSite.names(FrameworkSite.marksOf("table-cell", SHOWPIECE)));
+    final String css = Files.readString(Path.of(FRAMEWORKS + SHOWPIECE + "/css/main.css"));
+    for (final String style : List.of("\n.league-club { display: flex !important;",
+        ".league-table tr.league-qualify {", ".league-table tr.league-relegation {",
+        ".event-table tr[class*=\"booking-\"] td:nth-child(2) p {",
+        ".event-table tr.booking-red td:nth-child(2) p {")) {
+      assertTrue(style, css.contains(style));
+    }
   }
 
   /** Pages stay quick: one look at the framework for a whole table, however many rows it has. */
@@ -308,7 +331,7 @@ public class LeagueTableLookTest {
 
   @Test
   public void testHeadingsSayTheyHeadAColumn() throws Exception {
-    for (final String framework : List.of(BULMA, BOOTSTRAP)) {
+    for (final String framework : List.of(BULMA, BOOTSTRAP, SHOWPIECE)) {
       final String html = new TableMarkup(framework).print("default",
           leaders(framework, new HashMap<>()), "");
       assertEquals(framework, 4, html.split("<th scope=\"col\" role=\"columnheader\"",

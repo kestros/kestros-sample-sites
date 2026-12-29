@@ -49,6 +49,7 @@ public class ViewClassesTest {
       "acpl-p3-datasources", new String[] {"0.0.1", "bootstrap-lib"},
       "acpl-p4-bootstrap-versions", new String[] {"0.1.4", "bootstrap-lib"},
       "acpl-p5-bulma-versions", new String[] {"0.2.12", "bulma-lib"},
+      "acpl-showpiece", new String[] {"0.3.0", "bootstrap-lib"},
       "acpl", new String[] {"0.2.12", "bulma-lib"});
 
   /** What a component prints of its data source, each with a view of its own. */
@@ -64,7 +65,8 @@ public class ViewClassesTest {
     final Set<String> missing = new TreeSet<>();
     int views = 0;
     for (final Path view : views(APPS)) {
-      if (view.toString().matches(".*/(acpl-framework/(0\\.0\\.1|0\\.1\\.4|0\\.2\\.12)|common)/.*")) {
+      if (view.toString().matches(
+          ".*/(acpl-framework/(0\\.0\\.1|0\\.1\\.4|0\\.2\\.12|0\\.3\\.0)|common)/.*")) {
         views++;
         classesIn(view).stream().filter(name -> !exists(name))
             .forEach(name -> missing.add(APPS.relativize(view) + " names " + name));

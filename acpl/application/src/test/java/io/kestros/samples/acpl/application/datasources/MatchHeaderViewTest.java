@@ -1,5 +1,6 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -25,6 +26,8 @@ import org.junit.Test;
 public class MatchHeaderViewTest {
 
   private static final String VERSION = "0.2.12";
+
+  private static final String SHOWPIECE = "0.3.0";
 
   private static final String RESULTS = "href=\"" + CardMarkup.SITE + "/results.html\"";
 
@@ -159,6 +162,26 @@ public class MatchHeaderViewTest {
     assertNamedOnly(printBefore());
   }
 
+  /** The showpiece has three looks for the header; none of them links to a missing page. */
+  @Test
+  public void testAClubWithoutAPageOnTheShowpiece() throws Exception {
+    final Map<String, String> gone = club("gone-fc", "Gone FC");
+    gone.put("href", "");
+    gone.put("crest", "");
+    for (final String layout : List.of("default", "compact", "large")) {
+      played(REPORT);
+      when(matches.getMatchClubs(any(), any())).thenReturn(Arrays.asList(gone, gone));
+      assertNamedOnly(print(SHOWPIECE, layout));
+      when(matches.getMatchClubs(any(), any()))
+          .thenReturn(Arrays.asList(gone, club("albion", "Albion FC")));
+      final String html = print(SHOWPIECE, layout);
+      assertHas(html, ">Gone FC</span>", ">Albion FC</span>",
+          "href=\"" + CardMarkup.SITE + "/teams/albion.html\"");
+      assertEquals(layout, 2, html.split("<a ", -1).length);
+      assertEquals(layout, 2, html.split("<img ", -1).length);
+    }
+  }
+
   private static void assertNamedOnly(final String html) {
     assertHas(html, ">Gone FC</");
     assertFalse(html, html.contains("<img") || html.contains("/teams/") || html.contains("\"\"")
@@ -167,11 +190,15 @@ public class MatchHeaderViewTest {
 
   /** The same header in the Bootstrap framework. */
   private String printBefore() throws Exception {
+    return print("0.1.4", "default");
+  }
+
+  private String print(final String framework, final String layout) throws Exception {
     final MatchHeaderDataSource header = FrameworkSite.prepare(context,
-        new MatchHeaderDataSource(), "matchService", matches, "0.1.4",
+        new MatchHeaderDataSource(), "matchService", matches, framework,
         Collections.singletonMap("headingType", "h1"));
     doReturn(Collections.emptyList()).when(header).getVariations();
-    return new CardMarkup("0.1.4").print(header);
+    return new CardMarkup(framework).print(layout, header);
   }
 
   @Test

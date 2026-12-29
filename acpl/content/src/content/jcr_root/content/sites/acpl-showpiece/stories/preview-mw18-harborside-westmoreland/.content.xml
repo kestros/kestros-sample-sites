@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+          xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          jcr:primaryType="kes:Page">
+    <jcr:content
+            jcr:primaryType="nt:unstructured"
+            jcr:title="Preview: Harborside United vs Westmoreland Athletic"
+            jcr:description="1st-placed Harborside United host Westmoreland Athletic (3rd) at Harborside Coliseum — kick-off 16:30."
+            cardImage="/content/assets/acpl/matchday/story-8.jpg"
+            kes:template="/libs/kestros/commons/base-page-template"
+            kes:tags="[/etc/tags/acpl/category/preview,/etc/tags/acpl/team/harborside,/etc/tags/acpl/team/westmoreland]"
+            sling:resourceType="kestros/commons/components/kestros-base-page">
+        <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
+        <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+            <hero kes:datasource="hero-story" photosFolder="/content/assets/acpl/matchday" story="page" layout="stacked" cardLayout="hero" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+            <content variations="[my-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                <article layout="plain" variations="[article]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <text text="&lt;p&gt;Harborside United welcome Westmoreland Athletic to Harborside Coliseum in one of the standout fixtures of Matchweek 18, with kick-off at 16:30.&lt;/p&gt;&lt;p&gt;The hosts will look to make home advantage count, while the visitors travel knowing points are precious at this stage of the season.&lt;/p&gt;&lt;p&gt;Team news is expected on the morning of the game; both camps reported clean bills of health after the last round.&lt;/p&gt;&lt;p&gt;Referee P. Alvarez takes charge. Forecast: 9°C, light rain.&lt;/p&gt;" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/richtext"/>
+                    <tags layout="plain" variations="[d-flex,flex-wrap,align-items-center,gap-2,border-top,mt-4,py-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                        <tag-1 text="Preview" variations="[tag-badge]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                        <tag-2 text="Harborside United" variations="[tag-badge]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                        <tag-3 text="Westmoreland Athletic" variations="[tag-badge]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                        <tag-4 text="Matchweek 18" variations="[tag-badge]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                    </tags>
+                    <match href="/content/sites/acpl-showpiece/matches/1367.html" text="Match centre →" variations="[btn-outline-primary,btn-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
+                </article>
+            </content>
+            <related layout="band" variations="[bg-white,border-top,py-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                <heading headingText="Related Stories" headingType="h2" variations="[section-heading,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                <stories kes:datasource="related-stories" photosFolder="/content/assets/acpl/matchday" limit="3" cardLayout="image-card-compact" headingType="h3" variations="[g-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+            </related>
+        </main>
+        <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
+    </jcr:content>
+</jcr:root>
