@@ -1,0 +1,121 @@
+package io.kestros.samples.acpl.application.datasources;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import io.kestros.cms.components.basic.api.navigation.KestrosBreadCrumb;
+import io.kestros.samples.acpl.api.services.PlayerService;
+import io.kestros.samples.acpl.api.services.TeamService;
+import java.io.File;
+import java.nio.file.Files;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import org.apache.sling.testing.mock.sling.junit.SlingContext;
+import org.junit.Rule;
+import org.junit.Test;
+
+/**
+ * A team or player page is one page for every club or player, so the site's pages do not say where a
+ * visitor is: the league data does (#2756).
+ */
+public class LeagueBreadcrumbsTest {
+
+  private static final String SITE = "/content/sites/acpl";
+  private static final String SOURCES = "/apps/kestros/commons/components/navigation/breadcrumbs"
+      + "/datasources";
+
+  @Rule
+  public SlingContext context = new SlingContext();
+
+  @Test
+  public void testATeamIsBelowTheClubs() throws Exception {
+    final List<KestrosBreadCrumb> trail = trail("team");
+    assertEquals(List.of("Home " + SITE + ".html", "Clubs " + SITE + "/teams.html",
+        "Albion FC " + SITE + "/teams/albion.html"), steps(trail));
+    assertEquals(List.of(true, false, false), trail.stream().map(KestrosBreadCrumb::isFirstItem)
+        .collect(Collectors.toList()));
+    assertEquals(List.of(false, false, true), trail.stream().map(KestrosBreadCrumb::isLastItem)
+        .collect(Collectors.toList()));
+  }
+
+  @Test
+  public void testAPlayerIsBelowTheirClub() throws Exception {
+    assertEquals(List.of("Home " + SITE + ".html", "Clubs " + SITE + "/teams.html",
+        "Albion FC " + SITE + "/teams/albion.html",
+        "A. Reid " + SITE + "/players/a-reid.html"), steps(trail("player")));
+  }
+
+  /** An address of a club or player there is not, and a site without the league data. */
+  @Test
+  public void testNobodyHasNoTrail() throws Exception {
+    context.request().setAttribute("team", "nobody");
+    context.request().setAttribute("player", "nobody");
+    assertTrue(trail("team").isEmpty());
+    assertTrue(trail("player").isEmpty());
+    final LeagueBreadcrumbsDataSource source = source("team");
+    FrameworkSite.set(source, LeagueBreadcrumbsDataSource.class, "teamService", null);
+    FrameworkSite.set(source, LeagueBreadcrumbsDataSource.class, "playerService", null);
+    assertTrue(source.getLinkElements().isEmpty());
+  }
+
+  /** An author picks it from the component's list of data sources, so it is installed there. */
+  @Test
+  public void testBothAreOfferedToAuthors() throws Exception {
+    for (final String[] offered : new String[][] {{"team", "ACPL Team Breadcrumbs"},
+        {"player", "ACPL Player Breadcrumbs"}}) {
+      final JsonNode definition = new ObjectMapper().readTree(new File("src/main/resources"
+          + SOURCES + "/" + offered[0] + "-breadcrumbs.json"));
+      assertEquals(offered[1], definition.path("jcr:title").asText());
+      assertEquals("ACPL", definition.path("group").asText());
+      assertEquals(offered[0], definition.path("mode").asText());
+      assertEquals(LeagueBreadcrumbsDataSource.class.getName(),
+          definition.path("classPath").asText());
+    }
+    final String pom = Files.readString(new File("pom.xml").toPath());
+    assertTrue(pom.contains(SOURCES + ";overwrite:=true;path:=" + SOURCES));
+  }
+
+  private static List<String> steps(final List<KestrosBreadCrumb> trail) {
+    return trail.stream().map(step -> step.getText() + " " + step.getHref())
+        .collect(Collectors.toList());
+  }
+
+  private List<KestrosBreadCrumb> trail(final String mode) throws Exception {
+    if (context.request().getAttribute("team") == null) {
+      context.request().setAttribute("team", "albion");
+      context.request().setAttribute("player", "a-reid");
+    }
+    final LeagueBreadcrumbsDataSource source = source(mode);
+    final List<KestrosBreadCrumb> trail = source.getLinkElements();
+    assertEquals(trail.size(), source.getChildElements().size());
+    assertFalse(trail.stream().anyMatch(step -> step.getResource() == null));
+    return trail;
+  }
+
+  private LeagueBreadcrumbsDataSource source(final String mode) throws Exception {
+    final TeamService teams = mock(TeamService.class);
+    when(teams.getTeamHeader(anyString(), anyString())).thenReturn(Map.of());
+    when(teams.getTeamHeader(eq("albion"), anyString())).thenReturn(
+        new HashMap<>(Map.of("slug", "albion", "name", "Albion FC", "base", SITE)));
+    final PlayerService players = mock(PlayerService.class);
+    when(players.getPlayerHeader(anyString(), anyString())).thenReturn(Map.of());
+    when(players.getPlayerHeader(eq("a-reid"), anyString())).thenReturn(
+        new HashMap<>(Map.of("name", "A. Reid", "club", "Albion FC", "clubSlug", "albion",
+            "clubHref", SITE + "/teams/albion.html", "base", SITE)));
+    final LeagueBreadcrumbsDataSource source = FrameworkSite.prepare(context,
+        new LeagueBreadcrumbsDataSource(), "teamService", teams, "0.2.12", Map.of("mode", mode));
+    FrameworkSite.set(source, LeagueBreadcrumbsDataSource.class, "playerService", players);
+    doReturn(context.request()).when(source).getRequest();
+    return source;
+  }
+}

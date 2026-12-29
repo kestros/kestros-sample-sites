@@ -1,17 +1,21 @@
 package io.kestros.samples.acpl.application.content;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.Test;
 import org.w3c.dom.Element;
@@ -28,6 +32,8 @@ public class MatchTablePagesTest {
       "grouped-results", "grouped-fixtures", "match-h2h", "match-goals", "match-stat-bars",
       "match-header", "match-preview", "match-timeline");
 
+  private static final File MATCHES = new File("../core/src/main/resources/data/matches.json");
+
   private static final Path VIEWS =
       Paths.get("src", "content", "jcr_root", "apps", "kestros", "commons", "components");
 
@@ -43,12 +49,13 @@ public class MatchTablePagesTest {
     }
   }
 
+  /** The results pages have a table for each matchweek of the league data, newest or next first. */
   @Test
-  public void testTheTablesOfEachPage() {
+  public void testTheTablesOfEachPage() throws Exception {
     for (final String site : SITES) {
-      final List<String> results = weeks("results", 17, 1);
+      final List<String> results = weeks("results", true);
       assertEquals(site, results, tables(site, "results"));
-      final List<String> fixtures = weeks("fixtures", 18, 22);
+      final List<String> fixtures = weeks("fixtures", false);
       assertEquals(site, fixtures, tables(site, "schedule"));
       assertEquals(site, Arrays.asList("results", "fixtures"), tables(site, "matches"));
       assertEquals(site, Arrays.asList("fixtures", "standings", "results"), tables(site, ""));
@@ -56,6 +63,27 @@ public class MatchTablePagesTest {
           tables(site, "match"));
       assertEquals(site, Arrays.asList("standings", "match-meetings"),
           tables(site, "match-preview"));
+    }
+  }
+
+  /** The Edit dialog shows the full name when nothing is saved, so a table with others says so. */
+  @Test
+  public void testTheShortResultsSayHowTheyNameClubs() {
+    for (final String site : Arrays.asList("acpl", "acpl-p5-bulma-versions",
+        "acpl-p3-datasources", "acpl-p4-bootstrap-versions")) {
+      final String names = SITES.contains(site) ? "short" : "code";
+      int tables = 0;
+      for (final Path page : SamplePages.of(site)) {
+        for (final Element table : SamplePages.components(page, "table")) {
+          if ("results".equals(table.getAttribute("kes:datasource"))
+              && !"full".equals(table.getAttribute("rowDetail"))
+              && !"page".equals(table.getAttribute("clubs"))) {
+            assertEquals(page.toString(), names, table.getAttribute("clubNames"));
+            tables++;
+          }
+        }
+      }
+      assertEquals(site, SITES.contains(site) ? 2 : 4, tables);
     }
   }
 
@@ -113,13 +141,23 @@ public class MatchTablePagesTest {
     }
   }
 
-  private static List<String> weeks(final String source, final int first, final int last) {
-    final List<String> weeks = IntStream.rangeClosed(Math.min(first, last), Math.max(first, last))
-        .mapToObj(week -> source + " " + week).collect(Collectors.toList());
-    if (first > last) {
-      Collections.reverse(weeks);
+  /** The matchweeks of the newest season with results, newest first, or with fixtures. */
+  private static List<String> weeks(final String source, final boolean played) throws Exception {
+    final JsonNode seasons = new ObjectMapper().readTree(MATCHES);
+    String newest = "";
+    for (final Iterator<String> names = seasons.fieldNames(); names.hasNext(); ) {
+      final String season = names.next();
+      newest = season.compareTo(newest) > 0 ? season : newest;
     }
-    return weeks;
+    final TreeSet<Integer> weeks = new TreeSet<>();
+    for (final JsonNode match : seasons.get(newest)) {
+      if (match.get("played").asBoolean() == played) {
+        weeks.add(match.get("mw").asInt());
+      }
+    }
+    assertFalse(source, weeks.isEmpty());
+    return (played ? weeks.descendingSet() : weeks).stream().map(week -> source + " " + week)
+        .collect(Collectors.toList());
   }
 
   private static List<String> tables(final String site, final String page) {

@@ -22,7 +22,7 @@
                 <grid layout="50-50" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <results-heading headingText="Latest Results" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <table kes:datasource="results" limit="6" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                        <table kes:datasource="results" limit="6" clubNames="code" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                         <link href="/content/sites/acpl-p3-datasources/results.html" text="All results" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                     </column-1>
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">

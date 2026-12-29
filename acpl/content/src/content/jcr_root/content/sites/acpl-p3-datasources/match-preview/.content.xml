@@ -26,11 +26,11 @@
                         <results-grid layout="50-50" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
                             <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                                 <heading headingText="Home club" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                                <table kes:datasource="results" clubs="home" match="next" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                                <table kes:datasource="results" clubs="home" match="next" limit="3" clubNames="code" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             </column-1>
                             <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                                 <heading headingText="Away club" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                                <table kes:datasource="results" clubs="away" match="next" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                                <table kes:datasource="results" clubs="away" match="next" limit="3" clubNames="code" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             </column-2>
                         </results-grid>
                         <heading headingText="Recent Meetings" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>

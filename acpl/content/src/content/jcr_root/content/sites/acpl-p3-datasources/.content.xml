@@ -51,7 +51,7 @@
 
                     <column-3 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <h headingText="Recent Results" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <matches kes:datasource="results" limit="6" clubs="all" rowDetail="short" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                        <matches kes:datasource="results" limit="6" clubs="all" rowDetail="short" clubNames="code" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                         <all href="/content/sites/acpl-p3-datasources/results.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Matchweek 17 results"/>
                     </column-3>
 

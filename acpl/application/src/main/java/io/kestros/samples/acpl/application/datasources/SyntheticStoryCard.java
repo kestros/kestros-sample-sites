@@ -48,8 +48,15 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
     this.cardDataSource = dataSource;
   }
 
+  private String buttonText = "Read story →";
   private String secondText;
   private String secondHref;
+
+  /** Names the button to the story. */
+  public SyntheticStoryCard withButton(@Nonnull final String text) {
+    this.buttonText = text;
+    return this;
+  }
 
   /** Adds a second button; a blank target adds none. */
   public SyntheticStoryCard withSecondButton(@Nullable final String text,
@@ -104,7 +111,7 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
   @Nullable
   @Override
   public KestrosButtonGroup getButtonGroupElement() {
-    return LeagueCardElements.buttonGroup("Read story →", href, secondText, secondHref,
+    return LeagueCardElements.buttonGroup(buttonText, href, secondText, secondHref,
         cardDataSource);
   }
 

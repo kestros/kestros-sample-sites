@@ -53,7 +53,7 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
   }
 
   private boolean inOwnLook() {
-    return LeagueCardElements.isPicked(getCardDataSource(), OWN_LOOK);
+    return LeagueCardElements.isShownIn(getCardDataSource(), OWN_LOOK);
   }
 
   @Nullable

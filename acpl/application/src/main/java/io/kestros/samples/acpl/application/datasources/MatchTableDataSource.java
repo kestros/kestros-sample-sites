@@ -7,6 +7,7 @@ import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.ScheduleService;
+import io.kestros.samples.acpl.api.sites.AcplSitePaths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +30,9 @@ import org.slf4j.LoggerFactory;
 public class MatchTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(MatchTableDataSource.class);
+
+  /** A path below a site's root, which is its first group. */
+  private static final String BELOW_SITE = "^(" + AcplSitePaths.SITES + "/[^/]+).*$";
 
   @OSGiService
   @Optional
@@ -168,14 +172,14 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
   /**
    * The season's fixtures or results by matchweek. A page can hold a table for each matchweek, so
    * they are worked out once and kept on the request for the page's other tables. The rows name
-   * their links from the site's root, which every component of one page shares.
+   * their links from the site's root, so each site has its own.
    */
   @SuppressWarnings("unchecked")
   @Nonnull
   private List<Map<String, Object>> weeks(final boolean fixtures, @Nonnull final String path) {
     final SlingHttpServletRequest request = getRequest();
-    final String name =
-        MatchTableDataSource.class.getName() + (fixtures ? ".fixtures" : ".results");
+    final String name = MatchTableDataSource.class.getName()
+        + (fixtures ? ".fixtures:" : ".results:") + path.replaceFirst(BELOW_SITE, "$1");
     final Object kept = request == null ? null : request.getAttribute(name);
     if (kept != null) {
       return (List<Map<String, Object>>) kept;
@@ -208,13 +212,13 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
   private List<KestrosTableCell> shortCells(@Nonnull final Map<String, String> m,
       final boolean fixtures, final int row) throws ComponentConfigurationException {
     final boolean oneClub = isOneClubOnly();
-    final String clubLabel = fixtures
-        || "page".equals(getResource().getValueMap().get("clubs", "all")) ? "Name" : "Code";
+    final String clubLabel = clubLabel(fixtures
+        || "page".equals(getResource().getValueMap().get("clubs", "all")) ? "Name" : "Code");
     final List<KestrosTableCell> cells = new ArrayList<>();
     cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("homeName"),
         null, m.get("base"), false, this, "c-" + row + "-0"));
     cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"),
-        oneClub ? m.get("shortDate") : fixtures ? m.get("time") : null, this, "c-" + row + "-1"));
+        oneClub ? m.get("shortDate") : fixtures ? m.get("mid") : null, this, "c-" + row + "-1"));
     cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("awayName"),
         null, m.get("base"), !fixtures, this, "c-" + row + "-2"));
     return cells;
@@ -223,12 +227,13 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
   @Nonnull
   private List<KestrosTableCell> fullCells(@Nonnull final Map<String, String> m,
       final boolean fixtures, final int row) throws ComponentConfigurationException {
+    final String clubLabel = clubLabel("Name");
     final List<KestrosTableCell> cells = new ArrayList<>();
-    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("homeName"), m.get("homeName"),
+    cells.add(LeagueTableCells.club(m.get("homeSlug"), m.get("home" + clubLabel), m.get("homeName"),
         m.get("homeRecord"), m.get("base"), false, this, "c-" + row + "-0"));
     cells.add(LeagueTableCells.link(fixtures ? "vs" : score(m), m.get("href"), m.get("date"), this,
         "c-" + row + "-1"));
-    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("awayName"), m.get("awayName"),
+    cells.add(LeagueTableCells.club(m.get("awaySlug"), m.get("away" + clubLabel), m.get("awayName"),
         m.get("awayRecord"), m.get("base"), true, this, "c-" + row + "-2"));
     if (fixtures) {
       cells.add(LeagueTableCells.lines(m.get("time"), "KO", this, "c-" + row + "-3"));
@@ -236,6 +241,26 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
           "Preview " + m.get("homeName") + " v " + m.get("awayName"), this, "c-" + row + "-4"));
     }
     return cells;
+  }
+
+  /**
+   * Which of a club's names the author picked for the table: the end of its key in a match.
+   *
+   * @param none what a table without a choice shows.
+   * @return Name, Short or Code.
+   */
+  @Nonnull
+  private String clubLabel(@Nonnull final String none) {
+    switch (getResource().getValueMap().get("clubNames", "")) {
+      case "full":
+        return "Name";
+      case "short":
+        return "Short";
+      case "code":
+        return "Code";
+      default:
+        return none;
+    }
   }
 
   /** The score, under either name the schedule service gives it. */
