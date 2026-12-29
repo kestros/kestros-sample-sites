@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Text"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <fw-bold jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Bold text"
+             jcr:description="Heavy text for emphasis."
+             inline="true"/>
+    <fw-semibold jcr:primaryType="kes:ComponentVariation"
+                 jcr:title="Semi-bold text"
+                 jcr:description="Between normal and bold."
+                 inline="true"/>
+    <small jcr:primaryType="kes:ComponentVariation"
+           jcr:title="Smaller text"
+           jcr:description="About 85% of the normal text size."
+           inline="true"/>
+    <lead jcr:primaryType="kes:ComponentVariation"
+          jcr:title="Intro paragraph"
+          jcr:description="Larger, lighter text for an opening paragraph."
+          inline="true"/>
+    <text-uppercase jcr:primaryType="kes:ComponentVariation"
+                    jcr:title="All capitals"
+                    jcr:description="Shows every letter in capitals."
+                    inline="true"/>
+</jcr:root>

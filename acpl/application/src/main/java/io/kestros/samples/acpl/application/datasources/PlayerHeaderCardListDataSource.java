@@ -16,8 +16,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Player-detail header, keyed on the {@code player} route param. Thin adapter over
- * {@link PlayerService#getPlayerHeader}; one {@link SyntheticPlayerHeaderCard} rendered by the
- * {@code player-header} card layout.
+ * {@link PlayerService#getPlayerHeader}; one {@link SyntheticPlayerHeaderCard} in the
+ * card layout chosen on the list.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class PlayerHeaderCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -36,14 +36,14 @@ public class PlayerHeaderCardListDataSource extends AbstractLeagueCardListDataSo
       return cards;
     }
     final Map<String, String> header =
-        playerService.getPlayerHeader(getParam("player", "harborside-mateo-reyes"), contextPath());
+        playerService.getPlayerHeader(PagePlayer.of(getRequest(), getResource()), contextPath());
     if (header.isEmpty()) {
       return cards;
     }
     try {
       cards.add(new SyntheticPlayerHeaderCard(header.get("name"), header.get("club"),
           header.get("clubHref"), header.get("number"), header.get("pos"), header.get("meta"),
-          header.get("photo"), header.get("base"), this, "playerHeader", "player-header").withClubColor(header.get("clubColor")));
+          header.get("photo"), header.get("base"), this, "card", "player-header").withClubColor(header.get("clubColor")));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe

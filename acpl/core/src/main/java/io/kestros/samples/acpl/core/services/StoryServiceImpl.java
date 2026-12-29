@@ -28,6 +28,8 @@ public class StoryServiceImpl extends AbstractDisplayService implements StorySer
     card.put("href", base + "/stories/" + str(s.get("slug")) + ".html");
     card.put("category", str(s.get("category")));
     card.put("byline", str(s.get("author")) + " · " + formatDateLong(str(s.get("date"))));
+    final String matchId = str(s.get("matchId"));
+    card.put("matchHref", matchId.isEmpty() ? "" : base + "/matches/" + matchId + ".html");
     return card;
   }
 
@@ -94,6 +96,16 @@ public class StoryServiceImpl extends AbstractDisplayService implements StorySer
         .findFirst()
         .orElse(stories.get(0));
     return card(story, siteRoot(contextPath), contextPath);
+  }
+
+  @Nonnull
+  @Override
+  public Map<String, String> getStoryCard(final String storySlug, final String contextPath) {
+    return leagueDataService.getStories().stream()
+        .filter(s -> str(s.get("slug")).equals(storySlug))
+        .findFirst()
+        .map(s -> card(s, siteRoot(contextPath), contextPath))
+        .orElseGet(LinkedHashMap::new);
   }
 
   @Nonnull

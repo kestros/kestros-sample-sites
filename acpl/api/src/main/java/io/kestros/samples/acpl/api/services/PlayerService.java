@@ -19,6 +19,12 @@ public interface PlayerService {
   List<Map<String, String>> getLast5Rows(String slug, String contextPath);
 
   /**
+   * The player's figures this season, then over the whole career: season, club and clubSlug (both
+   * empty on the career row, which can cover several clubs), apps, goals, assists, base.
+   */
+  List<Map<String, String>> getCareerRows(String slug, String contextPath);
+
+  /**
    * League leaders for a stat ("goals" or "assists"), up to {@code limit}: name, club (full name),
    * clubSlug, value, href (player page), clubHref, base.
    */

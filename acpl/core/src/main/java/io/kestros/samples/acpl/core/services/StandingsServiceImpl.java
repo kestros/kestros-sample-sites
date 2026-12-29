@@ -61,8 +61,7 @@ public class StandingsServiceImpl extends AbstractDisplayService implements Stan
       final String contextPath) {
     final Map<String, String> cell = new LinkedHashMap<>();
     // "name" and "rich-name" both label with the full club name. They differ in how the cell is
-    // built, not in what it says: "rich-*" goes through the club table-cell layout, which exists
-    // from ACPL Framework 0.0.2 on, so a page on 0.0.1 asks for plain "name".
+    // built, not in what it says: "rich-*" is a crest and a link, anything else is plain text.
     final boolean useName = displayMode != null && displayMode.endsWith("name");
     final boolean rich = displayMode != null && displayMode.startsWith("rich");
     cell.put("slug", slug);

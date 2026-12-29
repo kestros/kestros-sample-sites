@@ -39,7 +39,7 @@ public class TeamStatsCardListDataSource extends AbstractLeagueCardListDataSourc
     for (final Map<String, String> tile : teamService.getTeamStatTiles(getTeam())) {
       try {
         cards.add(new SyntheticStatCard(tile.get("value"), tile.get("label"),
-            this, "stat", "stat-" + i));
+            this, "card", "stat-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

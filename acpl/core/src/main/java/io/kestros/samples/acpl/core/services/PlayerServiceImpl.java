@@ -5,6 +5,7 @@ import io.kestros.samples.acpl.api.services.PlayerService;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import javax.annotation.Nonnull;
 import org.osgi.service.component.annotations.Component;
@@ -75,7 +76,9 @@ public class PlayerServiceImpl extends AbstractDisplayService implements PlayerS
     final String[][] tileDefs = "GK".equals(str(player.get("pos"))) ? GK_STAT_TILES : STAT_TILES;
     for (final String[] tile : tileDefs) {
       final Map<String, String> t = new LinkedHashMap<>();
-      final String value = str(season.get(tile[0]));
+      final Object figure = season.get(tile[0]);
+      final String value = figure instanceof Number
+          ? String.format(Locale.US, "%,d", ((Number) figure).intValue()) : str(figure);
       t.put("value", value);
       t.put("label", "1".equals(value) && tile[1].endsWith("s")
           ? tile[1].substring(0, tile[1].length() - 1) : tile[1]);
@@ -110,6 +113,36 @@ public class PlayerServiceImpl extends AbstractDisplayService implements PlayerS
       rows.add(0, row);
     }
     return rows;
+  }
+
+  @Nonnull
+  @Override
+  public List<Map<String, String>> getCareerRows(final String slug, final String contextPath) {
+    final List<Map<String, String>> rows = new ArrayList<>();
+    final Map<String, Object> player = leagueDataService.getPlayer(slug);
+    if (player == null) {
+      return rows;
+    }
+    final String club = str(player.get("club"));
+    addCareerRow(rows, "2025–26", club, player.get("season"), contextPath);
+    addCareerRow(rows, "Career", "", player.get("career"), contextPath);
+    return rows;
+  }
+
+  private void addCareerRow(final List<Map<String, String>> rows, final String season,
+      final String club, final Object figures, final String contextPath) {
+    if (!(figures instanceof Map)) {
+      return;
+    }
+    final Map<String, String> row = new LinkedHashMap<>();
+    row.put("season", season);
+    row.put("clubSlug", club);
+    row.put("club", club.isEmpty() ? "" : leagueDataService.getClubName(club));
+    for (final String stat : new String[] {"apps", "goals", "assists"}) {
+      row.put(stat, str(((Map<?, ?>) figures).get(stat)));
+    }
+    row.put("base", siteRoot(contextPath));
+    rows.add(row);
   }
 
   @SuppressWarnings("unchecked")

@@ -1,13 +1,18 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
+import io.kestros.cms.components.basic.api.content.KestrosImage;
+import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Player-detail header card (portrait, name, club, shirt-number and position badges, meta line),
- * rendered by the {@code player-header} card layout.
+ * Player-detail header, a basic card: the portrait is its image, the player's name its title, the
+ * line about them its description, the club its button, and the shirt number and position the two
+ * short texts beside the title.
  */
 public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
 
@@ -39,9 +44,56 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
     this.photo = photo;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return "player-header";
+  protected String getCardTitleText() {
+    return name;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return meta;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardImageSrc() {
+    return photo;
+  }
+
+  /** The portrait links nowhere: its page is the one it is on. */
+  @Nullable
+  @Override
+  public KestrosImage getImageElement() {
+    return LeagueCardElements.image(photo, name, null, getCardDataSource());
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return clubHref;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return club;
+  }
+
+  @Nonnull
+  @Override
+  public List<KestrosBasicComponentElement> getChildElements() {
+    final List<KestrosBasicComponentElement> children = super.getChildElements();
+    final KestrosText label = LeagueCardElements.text(number, "labelElement", getCardDataSource());
+    if (label != null) {
+      children.add(label);
+    }
+    final KestrosText detail = LeagueCardElements.text(pos, "detailElement", getCardDataSource());
+    if (detail != null) {
+      children.add(detail);
+    }
+    return children;
   }
 
   public String getPlayerName() {

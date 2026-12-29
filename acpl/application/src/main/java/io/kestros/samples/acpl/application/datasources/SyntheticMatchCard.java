@@ -18,7 +18,8 @@ import javax.annotation.Nullable;
  * A single match row (result or fixture), rendered through the {@code result-row} / {@code fixture-row}
  * card layout. Home/away slug, short code, full name, the middle box (score or kickoff) and links are
  * plain strings serialized into the synthetic resource value map, read by the layout as
- * {@code properties.homeSlug} etc. {@link KestrosCard} element getters are unused and return null.
+ * {@code properties.homeSlug} etc. The {@link KestrosCard} element getters give the match-up line
+ * as the title and a button to the match, for a layout that reads only those; there is no image.
  */
 public class SyntheticMatchCard extends BaseContainerSyntheticResource implements KestrosCard {
 
@@ -78,7 +79,7 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
 
   @Override
   public String getLayout() {
-    return layoutName;
+    return LeagueCardElements.layout(cardDataSource, layoutName);
   }
 
   public String getBase() {

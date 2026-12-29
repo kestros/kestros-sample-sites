@@ -61,13 +61,19 @@ public class ScheduleServiceImpl extends AbstractDisplayService implements Sched
       row.put("awayShort", shortDisplay(away));
       row.put("awayName", leagueDataService.getClubName(away));
       row.put("awayRec", fixtures ? records.getOrDefault(away, "") : "");
+      row.put("homeCode", leagueDataService.getClubShort(home));
+      row.put("awayCode", leagueDataService.getClubShort(away));
+      row.put("homeRecord", records.getOrDefault(home, ""));
+      row.put("awayRecord", records.getOrDefault(away, ""));
+      row.put("base", base);
       row.put("href", base + "/matches/" + str(m.get("id")) + ".html");
       if (fixtures) {
         row.put("time", str(m.get("kickoff")));
       } else {
         row.put("score", str(m.get("hg")) + " – " + str(m.get("ag")));
-        row.put("date", formatDateResult(str(m.get("date"))));
       }
+      row.put("date", formatDateResult(str(m.get("date"))));
+      row.put("shortDate", formatDateDay(str(m.get("date"))));
       row.put("kickoffSort", str(m.get("date")) + " " + str(m.get("kickoff")));
       byWeek.computeIfAbsent(asInt(m.get("mw")), k -> new ArrayList<>()).add(row);
     }
@@ -128,9 +134,12 @@ public class ScheduleServiceImpl extends AbstractDisplayService implements Sched
       row.put("homeSlug", home);
       row.put("homeShort", shortDisplay(home));
       row.put("homeName", leagueDataService.getClubName(home));
+      row.put("homeCode", leagueDataService.getClubShort(home));
       row.put("awaySlug", away);
       row.put("awayShort", shortDisplay(away));
       row.put("awayName", leagueDataService.getClubName(away));
+      row.put("awayCode", leagueDataService.getClubShort(away));
+      row.put("time", str(m.get("kickoff")));
       row.put("mid", fixtures
           ? str(m.get("day")) + " " + str(m.get("kickoff"))
           : str(m.get("hg")) + " – " + str(m.get("ag")));

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:UiFramework"
+          jcr:title="ACPL Framework 0.1.4"
+          jcr:description="Matches the Bootstrap Classic design. Every layout reads the basic component only, so any data source works with it."
+
+          kes:vendorLibraries="[bootstrap/1.0.0]"
+/>

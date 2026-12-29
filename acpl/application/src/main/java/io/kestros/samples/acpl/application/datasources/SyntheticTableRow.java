@@ -6,6 +6,7 @@ import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.models.ComponentVariation;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -24,9 +25,9 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
   }
 
   /**
-   * Row the data source marks with a fixed class of its own (e.g. {@code league-qualify}). The
-   * ACPL framework's row layout renders it next to the row's variations; only the framework's
-   * League table variation styles it (D-CMS-107).
+   * Row the data source marks with a look of its own (e.g. {@code league-qualify}). A framework
+   * version that offers the look as a table row variation gets it as one of the row's variations;
+   * versions before 0.1.4 read {@link #getRowClass()} instead (D-CMS-107).
    */
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -42,6 +43,18 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
   @Nullable
   public String getRowClass() {
     return rowClass;
+  }
+
+  /** The row's variations, with the one the data source marked it with when the site offers it. */
+  @Nonnull
+  @Override
+  public List<ComponentVariation> getVariations() {
+    final List<ComponentVariation> variations = super.getVariations();
+    if (rowClass == null) {
+      return variations;
+    }
+    variations.addAll(OfferedVariations.of(this, List.of(rowClass)));
+    return variations;
   }
 
   @Nonnull

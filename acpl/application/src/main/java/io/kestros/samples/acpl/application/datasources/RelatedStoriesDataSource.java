@@ -1,8 +1,6 @@
 package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.content.KestrosCard;
-import io.kestros.cms.sitebuilding.api.models.BaseComponent;
-import io.kestros.commons.structuredslingmodels.exceptions.NoValidAncestorException;
 import io.kestros.samples.acpl.api.services.StoryService;
 import java.util.ArrayList;
 import java.util.List;
@@ -53,24 +51,5 @@ public class RelatedStoriesDataSource extends AbstractLeagueCardListDataSource {
       }
     }
     return cards;
-  }
-
-  /**
-   * Slug of the story page this list sits on: the containing page's name, which is how story pages
-   * are named. Empty when the list is not on a page, so no story is left out.
-   */
-  @Nonnull
-  String currentStory() {
-    try {
-      final BaseComponent component = getResource().adaptTo(BaseComponent.class);
-      if (component != null) {
-        return component.getContainingPage().getName();
-      }
-    } catch (final NoValidAncestorException e) {
-      LOG.error("{} is on no page; no story is left out of its related stories: {}",
-          getResource().getPath().replaceAll("[\r\n]", ""),
-          String.valueOf(e.getMessage()).replaceAll("[\r\n]", ""), e);
-    }
-    return "";
   }
 }

@@ -37,10 +37,10 @@ public class PlayerStatsCardListDataSource extends AbstractLeagueCardListDataSou
     }
     int i = 0;
     for (final Map<String, String> tile
-        : playerService.getPlayerStatTiles(getParam("player", "harborside-mateo-reyes"))) {
+        : playerService.getPlayerStatTiles(PagePlayer.of(getRequest(), getResource()))) {
       try {
         cards.add(new SyntheticStatCard(tile.get("value"), tile.get("label"),
-            this, "stat", "pstat-" + i));
+            this, "card", "pstat-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

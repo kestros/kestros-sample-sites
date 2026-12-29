@@ -28,7 +28,7 @@
 
             <hero variations="[py-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <hero-heading headingText="Matchweek 18" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <featured kes:datasource="hero-story" layout="match-list" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                <featured kes:datasource="hero-story" cardLayout="story-hero" layout="match-list" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
             </hero>
 
             <dashboard variations="[py-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
@@ -58,7 +58,7 @@
 
             <stories variations="[py-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <stories-heading variations="[mb-4]" headingText="Latest Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <latest kes:datasource="stories" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                <latest kes:datasource="stories" cardLayout="story-card" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 <allstories href="/content/sites/acpl-p5-bulma-versions/stories.html" variations="[btn-primary]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="All stories"/>
             </stories>
 

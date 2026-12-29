@@ -42,7 +42,31 @@ public class SyntheticGoalCard extends AbstractLeagueCard {
 
   @Override
   public String getLayout() {
-    return layoutName;
+    return LeagueCardElements.layout(getCardDataSource(), layoutName);
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return scorer;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return assist.isEmpty() ? minute + "'" : minute + "' · Assist: " + assist;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return href;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "View player";
   }
 
   /** Timeline rendering: switch layout and carry axis position + club color. */
