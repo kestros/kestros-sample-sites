@@ -61,7 +61,7 @@ public class CardLayoutsTest {
   private final CardMarkup markup = new CardMarkup(VERSION);
 
   @Before
-  public void setUp() {
+  public void setUp() throws Exception {
     final Resource resource = context.create().resource("/content/list");
     source = mock(BaseSlingModelDataSource.class);
     when(source.getResourceResolver()).thenReturn(context.resourceResolver());
