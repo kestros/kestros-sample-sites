@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fixed classes the ACPL data sources put on their own table parts (D-CMS-107). They are kept out
+     of "variations" on purpose: the editor lists that folder, and these are not for authors. -->
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="sling:Folder">
+    <league-club jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Club"
+             jcr:description="With Full league table: a small crest and the name side by side."
+             inline="true"/>
+    <league-number jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Shirt number"
+             jcr:description="With Full league table: the number in bold."
+             inline="true"/>
+    <league-portrait jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Portrait"
+             jcr:description="With Full league table: the picture small and round."
+             inline="true"/>
+    <league-player jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Player"
+             jcr:description="With Full league table: the name in bold."
+             inline="true"/>
+    <league-position jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Position"
+             jcr:description="With Full league table: the text as a badge."
+             inline="true"/>
+    <is-numeric jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Figures"
+             jcr:description="Lines the figures up on the right."
+             inline="true"/>
+</jcr:root>

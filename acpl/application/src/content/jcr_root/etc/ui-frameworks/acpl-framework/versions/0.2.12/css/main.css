@@ -175,9 +175,8 @@
 .table-borderless td, .table-borderless th { border: 0 !important; }
 
 /* ---- 2. ACPL component structure (positions only; Bulma colors) ---- */
-/* A picture in a table cell is small in any table; a size chosen for the picture itself wins. */
-.img-fluid:where(.table td *) { width: 24px; height: 24px; object-fit: contain; }
-.img-fluid:where(.league-table td *) { width: 20px; height: 20px; }
+/* A picture in a league table's cell is small; a size chosen for the picture itself wins. */
+.img-fluid:where(.league-table td *) { width: 20px; height: 20px; object-fit: contain; }
 .img-fluid:where(.league-table .league-portrait *) { width: 28px; height: 28px; border-radius: 9999px; object-fit: cover; }
 .crest-sm { width: 24px; height: 24px; object-fit: contain; }
 .crest-md { width: 32px; height: 32px; object-fit: contain; }
@@ -956,6 +955,10 @@ p:not(:last-child) { margin-bottom: 1rem; }
    .section { padding: 3rem 1.5rem }, which this markup never emits. */
 .container { padding-left: 1rem; padding-right: 1rem; }
 .container .container { padding-left: 0; padding-right: 0; }
+/* The fluid container layout emits Bootstrap's .container-fluid, which Bulma
+   has no rule for. :not(.container) keeps it off the footer, which carries
+   both classes and stays boxed by Bulma's .container. */
+.container-fluid:not(.container) { width: 100%; padding-left: 1rem; padding-right: 1rem; }
 .columns { --bulma-column-gap: 1.25rem; }
 
 /* margin-top does nothing on a non-replaced inline element. */

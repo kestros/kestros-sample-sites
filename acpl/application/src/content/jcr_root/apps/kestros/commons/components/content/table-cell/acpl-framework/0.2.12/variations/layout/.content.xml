@@ -25,8 +25,4 @@
           jcr:title="Small gaps between items"
           jcr:description="0.5rem between items in a row."
           inline="true"/>
-    <is-numeric jcr:primaryType="kes:ComponentVariation"
-             jcr:title="Figures"
-             jcr:description="Lines the figures up on the right."
-             inline="true"/>
 </jcr:root>

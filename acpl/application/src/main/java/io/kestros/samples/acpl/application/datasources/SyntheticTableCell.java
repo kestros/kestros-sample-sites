@@ -18,6 +18,8 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
 
   private final String text;
   private final List<KestrosBasicComponentElement> content;
+  private final List<String> marks = new ArrayList<>();
+  private final OfferedVariations offeredVariations;
 
   public SyntheticTableCell(@Nonnull String text,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -36,6 +38,7 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
       @Nonnull String resourcePrefix,
       @Nullable String forcedResourceName) throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
+    this.offeredVariations = OfferedVariations.of(dataSource);
     this.text = text;
     this.content = content;
   }
@@ -57,11 +60,9 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
     return new ArrayList<>(content);
   }
 
-  private final List<String> marks = new ArrayList<>();
-
   /**
    * Names what the cell holds with a fixed class. It is added to the variations the author chose,
-   * where the site's framework offers it, and only the framework gives it a look (D-CMS-107).
+   * where the site's framework knows it, and only the framework gives it a look (D-CMS-107).
    */
   SyntheticTableCell marked(@Nonnull final String mark) {
     marks.add(mark);
@@ -78,10 +79,10 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
     return marks.contains(NUMERIC_CLASS);
   }
 
-  /** The cell's variations, with its marks where the site's framework offers them. */
+  /** The cell's variations, with its marks where the site's framework knows them. */
   @Nonnull
   @Override
   public List<ComponentVariation> getVariations() {
-    return OfferedVariations.addTo(super.getVariations(), this, marks);
+    return offeredVariations.addTo(super.getVariations(), this, marks);
   }
 }

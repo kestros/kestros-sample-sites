@@ -2,11 +2,9 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.samples.acpl.api.services.MatchService;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,8 +21,7 @@ import org.slf4j.LoggerFactory;
 
 /** A basic table about one match, the one {@link PageMatch} names. */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public abstract class AbstractMatchDetailTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public abstract class AbstractMatchDetailTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG =
       LoggerFactory.getLogger(AbstractMatchDetailTableDataSource.class);

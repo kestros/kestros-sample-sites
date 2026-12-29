@@ -4,6 +4,9 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -13,12 +16,13 @@ import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.content.KestrosLink;
 import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.exceptions.ComponentVariationRetrievalException;
+import io.kestros.cms.componenttypes.api.models.ComponentUiFrameworkView;
 import io.kestros.cms.componenttypes.api.models.ComponentVariation;
 import io.kestros.cms.componenttypes.api.services.ComponentUiFrameworkViewRetrievalService;
 import io.kestros.cms.componenttypes.api.services.ComponentVariationRetrievalService;
 import io.kestros.cms.uiframeworks.api.models.UiFramework;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -161,10 +165,16 @@ public class LeagueTableCellsTest {
     final ComponentVariation top = mock(ComponentVariation.class);
     when(top.getName()).thenReturn("league-qualify");
     when(top.isInlineVariation()).thenReturn(true);
-    final ComponentVariation other = mock(ComponentVariation.class);
-    when(other.getName()).thenReturn("table-dark");
-    when(dataSource.getComponentVariationRetrievalService().getComponentVariations(any()))
-        .thenReturn(Arrays.asList(other, top));
+    final ComponentUiFrameworkView view = mock(ComponentUiFrameworkView.class);
+    when(view.getPath()).thenReturn("/apps/table-row/acpl-framework/0.1.4");
+    when(dataSource.getComponentUiFrameworkViewRetrievalService()
+        .getResolvedComponentUiFrameworkView(anyString(), any(), any())).thenReturn(view);
+    final ComponentVariationRetrievalService variations =
+        dataSource.getComponentVariationRetrievalService();
+    doThrow(new ComponentVariationRetrievalException("booking-red", "not there")).when(variations)
+        .getComponentVariation(anyString(), any());
+    doReturn(top).when(variations).getComponentVariation(
+        eq("/apps/table-row/acpl-framework/0.1.4/marks/league-qualify"), any());
 
     assertEquals("league-qualify", row("league-qualify").getInlineVariations());
     assertEquals("", row("booking-red").getInlineVariations());
