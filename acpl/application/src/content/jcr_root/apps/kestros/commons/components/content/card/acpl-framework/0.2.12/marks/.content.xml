@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fixed classes the ACPL data sources put on their own cards (D-CMS-107). They are kept out
+     of "variations" on purpose: the editor lists that folder, and these are not for authors. -->
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+          xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="sling:Folder">
+    <club-harborside jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Harborside United"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-albion jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Albion FC"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-cape-rangers jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Cape Rangers"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-saint-marys jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Saint Mary's FC"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-riverside jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Riverside City"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-westmoreland jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Westmoreland Athletic"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-bayview jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Bayview United"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-highland jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Highland Park"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-bridgeport jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Bridgeport FC"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-northgate jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Northgate Rovers"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-oakvale jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Oakvale Wanderers"
+             jcr:description="The club's colour."
+             inline="true"/>
+    <club-marshall jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Marshall Town"
+             jcr:description="The club's colour."
+             inline="true"/>
+</jcr:root>

@@ -5,6 +5,7 @@ import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationExce
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.models.ComponentVariation;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -12,8 +13,13 @@ import javax.annotation.Nullable;
 
 public class SyntheticTableCell extends BaseContainerSyntheticResource implements KestrosTableCell {
 
+  /** Fixed class on a figure and its heading. */
+  static final String NUMERIC_CLASS = "is-numeric";
+
   private final String text;
   private final List<KestrosBasicComponentElement> content;
+  private final List<String> marks = new ArrayList<>();
+  private final OfferedVariations offeredVariations;
 
   public SyntheticTableCell(@Nonnull String text,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -32,6 +38,7 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
       @Nonnull String resourcePrefix,
       @Nullable String forcedResourceName) throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
+    this.offeredVariations = OfferedVariations.of(dataSource);
     this.text = text;
     this.content = content;
   }
@@ -53,15 +60,29 @@ public class SyntheticTableCell extends BaseContainerSyntheticResource implement
     return new ArrayList<>(content);
   }
 
-  private boolean numeric;
-
-  /** Numeric cells right-align in the table system. */
-  public SyntheticTableCell asNumeric() {
-    this.numeric = true;
+  /**
+   * Names what the cell holds with a fixed class. It is added to the variations the author chose,
+   * where the site's framework knows it, and only the framework gives it a look (D-CMS-107).
+   */
+  SyntheticTableCell marked(@Nonnull final String mark) {
+    marks.add(mark);
     return this;
   }
 
+  /** Marks the cell as holding a figure. */
+  public SyntheticTableCell asNumeric() {
+    return marked(NUMERIC_CLASS);
+  }
+
+  /** Whether the cell holds a figure; read by the ACPL framework versions up to 0.2.11. */
   public boolean getNumeric() {
-    return numeric;
+    return marks.contains(NUMERIC_CLASS);
+  }
+
+  /** The cell's variations, with its marks where the site's framework knows them. */
+  @Nonnull
+  @Override
+  public List<ComponentVariation> getVariations() {
+    return offeredVariations.addTo(super.getVariations(), this, marks);
   }
 }

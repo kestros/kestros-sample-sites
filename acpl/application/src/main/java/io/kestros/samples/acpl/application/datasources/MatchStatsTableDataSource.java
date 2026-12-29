@@ -1,100 +1,120 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
-import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
-import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.samples.acpl.api.services.MatchService;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.models.annotations.Model;
-import org.apache.sling.models.annotations.Optional;
-import org.apache.sling.models.annotations.injectorspecific.OSGiService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
- * Match statistics table (Home / Stat / Away). Thin adapter over
- * {@link MatchService#getMatchStatRows}; the match comes from the {@code match} route param
- * (featured match when absent).
+ * Statistics of a match: home club's figure, what it counts, away club's figure. Each figure is
+ * marked with its club and with its share of the two, so a framework can draw them as bars.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class MatchStatsTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class MatchStatsTableDataSource extends AbstractMatchDetailTableDataSource {
 
-  private static final Logger LOG = LoggerFactory.getLogger(MatchStatsTableDataSource.class);
+  /** Shares are marked in steps of this many percent. */
+  private static final int STEP = 5;
 
-  @OSGiService
-  @Optional
-  private MatchService matchService;
+  private List<Map<String, String>> clubs;
 
-  private String getMatchId() {
-    if (getRequest() != null && getRequest().getAttribute("match") != null) {
-      final String match = String.valueOf(getRequest().getAttribute("match"));
-      if (!match.isEmpty()) {
-        return match;
-      }
+  private List<Map<String, String>> stats;
+
+  @Nonnull
+  @Override
+  protected String[] getHeadings(@Nonnull final MatchService service,
+      @Nonnull final String matchId) {
+    final List<Map<String, String>> both = clubs(service, matchId);
+    return both.size() == 2
+        ? new String[] {both.get(0).get("name"), "Stat", both.get(1).get("name")}
+        : new String[] {"Home", "Stat", "Away"};
+  }
+
+  @Nullable
+  @Override
+  protected String getHeadingClass(@Nonnull final MatchService service,
+      @Nonnull final String matchId, final int column) {
+    final List<Map<String, String>> rows = getRows(service, matchId);
+    if (column == 1 || rows.isEmpty()) {
+      return null;
     }
-    return getResource().getValueMap().get("match", "");
+    return rows.get(0).get(column == 0 ? "homeClass" : "awayClass");
   }
 
   @Nonnull
   @Override
-  public List<KestrosTableHeader> getHeaderElements() {
-    final List<KestrosTableHeader> headers = new ArrayList<>();
-    final String[] labels = {"Home", "Stat", "Away"};
-    for (int i = 0; i < labels.length; i++) {
-      try {
-        headers.add(new SyntheticTableHeader(labels[i], this, "tableHeader", "h-" + i));
-      } catch (final Exception e) {
-        LOG.error("header cell {} failed; the table will misalign: {}", i, e.getMessage(), e);
-        // null-safe
+  protected List<Map<String, String>> getRows(@Nonnull final MatchService service,
+      @Nonnull final String matchId) {
+    if (stats == null) {
+      final List<Map<String, String>> both = clubs(service, matchId);
+      stats = new ArrayList<>();
+      for (final Map<String, String> row : service.getMatchStatRows(matchId)) {
+        final Map<String, String> stat = new HashMap<>(row);
+        if (both.size() == 2) {
+          stat.put("homeClass", clubClass(both.get(0), row.get("homeColor")));
+          stat.put("awayClass", clubClass(both.get(1), row.get("awayColor")));
+        }
+        stats.add(stat);
       }
     }
-    return headers;
+    return new ArrayList<>(stats);
   }
 
   @Nonnull
   @Override
-  public List<KestrosTableRow> getRowElements() {
-    final List<KestrosTableRow> rows = new ArrayList<>();
-    if (matchService == null) {
-      return rows;
-    }
-    int i = 0;
-    for (final Map<String, String> s : matchService.getMatchStatRows(getMatchId())) {
-      try {
-        final List<KestrosTableCell> cells = Arrays.asList(
-            cell(s.get("h"), i, 0),
-            cell(s.get("label"), i, 1),
-            cell(s.get("a"), i, 2));
-        rows.add(new SyntheticTableRow(cells, this, "tableRow", "r-" + i));
-        i++;
-      } catch (final Exception e) {
-        LOG.error("row skipped: {}", e.getMessage(), e);
-        // null-safe
-      }
-    }
-    return rows;
+  protected List<KestrosTableCell> getCells(@Nonnull final Map<String, String> row,
+      @Nonnull final String name) throws ComponentConfigurationException {
+    final int home = share(row.get("hPct"));
+    return Arrays.asList(
+        figure(row.get("h"), home, row.get("homeClass"), name + "0"),
+        new SyntheticTableCell(row.get("label"), this, "tableCell", name + "1"),
+        figure(row.get("a"), home < 0 ? home : 100 - home, row.get("awayClass"), name + "2"));
   }
 
   @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    return new ArrayList<>(getRowElements());
-  }
-
-  private KestrosTableCell cell(final String text, final int row, final int col)
+  private SyntheticTableCell figure(@Nonnull final String text, final int share,
+      @Nullable final String clubClass, @Nonnull final String name)
       throws ComponentConfigurationException {
-    return new SyntheticTableCell(text == null ? "" : text, this, "tableCell",
-        "c-" + row + "-" + col);
+    final SyntheticTableCell cell = new SyntheticTableCell(text, this, "tableCell", name);
+    if (share >= 0) {
+      cell.marked("bar-" + share);
+    }
+    return clubClass == null ? cell : cell.marked(clubClass);
+  }
+
+  @Nonnull
+  private List<Map<String, String>> clubs(@Nonnull final MatchService service,
+      @Nonnull final String matchId) {
+    if (clubs == null) {
+      clubs = service.getMatchClubs(matchId, "");
+    }
+    return clubs;
+  }
+
+  /** The class of a club's colour; none when the match data leaves the colour to the framework. */
+  @Nullable
+  private static String clubClass(@Nonnull final Map<String, String> club,
+      @Nullable final String color) {
+    return color == null || color.isEmpty() ? null : ClubClass.of(club.get("slug"));
+  }
+
+  /** A percentage in steps of five. A side with something is never 0, and 100 is all of it. */
+  private static int share(@Nullable final String percent) {
+    if (percent == null || !percent.matches("\\d{1,3}")) {
+      return -1;
+    }
+    final int exact = Integer.parseInt(percent);
+    if (exact <= 0 || exact >= 100) {
+      return exact <= 0 ? 0 : 100;
+    }
+    return Math.max(STEP, Math.min(100 - STEP, Math.round(exact / (float) STEP) * STEP));
   }
 }

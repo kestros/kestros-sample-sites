@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:kes="http://kestros.io/kes/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" jcr:primaryType="kes:Page">
-    <jcr:content dynamicPageType="acpl-match-preview" jcr:primaryType="nt:unstructured" jcr:title="Match Preview" jcr:description="Pre-match page for an unplayed fixture." kes:template="/libs/kestros/commons/base-site-template" kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.2.11/themes/default" sling:resourceType="kestros/commons/components/kestros-base-page">
+    <jcr:content dynamicPageType="acpl-match-preview" jcr:primaryType="nt:unstructured" jcr:title="Match Preview" jcr:description="Pre-match page for an unplayed fixture." kes:template="/libs/kestros/commons/base-site-template" kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.2.12/themes/default" sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            
+            <band layout="plain" variations="[bg-primary,text-white,py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                <inner layout="plain" variations="[container]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <crumbs variations="[is-small]" kes:datasource="match-breadcrumbs" match="next" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/navigation/breadcrumbs"/>
+                </inner>
+            </band>
             <wrap layout="plain" variations="[container,my-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <row layout="plain" variations="[row]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <col layout="plain" variations="[col-lg-10,mx-auto]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                         <previewcard layout="plain" variations="[card,border-0,shadow-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <b layout="plain" variations="[card-body,p-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                                <preview layout="match-list" kes:datasource="match-preview" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                            <b kes:allowedComponents="[*,*acpl/components/match-header*]" layout="plain" variations="[card-body,p-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                                <preview headingType="h1" match="next" jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-header"/>
                             </b>
                         </previewcard>
                     </col>
@@ -21,11 +25,11 @@
                                 <h variations="[section-heading,mb-3]" headingText="Form — Last 5" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                                 <homerow layout="plain" variations="[d-flex,align-items-center,gap-2,mb-2]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                     <l variations="[fw-semibold,small,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Home side"/>
-                                    <badges layout="form-row" kes:datasource="team-form" clubAttr="homeTeam" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                                    <badges layout="inline" kes:datasource="team-form" cardLayout="badge" clubAttr="homeTeam" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                                 </homerow>
                                 <awayrow layout="plain" variations="[d-flex,align-items-center,gap-2,mb-2]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                     <l variations="[fw-semibold,small,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Away side"/>
-                                    <badges layout="form-row" kes:datasource="team-form" clubAttr="awayTeam" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                                    <badges layout="inline" kes:datasource="team-form" cardLayout="badge" clubAttr="awayTeam" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                                 </awayrow>
                                 <note variations="[text-muted,small,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Most recent match on the right."/>
                             </b>
@@ -45,7 +49,7 @@
                 <h2h_h variations="[section-heading,mb-3,mt-4]" headingText="Recent Meetings" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                 <h2hcard layout="plain" variations="[card,border-0,shadow-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <b layout="plain" variations="[card-body,p-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                        <rows layout="match-list" kes:datasource="match-h2h" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                        <rows kes:datasource="match-meetings" match="next" layout="no-headings" variations="[two-sides,large-middle,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                     </b>
                 </h2hcard>
             </wrap>

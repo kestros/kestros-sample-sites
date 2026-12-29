@@ -12,7 +12,7 @@
 
     <groupId>io.kestros.samples</groupId>
     <artifactId>acpl-application</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.3.2-SNAPSHOT</version>
     <packaging>bundle</packaging>
 
     <name>ACPL — Application</name>
@@ -32,10 +32,42 @@
             <version>1.2.10</version>
             <scope>test</scope>
         </dependency>
+        <!-- Test-scope only: the HTL compiler and runtime the instances run, so a test can read the
+             markup a layout prints. -->
+        <dependency>
+            <groupId>org.apache.sling</groupId>
+            <artifactId>org.apache.sling.scripting.sightly.compiler</artifactId>
+            <version>1.2.14-1.4.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.sling</groupId>
+            <artifactId>org.apache.sling.scripting.sightly.compiler.java</artifactId>
+            <version>1.2.2-1.4.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.sling</groupId>
+            <artifactId>org.apache.sling.scripting.sightly.runtime</artifactId>
+            <version>1.2.6-1.4.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.antlr</groupId>
+            <artifactId>antlr4-runtime</artifactId>
+            <version>4.7.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.sling</groupId>
+            <artifactId>org.apache.sling.commons.compiler</artifactId>
+            <version>2.4.0</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>io.kestros.samples</groupId>
             <artifactId>acpl-api</artifactId>
-            <version>0.0.1-SNAPSHOT</version>
+            <version>0.0.2-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -94,7 +126,7 @@
                 <configuration>
                     <instructions>
                         <Sling-Initial-Content>
-                            /apps/kestros/commons/components/content/table/datasources;overwrite:=true;path:=/apps/kestros/commons/components/content/table/datasources,/apps/kestros/commons/components/lists/card-list/datasources;overwrite:=true;path:=/apps/kestros/commons/components/lists/card-list/datasources
+                            /apps/kestros/commons/components/content/table/datasources;overwrite:=true;path:=/apps/kestros/commons/components/content/table/datasources,/apps/kestros/commons/components/lists/card-list/datasources;overwrite:=true;path:=/apps/kestros/commons/components/lists/card-list/datasources,/apps/kestros/commons/components/navigation/breadcrumbs/datasources;overwrite:=true;path:=/apps/kestros/commons/components/navigation/breadcrumbs/datasources
                         </Sling-Initial-Content>
                         <Sling-Model-Packages>io.kestros.samples.acpl.application</Sling-Model-Packages>
                     </instructions>

@@ -12,7 +12,7 @@ DATA = os.path.join(BASE, "..", "core", "src", "main", "resources", "data")
 ROOT = os.path.join(BASE, "src", "content", "jcr_root")
 SITE = "/content/sites/acpl"
 TEMPLATE = "/libs/kestros/commons/base-site-template"
-THEME = "/etc/ui-frameworks/acpl-framework/versions/0.2.11/themes/default"
+THEME = "/etc/ui-frameworks/acpl-framework/versions/0.2.12/themes/default"
 
 stories = json.load(open(os.path.join(DATA, "stories.json")))
 clubs = {c["slug"]: c for c in json.load(open(os.path.join(DATA, "clubs.json")))}
@@ -106,14 +106,14 @@ def story_page(s):
         f'<wrap layout="plain" variations="[container,my-5]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
         f'<row layout="plain" variations="[row]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
         f'<col layout="plain" variations="[col-lg-8,mx-auto]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
-        f'<hero imagePath="{SITE}/assets/{esc(s["image"])}" altText="{esc(s["headline"])}" variations="[img-fluid,rounded,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>'
+        f'<hero imagePath="/content/assets/acpl/{esc(s["image"])}" altText="{esc(s["headline"])}" variations="[img-fluid,rounded,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>'
         f'<lead variations="[lead,mb-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="{esc(s["dek"])}"/>'
         f'{paras}'
         f'<back href="{SITE}/stories.html" variations="[btn,btn-outline-primary,btn-sm,mt-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="← Back to all stories"/>{matchbtn}'
         f'</col></row></wrap>'
         f'<related layout="plain" variations="[container,my-5,pt-4,border-top]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">'
         f'<rh variations="[section-heading,mb-4]" headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>'
-        f'<rl layout="default" kes:datasource="related-stories" story="{slug}" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>'
+        f'<rl layout="default" kes:datasource="related-stories" cardLayout="image-card" limit="3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>'
         f'</related>')
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -121,6 +121,7 @@ def story_page(s):
         'xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0" '
         'jcr:primaryType="kes:Page">\n'
         f'    <jcr:content jcr:primaryType="nt:unstructured" jcr:title="{esc(s["headline"])}" '
+        f'jcr:description="{esc(s["dek"])}" cardImage="/content/assets/acpl/{esc(s["image"])}" '
         f'kes:template="{TEMPLATE}" kes:theme="{THEME}" '
         f'kes:tags="[{",".join(tag_paths)}]" '
         'sling:resourceType="kestros/commons/components/kestros-base-page">\n'

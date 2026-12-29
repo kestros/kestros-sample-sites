@@ -1,0 +1,43 @@
+<sly data-sly-use.header="${'io.kestros.samples.acpl.application.components.MatchHeaderComponent'}"/>
+<sly data-sly-use.context="${'io.kestros.cms.sitebuilding.api.models.ComponentRequestContext'}" data-sly-test.base="${context.currentPage.site.path}"/>
+<sly data-sly-test.played="${header.homeScore}"/>
+<h1 data-sly-test="${header.titleElement}" data-sly-element="${header.titleElement.headingType}" class="is-sr-only">${header.titleElement.headingText}</h1>
+<div data-sly-test="${played}" class="match-header text-center py-4 mb-4 ${header.inlineVariations}">
+    <div class="d-flex justify-content-center align-items-center gap-4">
+            <div data-sly-test.home="${header.homeClub}" class="d-flex flex-column align-items-center gap-2">
+                <a data-sly-test="${home.page}" href="${home.page}"><img class="crest-xl" src="${home.crest}" alt="${home.name} crest"/></a>
+                <div class="fw-semibold"><a data-sly-unwrap="${!home.page}" href="${home.page}">${home.name}</a></div>
+            </div>
+            <span class="match-score display-4 fw-black">${header.homeScore} – ${header.awayScore}</span>
+            <div data-sly-test.away="${header.awayClub}" class="d-flex flex-column align-items-center gap-2">
+                <a data-sly-test="${away.page}" href="${away.page}"><img class="crest-xl" src="${away.crest}" alt="${away.name} crest"/></a>
+                <div class="fw-semibold"><a data-sly-unwrap="${!away.page}" href="${away.page}">${away.name}</a></div>
+            </div>
+    </div>
+    <p data-sly-test="${header.description}" class="text-muted mt-3 mb-2">${header.description}</p>
+    <a data-sly-test="${base}" class="btn btn-sm btn-outline-primary" href="${base}/results.html">← All results</a>
+    <a data-sly-test="${header.primaryButton}" class="btn btn-sm btn-primary ms-2" href="${header.primaryButton.href}">${header.primaryButton.text}</a>
+</div>
+<div data-sly-test="${!played && header.titleElement}" class="container">
+    <div class="match-header text-center mb-4 ${header.inlineVariations}">
+        <div class="row align-items-center g-3">
+            <div data-sly-test.home="${header.homeClub}" class="col-4">
+                <a data-sly-test="${home.page}" href="${home.page}"><img class="crest-xl mb-2" src="${home.crest}" alt="${home.name} crest"/></a>
+                <a data-sly-element="${home.page ? 'a' : 'span'}" class="h5 fw-bold d-block text-decoration-none text-reset" href="${home.page}">${home.name}</a>
+                <div data-sly-test="${home.place}" class="text-muted small mb-0">${home.place} in the table</div>
+            </div>
+            <div class="col-4">
+                <p class="match-preview-vs mb-1">VS</p>
+                <div data-sly-test="${header.kickoff}" class="match-preview-ko mb-0">${header.kickoff}</div>
+            </div>
+            <div data-sly-test.away="${header.awayClub}" class="col-4">
+                <a data-sly-test="${away.page}" href="${away.page}"><img class="crest-xl mb-2" src="${away.crest}" alt="${away.name} crest"/></a>
+                <a data-sly-element="${away.page ? 'a' : 'span'}" class="h5 fw-bold d-block text-decoration-none text-reset" href="${away.page}">${away.name}</a>
+                <div data-sly-test="${away.place}" class="text-muted small mb-0">${away.place} in the table</div>
+            </div>
+        </div>
+        <div data-sly-test="${header.description}" class="text-muted mt-3 mb-1">${header.description}</div>
+        <div data-sly-test="${header.referee}" class="text-muted small mb-0">Referee: ${header.referee}</div>
+        <a data-sly-test="${header.primaryButton}" class="btn btn-primary btn-sm mt-3" href="${header.primaryButton.href}" role="button">${header.primaryButton.text}</a>
+    </div>
+</div>

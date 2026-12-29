@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Team-detail header, keyed on the {@code team} route param. Thin adapter over
  * {@link TeamService#getTeamHeader}; one {@link SyntheticTeamHeaderCard} rendered by the
- * {@code team-header} card layout.
+ * {@code banner-header} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TeamHeaderCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -42,7 +42,8 @@ public class TeamHeaderCardListDataSource extends AbstractLeagueCardListDataSour
     try {
       cards.add(new SyntheticTeamHeaderCard(header.get("slug"), header.get("name"),
           header.get("place"), header.get("meta"), header.get("base"),
-          this, "teamHeader", "team-header").withColor(header.get("color")));
+          this, "card", "team-header").withColor(header.get("color"))
+          .withLeague(header.get("league"), header.get("rank")));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe: skip on build failure

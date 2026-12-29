@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:Layout"
+          jcr:title="Badge"
+          jcr:description="W, D or L as a small coloured badge with the text as its tooltip; any other title on a plain line."/>

@@ -2,11 +2,9 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.samples.acpl.api.services.TeamService;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,8 +25,7 @@ import org.slf4j.LoggerFactory;
  * route, else the node's {@code club} property.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class SquadTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class SquadTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(SquadTableDataSource.class);
 
@@ -37,13 +34,7 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
   private TeamService teamService;
 
   private String getClub() {
-    if (getRequest() != null && getRequest().getAttribute("team") != null) {
-      final String team = String.valueOf(getRequest().getAttribute("team"));
-      if (!team.isEmpty()) {
-        return team;
-      }
-    }
-    return getResource().getValueMap().get("club", "harborside");
+    return PageClub.of(getRequest(), getResource());
   }
 
   @Nonnull
@@ -78,10 +69,13 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
         : teamService.getSquadRows(getClub(), getResource().getPath())) {
       try {
         final List<KestrosTableCell> cells = Arrays.asList(
-            rich(p.get("num"), "numbold", null, null, null, p.get("base"), i, 0),
-            rich("", "portrait", p.get("href"), p.get("portrait"), p.get("name"), p.get("base"), i, 1),
-            rich("", "playerlink", p.get("href"), null, p.get("name"), p.get("base"), i, 2),
-            rich(p.get("pos"), "badge", null, null, null, p.get("base"), i, 3),
+            cell(p.get("num"), i, 0).marked("league-number"),
+            LeagueTableCells.image(p.get("portrait"), p.get("name"), p.get("href"), this,
+                "c-" + i + "-1").marked("league-portrait"),
+            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-2")
+                .marked("league-player"),
+            LeagueTableCells.text(p.get("pos"), this, "c-" + i + "-3")
+                .marked("league-position"),
             cell(p.get("age"), i, 4).asNumeric(),
             cell(p.get("apps"), i, 5).asNumeric(),
             cell(p.get("goals"), i, 6).asNumeric(),
@@ -106,12 +100,5 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
       throws ComponentConfigurationException {
     return new SyntheticTableCell(text == null ? "" : text, this, "tableCell",
         "c-" + row + "-" + col);
-  }
-
-  private KestrosTableCell rich(final String text, final String layout, final String href,
-      final String imageSrc, final String label, final String base, final int row, final int col)
-      throws ComponentConfigurationException {
-    return new SyntheticRichCell(text == null ? "" : text, layout, href, imageSrc, label, base,
-        this, "richCell", "c-" + row + "-" + col);
   }
 }

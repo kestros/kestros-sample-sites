@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Top-scorers list for a team-detail page. Thin adapter over {@link TeamService#getTopScorerRows};
- * each scorer is a {@link SyntheticScorerCard} rendered by the {@code scorer-row} card layout.
+ * each scorer is a {@link SyntheticScorerCard} rendered by the {@code row} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TopScorersCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -38,7 +38,7 @@ public class TopScorersCardListDataSource extends AbstractLeagueCardListDataSour
     for (final Map<String, String> row : teamService.getTopScorerRows(getTeam(), contextPath())) {
       try {
         cards.add(new SyntheticScorerCard(row.get("name"), row.get("goals"), row.get("href"),
-            this, "scorer", "scorer-" + i));
+            this, "card", "scorer-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

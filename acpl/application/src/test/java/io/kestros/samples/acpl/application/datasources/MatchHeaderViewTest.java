@@ -1,0 +1,184 @@
+package io.kestros.samples.acpl.application.datasources;
+
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import io.kestros.samples.acpl.api.services.MatchService;
+import io.kestros.samples.acpl.application.htl.CardMarkup;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import org.apache.sling.testing.mock.sling.junit.SlingContext;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
+
+/** The match header is a component of its own (D-CMS-150). This prints its view in 0.2.12. */
+public class MatchHeaderViewTest {
+
+  private static final String VERSION = "0.2.12";
+
+  private static final String RESULTS = "href=\"" + CardMarkup.SITE + "/results.html\"";
+
+  private static final String PREVIEW = CardMarkup.SITE + "/match-preview.html";
+
+  private static final String REPORT = CardMarkup.SITE + "/stories/report.html";
+
+  @Rule
+  public final SlingContext context = new SlingContext();
+
+  private final CardMarkup markup = new CardMarkup(VERSION);
+
+  private final MatchService matches = mock(MatchService.class);
+
+  @Before
+  public void setUp() {
+    when(matches.getMatchClubs(any(), any()))
+        .thenReturn(Arrays.asList(club("harborside", "Harborside"), club("albion", "Albion FC")));
+  }
+
+  private static Map<String, String> club(final String slug, final String name) {
+    final Map<String, String> club = new HashMap<>();
+    club.put("slug", slug);
+    club.put("name", name);
+    club.put("record", "9-2-1");
+    club.put("crest", CardMarkup.SITE + "/crests/" + slug + ".svg");
+    club.put("href", CardMarkup.SITE + "/teams/" + slug + ".html");
+    return club;
+  }
+
+  private String print() throws Exception {
+    final MatchHeaderDataSource header = FrameworkSite.prepare(context,
+        new MatchHeaderDataSource(), "matchService", matches, VERSION,
+        Collections.singletonMap("headingType", "h1"));
+    doReturn(Collections.emptyList()).when(header).getVariations();
+    final String html = markup.print(header);
+    assertFalse(html, html.contains("null"));
+    assertFalse(html, html.contains("href=\"\""));
+    return html;
+  }
+
+  /** The trail is on the page (#2756). The page still needs its main heading. */
+  @Test
+  public void testTheHeadingIsForScreenReadersAndThereIsNoTrail() throws Exception {
+    played(REPORT);
+    final String html = print();
+    assertHas(html, "<h1 class=\"is-sr-only\">Harborside 3–1 Albion FC</h1>");
+    assertFalse(html, html.contains("crumb") || html.contains(">Home<"));
+  }
+
+  private static void assertHas(final String html, final String... parts) {
+    for (final String part : parts) {
+      assertTrue(part + " is missing in " + html, html.contains(part));
+    }
+  }
+
+  private void played(final String reportHref) {
+    final Map<String, Object> summary = new HashMap<>();
+    summary.put("label", "Full Time");
+    summary.put("homeScore", "3");
+    summary.put("awayScore", "1");
+    summary.put("title", "Harborside 3–1 Albion FC");
+    summary.put("lines", List.of("ACPL Matchweek 17", "Harbor Park"));
+    when(matches.getMatchSummary(any())).thenReturn(summary);
+    final Map<String, String> header = new HashMap<>();
+    header.put("meta", "Matchweek 17 · Harbor Park · Referee: P. Lee");
+    header.put("reportHref", reportHref);
+    when(matches.getMatchHeader(any(), any())).thenReturn(header);
+  }
+
+  @Test
+  public void testAPlayedMatch() throws Exception {
+    played(REPORT);
+    final String html = print();
+    assertHas(html, ">Harborside 3–1 Albion FC</h1>", ">3 – 1</span>", RESULTS,
+        "alt=\"Harborside crest\"", "alt=\"Albion FC crest\"",
+        "href=\"" + CardMarkup.SITE + "/teams/albion.html\"",
+        ">Matchweek 17 · Harbor Park · Referee: P. Lee</p>", ">← All results</a>",
+        "href=\"" + REPORT + "\">Read the report →</a>");
+    assertFalse(html, html.contains("VS") || html.contains("in the table"));
+    verify(matches, times(1)).getMatchClubs(any(), any());
+    verify(matches, times(1)).getMatchHeader(any(), any());
+  }
+
+  @Test
+  public void testAPlayedMatchWithoutAReport() throws Exception {
+    played(null);
+    assertFalse(print().contains("Read the report"));
+    played("");
+    assertFalse(print().contains("Read the report"));
+  }
+
+  @Test
+  public void testAMatchToCome() throws Exception {
+    final Map<String, Object> summary = new HashMap<>();
+    summary.put("kickoff", "15:00");
+    summary.put("title", "Harborside vs Albion FC");
+    summary.put("lines", List.of("Saturday, 14 March 2026", "Harbor Park"));
+    when(matches.getMatchSummary(any())).thenReturn(summary);
+    final Map<String, String> preview = new HashMap<>();
+    preview.put("homePos", "1st");
+    preview.put("awayPos", "");
+    preview.put("referee", "P. Lee");
+    preview.put("previewHref", PREVIEW);
+    when(matches.getPreviewInfo(any(), any())).thenReturn(preview);
+    final String html = print();
+    assertHas(html, ">Harborside vs Albion FC</h1>", ">VS</p>", ">15:00</div>",
+        ">1st in the table</div>", ">Saturday, 14 March 2026 · Harbor Park</div>",
+        ">Referee: P. Lee</div>",
+        "href=\"" + PREVIEW + "\" role=\"button\">Read the match preview →</a>");
+    assertFalse("no place, no words about it", html.contains("> in the table"));
+    assertFalse(html, html.contains("9-2-1"));
+    verify(matches, times(1)).getPreviewInfo(any(), any());
+  }
+
+  /** A club without a page has no crest either; it is named, and links nowhere (#2756). */
+  @Test
+  public void testAClubWithoutAPage() throws Exception {
+    final Map<String, String> gone = club("gone-fc", "Gone FC");
+    gone.put("href", "");
+    gone.put("crest", "");
+    when(matches.getMatchClubs(any(), any())).thenReturn(Arrays.asList(gone, gone));
+    played(REPORT);
+    assertNamedOnly(print());
+    assertNamedOnly(printBefore());
+    final Map<String, Object> summary = new HashMap<>();
+    summary.put("kickoff", "15:00");
+    summary.put("title", "Gone FC vs Gone FC");
+    when(matches.getMatchSummary(any())).thenReturn(summary);
+    when(matches.getPreviewInfo(any(), any())).thenReturn(new HashMap<>());
+    assertNamedOnly(print());
+    assertNamedOnly(printBefore());
+  }
+
+  private static void assertNamedOnly(final String html) {
+    assertHas(html, ">Gone FC</");
+    assertFalse(html, html.contains("<img") || html.contains("/teams/") || html.contains("\"\"")
+        || html.contains("<a>") || html.contains("<a class=\"h5"));
+  }
+
+  /** The same header in the Bootstrap framework. */
+  private String printBefore() throws Exception {
+    final MatchHeaderDataSource header = FrameworkSite.prepare(context,
+        new MatchHeaderDataSource(), "matchService", matches, "0.1.4",
+        Collections.singletonMap("headingType", "h1"));
+    doReturn(Collections.emptyList()).when(header).getVariations();
+    return new CardMarkup("0.1.4").print(header);
+  }
+
+  @Test
+  public void testNoMatch() throws Exception {
+    when(matches.getMatchClubs(any(), any())).thenReturn(Collections.emptyList());
+    when(matches.getMatchSummary(any())).thenReturn(new HashMap<>());
+    final String html = print();
+    assertFalse(html, html.contains("<h1") || html.contains("VS") || html.contains("score"));
+  }
+}

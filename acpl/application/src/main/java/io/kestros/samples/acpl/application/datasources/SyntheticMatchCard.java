@@ -15,10 +15,10 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A single match row (result or fixture), rendered through the {@code result-row} / {@code fixture-row}
- * card layout. Home/away slug, short code, full name, the middle box (score or kickoff) and links are
- * plain strings serialized into the synthetic resource value map, read by the layout as
- * {@code properties.homeSlug} etc. {@link KestrosCard} element getters are unused and return null.
+ * A single match (result or fixture). The match-up line is its title and its button goes to the
+ * match; there is no image. The plain strings are for the released framework versions, whose
+ * {@code result-row} and {@code fixture-row} layouts read them as {@code properties.homeSlug} etc. A
+ * page on a later version shows match rows with the ACPL Matches table.
  */
 public class SyntheticMatchCard extends BaseContainerSyntheticResource implements KestrosCard {
 
@@ -78,7 +78,7 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
 
   @Override
   public String getLayout() {
-    return layoutName;
+    return LeagueCardElements.layout(cardDataSource, layoutName);
   }
 
   public String getBase() {
@@ -157,19 +157,13 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
   public List<KestrosBasicComponentElement> getChildElements() {
     // Title and button group have to become child resources of the synthetic card: the stock card
     // layout reads them back through CardStaticDataSource, which looks for children named
-    // titleElement and buttonGroup. Returning an empty list rendered an empty card-body on any
-    // framework without a match-row layout of its own.
+    // titleElement and buttonGroup.
     final List<KestrosBasicComponentElement> children = new ArrayList<>();
-    final KestrosHeading title = getTitleElement();
-    if (title != null) {
-      children.add(title);
-    }
-    final KestrosButtonGroup buttonGroup = getButtonGroupElement();
-    if (buttonGroup != null) {
-      children.add(buttonGroup);
-    }
+    LeagueCardElements.add(children, getTitleElement());
+    LeagueCardElements.add(children, getButtonGroupElement());
     return children;
   }
+
   /** Optional context line under the score box (e.g. "MW8 · 2025-26" on head-to-head rows). */
   public SyntheticMatchCard withSubText(@Nullable final String subText) {
     this.subText = subText == null ? "" : subText;

@@ -6,7 +6,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A single season-statistic tile (value + label), rendered by the {@code stat-tile} card layout.
+ * A single season-statistic tile (value + label), rendered by the {@code figure} card layout.
  */
 public class SyntheticStatCard extends AbstractLeagueCard {
 
@@ -21,9 +21,16 @@ public class SyntheticStatCard extends AbstractLeagueCard {
     this.label = label;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return "stat-tile";
+  protected String getCardTitleText() {
+    return value;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return label;
   }
 
   public String getValue() {

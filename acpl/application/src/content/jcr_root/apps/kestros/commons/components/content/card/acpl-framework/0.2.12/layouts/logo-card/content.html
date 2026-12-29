@@ -1,0 +1,16 @@
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<div class="col-md-6 col-lg-4">
+    <div class="card club-card h-100 border-0 shadow-sm ${card.inlineVariations}">
+        <div class="card-body">
+            <a data-sly-element="${href ? 'a' : 'div'}" class="d-flex align-items-center gap-3 mb-3 text-decoration-none text-reset" href="${href}">
+                <img data-sly-test="${card.imageElement}" class="crest-lg" src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}"/>
+                <h3 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="h5 fw-bold d-block mb-0">${card.titleElement.headingText}</h3>
+            </a>
+            <p data-sly-test="${card.description}" class="text-muted small mb-0">${card.description}</p>
+        </div>
+        <div data-sly-test="${card.primaryButton}" class="card-footer bg-transparent">
+            <a class="btn btn-sm btn-outline-primary" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
+        </div>
+    </div>
+</div>

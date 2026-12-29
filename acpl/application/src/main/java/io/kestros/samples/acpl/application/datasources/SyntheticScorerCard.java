@@ -7,7 +7,7 @@ import javax.annotation.Nullable;
 
 /**
  * A single top-scorer row (player name, season goals, and a link to the player page), rendered by the
- * {@code scorer-row} card layout.
+ * {@code row} card layout.
  */
 public class SyntheticScorerCard extends AbstractLeagueCard {
 
@@ -25,9 +25,28 @@ public class SyntheticScorerCard extends AbstractLeagueCard {
     this.href = href;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return "scorer-row";
+  protected String getCardTitleText() {
+    return name;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return goals + " goals";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return href;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "Player profile →";
   }
 
   public String getPlayerName() {

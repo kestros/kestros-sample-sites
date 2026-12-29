@@ -6,6 +6,7 @@ import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
+import io.kestros.cms.componenttypes.api.models.ComponentVariation;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -15,6 +16,7 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
 
   private final List<KestrosTableCell> cells;
   private final String rowClass;
+  private final OfferedVariations offeredVariations;
 
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -24,9 +26,9 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
   }
 
   /**
-   * Row the data source marks with a fixed class of its own (e.g. {@code league-qualify}). The
-   * ACPL framework's row layout renders it next to the row's variations; only the framework's
-   * League table variation styles it (D-CMS-107).
+   * Row the data source marks with a look of its own (e.g. {@code league-qualify}). A framework
+   * version that knows the mark gets it as one of the row's variations; versions before 0.1.4 read
+   * {@link #getRowClass()} instead (D-CMS-107).
    */
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -34,6 +36,7 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
       @Nullable String forcedResourceName,
       @Nullable String rowClass) throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
+    this.offeredVariations = OfferedVariations.of(dataSource);
     this.cells = cells;
     this.rowClass = rowClass;
   }
@@ -42,6 +45,14 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
   @Nullable
   public String getRowClass() {
     return rowClass;
+  }
+
+  /** The row's variations, with its mark where the site's framework knows it. */
+  @Nonnull
+  @Override
+  public List<ComponentVariation> getVariations() {
+    return offeredVariations.addTo(super.getVariations(), this,
+        rowClass == null ? List.of() : List.of(rowClass));
   }
 
   @Nonnull

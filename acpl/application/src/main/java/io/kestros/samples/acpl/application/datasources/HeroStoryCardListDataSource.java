@@ -15,14 +15,18 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * The featured story as the home-page hero. Thin adapter over
- * {@link StoryService#getFeaturedStoryCard}; one {@link SyntheticHeroStoryCard} rendered by the
- * {@code story-hero} card layout.
+ * One story as a hero: the featured one, or with {@code story="page"} the story of the page the list
+ * sits on. The featured story links to its page and, when it is about a match, to the match. A page's
+ * own story has no link, because it would point at the page being read. The list's card layout
+ * decides how it looks.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(HeroStoryCardListDataSource.class);
+
+  /** Its first name; framework 0.2.12 has it as {@code hero}. */
+  private static final String LOOK = "story-hero";
 
   @OSGiService
   @Optional
@@ -35,13 +39,22 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
     if (storyService == null) {
       return cards;
     }
-    final Map<String, String> s = storyService.getFeaturedStoryCard(contextPath());
+    final boolean ownStory =
+        "page".equals(getResource().getValueMap().get("story", String.class));
+    final Map<String, String> s = ownStory
+        ? storyService.getStoryCard(currentStory(), contextPath())
+        : storyService.getFeaturedStoryCard(contextPath());
     if (s.isEmpty()) {
       return cards;
     }
     try {
-      cards.add(new SyntheticHeroStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
-          s.get("href"), s.get("category"), s.get("byline"), this, "hero", "story-hero"));
+      final SyntheticStoryCard card = new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
+          ownStory ? "" : s.get("href"), s.get("category"), s.get("byline"), this, "card",
+          LOOK).withSecondButton("Full match stats", s.get("matchHref"));
+      if (LeagueCardElements.isShownIn(card, this, LOOK) && offeredVariations().hasLayout(card, LOOK)) {
+        card.withButton("Read the full story →");
+      }
+      cards.add(card);
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe

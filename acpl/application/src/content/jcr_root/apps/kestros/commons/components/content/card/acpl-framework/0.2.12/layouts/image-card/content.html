@@ -1,0 +1,15 @@
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
+<sly data-sly-list.child="${resource.children}"><sly data-sly-test.byline="${byline || child.name == 'detailElement'}"/></sly>
+<div class="card story-card h-100 border-0 shadow-sm ${card.inlineVariations}">
+    <a data-sly-test="${card.imageElement}" data-sly-unwrap="${!href}" href="${href}"><img src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}" class="img-fluid card-img-top"/></a>
+    <div class="card-body d-flex flex-column">
+        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'labelElement'}" class="section-heading mb-2 card-text-part"><sly data-sly-resource="${child}"/></div></sly>
+        <h5 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="card-title fw-bold ${card.description ? 'mb-1' : 'mb-auto'}">${card.titleElement.headingText}</h5>
+        <p data-sly-test="${card.description}" class="card-text text-muted small mb-auto">${card.description}</p>
+        <div data-sly-test="${byline || card.primaryButton}" class="mt-2 pt-2 border-top small text-muted d-flex justify-content-between align-items-center gap-2">
+            <div class="mb-0 card-text-part"><sly data-sly-list.child="${resource.children}"><sly data-sly-test="${child.name == 'detailElement'}" data-sly-resource="${child}"/></sly></div>
+            <a data-sly-test="${card.primaryButton}" class="btn btn-sm btn-outline-primary flex-shrink-0" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
+        </div>
+    </div>
+</div>
