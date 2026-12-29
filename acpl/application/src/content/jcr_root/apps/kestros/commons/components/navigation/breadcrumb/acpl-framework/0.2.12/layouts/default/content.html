@@ -1,0 +1,2 @@
+<sly data-sly-use.crumb="${'io.kestros.cms.components.basic.core.navigation.breadcrumbs.BreadCrumbDataSourceComponent'}"/>
+<li class="${crumb.lastItem ? 'is-active' : ''} ${crumb.inlineVariations}"><a href="${crumb.href}" data-sly-attribute.aria-current="${crumb.lastItem ? 'page' : ''}">${crumb.text}</a></li>

@@ -1,0 +1,9 @@
+<!--/* Bulma 1.0.0's own view names a class that does not exist. Nothing is printed without a step. */-->
+<sly data-sly-use.breadcrumbs="${'io.kestros.cms.components.basic.core.navigation.breadcrumbs.BreadCrumbsDataSourceComponent'}"/>
+<nav data-sly-test="${breadcrumbs.links}" class="breadcrumb ${breadcrumbs.inlineVariations}" aria-label="breadcrumbs">
+    <ul>
+        <sly data-sly-list.crumb="${breadcrumbs.links}">
+            <sly data-sly-resource="${crumb}"/>
+        </sly>
+    </ul>
+</nav>

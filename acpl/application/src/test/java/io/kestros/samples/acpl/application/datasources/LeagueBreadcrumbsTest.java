@@ -16,10 +16,13 @@ import io.kestros.samples.acpl.api.services.PlayerService;
 import io.kestros.samples.acpl.api.services.TeamService;
 import java.io.File;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 import java.util.stream.Collectors;
+import io.kestros.samples.acpl.application.htl.HtlScript;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
 import org.junit.Rule;
 import org.junit.Test;
@@ -83,6 +86,36 @@ public class LeagueBreadcrumbsTest {
     }
     final String pom = Files.readString(new File("pom.xml").toPath());
     assertTrue(pom.contains(SOURCES + ";overwrite:=true;path:=" + SOURCES));
+  }
+
+  /** Framework 0.2.12 has views of its own: Bulma 1.0.0's cannot be shown. */
+  @Test
+  public void testTheViewsPrintTheTrail() throws Exception {
+    final String html = print(trail("player"));
+    assertTrue(html, html.startsWith("<nav class=\"breadcrumb is-small\" aria-label=\"breadcrumbs\">"));
+    assertTrue(html, html.contains("<li class=\" \"><a href=\"" + SITE + ".html\">Home</a></li>"));
+    assertTrue(html, html.contains("<li class=\"is-active \"><a href=\"" + SITE
+        + "/players/a-reid.html\" aria-current=\"page\">A. Reid</a></li>"));
+    assertEquals(4, html.split("<li ", -1).length - 1);
+  }
+
+  @Test
+  public void testTheViewPrintsNothingWithoutATrail() {
+    assertEquals("", print(List.of()));
+  }
+
+  private static String print(final List<KestrosBreadCrumb> trail) {
+    return view("breadcrumbs", Map.of("links", trail, "inlineVariations", "is-small"),
+        step -> view("breadcrumb", Map.of("text", ((KestrosBreadCrumb) step).getText(), "href",
+            ((KestrosBreadCrumb) step).getHref(), "lastItem",
+            ((KestrosBreadCrumb) step).isLastItem(), "inlineVariations", ""), null)).trim();
+  }
+
+  private static String view(final String component, final Object model,
+      final Function<Object, String> steps) {
+    return new HtlScript(Path.of("src/content/jcr_root/apps/kestros/commons/components/navigation",
+        component, "acpl-framework/0.2.12/layouts/default/content.html"), name -> model, steps)
+        .render(Map.of());
   }
 
   private static List<String> steps(final List<KestrosBreadCrumb> trail) {
