@@ -116,8 +116,10 @@ public class MatchCardLayoutTest {
   @Test
   public void testAGoalWithNoAssistAndACardWithNoLink() throws Exception {
     final BaseSlingModelDataSource source = list("bare", null);
-    assertEquals("23'", new SyntheticGoalCard("23", "A. Reid", "", "harborside", "", "/s", "home",
-        source, "card", "c1").getDescription());
+    for (final String assist : new String[] {"", null}) {
+      assertEquals("23'", new SyntheticGoalCard("23", "A. Reid", "", "harborside", assist, "/s",
+          "home", source, "card", "c1").getDescription());
+    }
     final KestrosCard preview = new SyntheticMatchPreviewCard(
         Collections.singletonMap("venue", "Harbor Park"), source, "card", "c2");
     assertNull(preview.getButtonGroupElement());

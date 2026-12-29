@@ -7,6 +7,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.endsWith;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -134,6 +135,35 @@ public class MatchTableLookTest {
     final String html = new TableMarkup(BULMA).print("no-headings", table, "");
     assertFalse(html, html.contains("/crests/.svg"));
     assertTrue(html, html.contains("/crests/albion.svg"));
+  }
+
+  /** The results page has a table for each matchweek: the season's results are worked out once. */
+  @Test
+  public void testTheTablesOfOnePageReadTheResultsOnce() throws Exception {
+    final ScheduleService service = mock(ScheduleService.class);
+    when(service.getResultsByMatchweek(anyString())).thenReturn(
+        List.of(Map.of("matchweek", "Matchweek 1", "matches", List.of(match())),
+            Map.of("matchweek", "Matchweek 2", "matches", List.of(match(), match()))));
+    when(service.getFixturesByMatchweek(anyString())).thenReturn(List.of());
+    final Map<String, String> settings = new HashMap<>(Map.of("rowDetail", "full"));
+    final int[] rows = new int[3];
+    for (int week = 1; week <= 2; week++) {
+      settings.put("matchweek", "" + week);
+      rows[week] = onPage(service, settings).getRowElements().size();
+    }
+    assertEquals(1, rows[1]);
+    assertEquals(2, rows[2]);
+    verify(service, times(1)).getResultsByMatchweek(anyString());
+    settings.put("mode", "fixtures");
+    assertEquals(0, onPage(service, settings).getRowElements().size());
+  }
+
+  private KestrosTable onPage(final ScheduleService service, final Map<String, String> settings)
+      throws Exception {
+    final MatchTableDataSource table = FrameworkSite.prepare(context, new MatchTableDataSource(),
+        "scheduleService", service, BULMA, new HashMap<>(settings));
+    doReturn(context.request()).when(table).getRequest();
+    return table;
   }
 
   /** Screen readers still hear what the columns are, and the row looks stay a table for them. */

@@ -165,23 +165,42 @@ public class MatchTableDataSource extends AbstractLeagueTableDataSource {
     return rows;
   }
 
+  /**
+   * The season's fixtures or results by matchweek. A page can hold a table for each matchweek, so
+   * they are worked out once and kept on the request for the page's other tables. The rows name
+   * their links from the site's root, which every component of one page shares.
+   */
+  @SuppressWarnings("unchecked")
+  @Nonnull
+  private List<Map<String, Object>> weeks(final boolean fixtures, @Nonnull final String path) {
+    final SlingHttpServletRequest request = getRequest();
+    final String name =
+        MatchTableDataSource.class.getName() + (fixtures ? ".fixtures" : ".results");
+    final Object kept = request == null ? null : request.getAttribute(name);
+    if (kept != null) {
+      return (List<Map<String, Object>>) kept;
+    }
+    final List<Map<String, Object>> weeks = fixtures ? scheduleService.getFixturesByMatchweek(path)
+        : scheduleService.getResultsByMatchweek(path);
+    if (request != null) {
+      request.setAttribute(name, weeks);
+    }
+    return weeks;
+  }
+
   @Nonnull
   private List<Map<String, String>> matches(final boolean fixtures, final boolean full) {
     final int limit = getResource().getValueMap().get("limit", 0);
     final String matchweek = getResource().getValueMap().get("matchweek", "");
     final String path = getResource().getPath();
     if (isOneClubOnly()) {
-      return clubMatches(fixtures ? scheduleService.getFixturesByMatchweek(path)
-              : scheduleService.getResultsByMatchweek(path),
-          getClub(), limit);
+      return clubMatches(weeks(fixtures, path), getClub(), limit);
     }
     if (!full && matchweek.isBlank()) {
       return fixtures ? scheduleService.getUpcomingFixtureRows(path, limit)
           : scheduleService.getRecentResultRows(path, limit);
     }
-    final List<Map<String, String>> matches = matchesOf(
-        fixtures ? scheduleService.getFixturesByMatchweek(path)
-            : scheduleService.getResultsByMatchweek(path), matchweek);
+    final List<Map<String, String>> matches = matchesOf(weeks(fixtures, path), matchweek);
     return limit > 0 && limit < matches.size() ? matches.subList(0, limit) : matches;
   }
 
