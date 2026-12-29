@@ -55,12 +55,12 @@ final class LeagueCardElements {
   }
 
   /**
-   * Whether a card is shown in the look of its own: picked on the list, or because none was.
+   * Whether a card's text is that of its own look: that look is picked on the list, or none is.
    *
    * @param card the card
    * @param dataSource data source the card was built by
    * @param look first name of the card's own layout; a framework version may have it under a later one
-   * @return True when it is the one the card is shown in.
+   * @return True when the card says what its own look shows.
    */
   static boolean isShownIn(@Nonnull final BaseSyntheticResource card,
       @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String look) {
