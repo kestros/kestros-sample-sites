@@ -274,6 +274,8 @@ body > .container { flex-grow: 0; }
   --bulma-link-h: 173deg;
   --bulma-link-s: 65%;
   --bulma-link-l: 26%;
+  /* labels, dates and small print: Bulma's 48% is under AA on the #eef0f3 field */
+  --bulma-text-weak-l: 42%;
   --acpl-navy: hsl(213deg, 55%, 22%);
   --acpl-navy-deep: hsl(213deg, 58%, 15%);
   --acpl-sea: hsl(173deg, 65%, 26%);
@@ -324,6 +326,8 @@ body > .container { flex-grow: 0; }
    pages' header sections join via .acpl-page-head. All band text is white or 80% white (≥8:1 on this navy). */
 .bg-primary { color: #fff; }
 .bg-primary a { color: #fff; }
+/* The heading rule further down is navy, so a band has to say it for its title. */
+.bg-primary h1, .bg-primary h2, .bg-primary h3 { color: #fff; }
 .bg-primary .text-white-50, .bg-primary a.text-white-50 { color: rgba(255,255,255,.8) !important; }
 .acpl-page-head {
   background: var(--acpl-navy);
@@ -940,7 +944,7 @@ html { overflow-x: hidden; }
 .standings-widget tbody td:nth-child(2) { font-weight: 700; }
 .standings-widget tbody td:last-child { font-weight: 800; font-size: 1.02rem; }
 .standings-widget tbody td:first-child {
-  color: #7a828c;
+  color: #5b6370;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
