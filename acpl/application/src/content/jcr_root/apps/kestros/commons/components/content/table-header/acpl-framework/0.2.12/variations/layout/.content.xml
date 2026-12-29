@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Layout"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <text-center jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Centre text"
+             jcr:description="Centres the text."
+             inline="true"/>
+    <is-numeric jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Figures"
+             jcr:description="Lines the figures up on the right."
+             inline="true"/>
+</jcr:root>

@@ -72,13 +72,13 @@ public class SquadTableDataSource extends BaseContainerSlingModelDataSource
         : teamService.getSquadRows(getClub(), getResource().getPath())) {
       try {
         final List<KestrosTableCell> cells = Arrays.asList(
-            cell(p.get("num"), i, 0).asBoldNumber(),
+            cell(p.get("num"), i, 0).marked("league-number"),
             LeagueTableCells.image(p.get("portrait"), p.get("name"), p.get("href"), this,
-                "c-" + i + "-1").withLook(LeagueLook.SQUAD),
+                "c-" + i + "-1").marked("league-portrait"),
             LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-2")
-                .withLook(LeagueLook.SQUAD),
+                .marked("league-player"),
             LeagueTableCells.text(p.get("pos"), this, "c-" + i + "-3")
-                .withLook(LeagueLook.SQUAD),
+                .marked("league-position"),
             cell(p.get("age"), i, 4).asNumeric(),
             cell(p.get("apps"), i, 5).asNumeric(),
             cell(p.get("goals"), i, 6).asNumeric(),
