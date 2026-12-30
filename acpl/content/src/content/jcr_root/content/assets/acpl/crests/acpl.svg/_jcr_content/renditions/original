@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" role="img" aria-label="Atlantic Coast Premier League">
+  <path d="M20 20 L180 20 L180 130 Q180 200 100 230 Q20 200 20 130 Z" fill="#0B1E3F"/>
+  <path d="M30 30 L170 30 L170 130 Q170 195 100 220 Q30 195 30 130 Z" fill="none" stroke="#C8102E" stroke-width="3"/>
+  <text x="100" y="115" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#FFFFFF" letter-spacing="2">ACPL</text>
+  <line x1="40" y1="138" x2="160" y2="138" stroke="#C8102E" stroke-width="2"/>
+  <text x="100" y="160" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="2">ATLANTIC COAST</text>
+  <text x="100" y="175" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" letter-spacing="2">PREMIER LEAGUE</text>
+  <text x="100" y="200" text-anchor="middle" font-family="Helvetica, sans-serif" font-size="10" font-weight="600" fill="#C8102E" letter-spacing="3">EST. 1994</text>
+</svg>

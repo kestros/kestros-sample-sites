@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Next-fixture card for a team-detail page. Thin adapter over {@link TeamService#getNextFixtureCard};
- * one {@link SyntheticFixtureCard} rendered by the {@code next-fixture} card layout.
+ * one {@link SyntheticFixtureCard} rendered by whichever card layout the author picks.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class NextFixtureCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -40,7 +40,7 @@ public class NextFixtureCardListDataSource extends AbstractLeagueCardListDataSou
     }
     try {
       cards.add(new SyntheticFixtureCard(fixture.get("oppSlug"), fixture.get("oppName"),
-          fixture.get("meta"), fixture.get("base"), fixture.get("href"), this, "nextFixture",
+          fixture.get("meta"), fixture.get("base"), fixture.get("href"), this, "card",
           "next-fixture"));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);

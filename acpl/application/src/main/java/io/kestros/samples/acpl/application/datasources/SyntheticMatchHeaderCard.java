@@ -35,9 +35,34 @@ public class SyntheticMatchHeaderCard extends AbstractLeagueCard {
     this.base = base;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
+  protected String getOwnLayout() {
     return "match-header";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return homeName + " " + score + " " + awayName;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return meta;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return reportHref;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "Match report";
   }
 
   public String getHomeSlug() {

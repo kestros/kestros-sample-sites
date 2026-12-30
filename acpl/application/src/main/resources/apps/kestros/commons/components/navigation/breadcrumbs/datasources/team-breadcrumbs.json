@@ -1,0 +1,7 @@
+{
+  "jcr:primaryType": "nt:unstructured",
+  "jcr:title": "ACPL Team Breadcrumbs",
+  "group": "ACPL",
+  "classPath": "io.kestros.samples.acpl.application.datasources.LeagueBreadcrumbsDataSource",
+  "mode": "team"
+}

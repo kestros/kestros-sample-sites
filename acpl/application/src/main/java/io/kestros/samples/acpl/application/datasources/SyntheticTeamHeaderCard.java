@@ -1,15 +1,21 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.apache.commons.lang3.StringUtils;
 
 /**
- * Header card for a team-detail page. Serializes crest slug, club name, standings-position line and
- * stadium/manager/founded line into the value map for the {@code team-header} card layout.
+ * Header card for a team-detail page: the crest is its image, the club its title, the line on its
+ * place, ground, manager and founding year its description. In the club's own look,
+ * {@code team-header}, the buttons go to its results and fixtures; in any other it has none.
  */
 public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
+
+  /** Its first name; framework 0.3.0 has it as {@code banner-header}. */
+  private static final String OWN_LOOK = "team-header";
 
   private final String slug;
   private final String name;
@@ -30,9 +36,42 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
     this.base = base;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return "team-header";
+  protected String getOwnLayout() {
+    return OWN_LOOK;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return name;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return LeagueCardElements.line(place, meta);
+  }
+
+  @Nullable
+  @Override
+  public KestrosButtonGroup getButtonGroupElement() {
+    return StringUtils.isBlank(slug) ? null
+        : LeagueCardElements.buttonGroup("All results →", base + "/results.html?club=" + slug,
+            "Fixtures →", base + "/schedule.html?club=" + slug, getCardDataSource());
+  }
+
+  @Nullable
+  @Override
+  protected String getCardImageAlt() {
+    return name + " crest";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardImageSrc() {
+    return crestOf(slug);
   }
 
   public String getSlug() {

@@ -1,0 +1,7 @@
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<div class="logo-card ${card.inlineVariations}">
+    <a data-sly-unwrap="${!card.linkHref}" href="${card.linkHref}">
+        <img data-sly-test="${card.imageElement}" src="${card.imageElement.imagePath}" alt="" class="logo-card-img"/>
+        <span data-sly-test="${card.titleElement}" class="logo-card-title">${card.titleElement.headingText}</span>
+    </a>
+</div>
