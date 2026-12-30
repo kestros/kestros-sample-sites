@@ -13,14 +13,16 @@
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            <page-header jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <breadcrumbs jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/navigation/breadcrumbs"/>
-                <heading headingText="Clubs" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <intro text="All twelve Atlantic Coast Premier League clubs, in table order" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
-            </page-header>
-            <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <clubs kes:datasource="clubs" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
-            </content>
+            <section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
+                <page-header jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <breadcrumbs jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/navigation/breadcrumbs"/>
+                    <heading headingText="Clubs" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                    <intro text="All twelve Atlantic Coast Premier League clubs, in table order" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                </page-header>
+                <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <clubs kes:datasource="clubs" imageVariations="[is-128x128]" headingType="h2" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                </content>
+            </section>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
     </jcr:content>

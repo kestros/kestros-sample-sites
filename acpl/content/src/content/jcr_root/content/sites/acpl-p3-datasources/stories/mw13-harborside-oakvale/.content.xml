@@ -16,7 +16,7 @@
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
             <hero-area variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <hero kes:datasource="hero-story" story="page" layout="one-column" cardLayout="horizontal" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                <hero kes:datasource="hero-story" story="page" layout="one-column" cardLayout="horizontal" headingType="h1" buttonVariations="[btn-outline-primary,btn-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
             </hero-area>
             <content variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <text text="&lt;p&gt;Harborside United claimed a 5-0 win over Oakvale Wanderers in front of 22,729 at Harborside Coliseum, a result that keeps the Matchweek 13 talking points coming.&lt;/p&gt;&lt;p&gt;The goals came from Theo Bramble (13&#39;), Iván Ramos (19&#39;), Marco Russo (41&#39;), Eli Whitfield (83&#39;) and Felipe Adekunle (89&#39;).&lt;/p&gt;&lt;p&gt;The hosts saw 55% of the ball, registering 15 shots to the visitors&#39; 5, and referee L. Caruso kept the game flowing (6°C, overcast).&lt;/p&gt;&lt;p&gt;Harborside United will feel the scoreline was a fair reflection of the contest, while Oakvale Wanderers head home knowing the margins at this level remain unforgiving.&lt;/p&gt;&lt;p&gt;Attention now turns to the next round of fixtures, with both camps expected to rotate as the schedule tightens.&lt;/p&gt;" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/richtext"/>
@@ -28,7 +28,7 @@
             </content>
             <related variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <heading headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <stories kes:datasource="related-stories" limit="3" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                <stories kes:datasource="related-stories" limit="3" headingType="h3" buttonVariations="[btn-outline-primary,btn-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
             </related>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>

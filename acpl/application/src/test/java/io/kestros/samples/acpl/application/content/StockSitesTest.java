@@ -25,7 +25,11 @@ public class StockSitesTest {
 
   /** What a framework change may change, and the title and description that name the framework. */
   private static final List<String> MAY_DIFFER = Arrays.asList("layout", "cardLayout",
-      "variations", "kes:theme", "jcr:title", "metaTitle", "jcr:description");
+      "variations", "buttonVariations", "imageVariations", "kes:theme", "jcr:title", "metaTitle",
+      "jcr:description");
+
+  /** Gives a Bulma page its side padding, which Bootstrap's container has of its own. */
+  private static final String SECTION = "/libs/kestros/commons/components/structure/section";
 
   @Test
   public void testBothSitesHaveTheSameContentAndDataSources() {
@@ -46,6 +50,9 @@ public class StockSitesTest {
   private static List<String> content(final Path page, final String site) {
     final List<String> content = new ArrayList<>();
     for (final Element node : SamplePages.nodes(page)) {
+      if (SECTION.equals(node.getAttribute("sling:resourceType"))) {
+        continue;
+      }
       final TreeMap<String, String> properties = new TreeMap<>();
       for (int i = 0; i < node.getAttributes().getLength(); i++) {
         final Attr property = (Attr) node.getAttributes().item(i);

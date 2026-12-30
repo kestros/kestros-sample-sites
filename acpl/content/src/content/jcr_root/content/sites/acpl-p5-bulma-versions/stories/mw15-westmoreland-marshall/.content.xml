@@ -15,21 +15,23 @@
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            <hero-area jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <hero kes:datasource="hero-story" story="page" layout="one-column" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
-            </hero-area>
-            <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <text text="&lt;p&gt;Westmoreland Athletic claimed a 4-1 win over Marshall Town in front of 9,781 at Founders Field, a result that keeps the Matchweek 15 talking points coming.&lt;/p&gt;&lt;p&gt;The goals came from Theo Park (17&#39;), Marco Rahman (27&#39;), Hugh Osei (36&#39;), Hakim Ndiaye (37&#39;) and Patrice Reid (50&#39;).&lt;/p&gt;&lt;p&gt;The hosts saw 64% of the ball, registering 11 shots to the visitors&#39; 15, and referee M. Fenton kept the game flowing (9°C, light rain).&lt;/p&gt;&lt;p&gt;Westmoreland Athletic will feel the scoreline was a fair reflection of the contest, while Marshall Town head home knowing the margins at this level remain unforgiving.&lt;/p&gt;&lt;p&gt;Attention now turns to the next round of fixtures, with both camps expected to rotate as the schedule tightens.&lt;/p&gt;" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/richtext"/>
-                <tag-1 text="Match Report" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
-                <tag-2 text="Westmoreland Athletic" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
-                <tag-3 text="Marshall Town" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
-                <tag-4 text="Matchweek 15" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
-                <match href="/content/sites/acpl-p5-bulma-versions/matches/1352.html" text="Match centre →" variations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
-            </content>
-            <related jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <heading headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <stories kes:datasource="related-stories" limit="3" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
-            </related>
+            <section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
+                <hero-area jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <hero kes:datasource="hero-story" story="page" layout="one-column" headingType="h1" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                </hero-area>
+                <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <text text="&lt;p&gt;Westmoreland Athletic claimed a 4-1 win over Marshall Town in front of 9,781 at Founders Field, a result that keeps the Matchweek 15 talking points coming.&lt;/p&gt;&lt;p&gt;The goals came from Theo Park (17&#39;), Marco Rahman (27&#39;), Hugh Osei (36&#39;), Hakim Ndiaye (37&#39;) and Patrice Reid (50&#39;).&lt;/p&gt;&lt;p&gt;The hosts saw 64% of the ball, registering 11 shots to the visitors&#39; 15, and referee M. Fenton kept the game flowing (9°C, light rain).&lt;/p&gt;&lt;p&gt;Westmoreland Athletic will feel the scoreline was a fair reflection of the contest, while Marshall Town head home knowing the margins at this level remain unforgiving.&lt;/p&gt;&lt;p&gt;Attention now turns to the next round of fixtures, with both camps expected to rotate as the schedule tightens.&lt;/p&gt;" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/richtext"/>
+                    <tag-1 text="Match Report" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                    <tag-2 text="Westmoreland Athletic" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                    <tag-3 text="Marshall Town" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                    <tag-4 text="Matchweek 15" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
+                    <match href="/content/sites/acpl-p5-bulma-versions/matches/1352.html" text="Match centre →" variations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
+                </content>
+                <related jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <heading headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                    <stories kes:datasource="related-stories" limit="3" headingType="h3" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                </related>
+            </section>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
     </jcr:content>

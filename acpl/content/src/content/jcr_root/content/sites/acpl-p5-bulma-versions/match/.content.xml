@@ -13,25 +13,27 @@
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main kes:allowedComponents="[*,*acpl/components/match-header*]" jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            <match-header-area kes:allowedComponents="[!group:Navigation Components,*,*acpl/components/match-header*]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <match-header headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-header"/>
-            </match-header-area>
-            <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <grid layout="50-50" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
-                    <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <goals-heading headingText="Goals" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <goals kes:datasource="match-goals" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
-                    </column-1>
-                    <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <bookings-heading headingText="Bookings" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <table kes:datasource="match-bookings" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
-                        <heading headingText="Match Info" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <table-2 kes:datasource="match-info" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
-                    </column-2>
-                </grid>
-                <heading headingText="Match Statistics" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <table kes:datasource="match-stats" variations="[is-striped]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
-            </content>
+            <section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
+                <match-header-area kes:allowedComponents="[!group:Navigation Components,*,*acpl/components/match-header*]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <match-header headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/apps/kestros/samples/acpl/components/match-header"/>
+                </match-header-area>
+                <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
+                    <grid layout="50-50" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
+                        <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+                            <goals-heading headingText="Goals" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                            <goals kes:datasource="match-goals" imageVariations="[is-24x24]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                        </column-1>
+                        <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
+                            <bookings-heading headingText="Bookings" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                            <table kes:datasource="match-bookings" imageVariations="[is-24x24]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <heading headingText="Match Info" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                            <table-2 kes:datasource="match-info" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                        </column-2>
+                    </grid>
+                    <heading headingText="Match Statistics" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                    <table kes:datasource="match-stats" variations="[is-striped]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                </content>
+            </section>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
     </jcr:content>

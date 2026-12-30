@@ -13,6 +13,8 @@ SITES = Path(__file__).resolve().parents[1] / "src/content/jcr_root/content/site
 FROM = SITES / "acpl-p3-datasources"
 TO = SITES / "acpl-p5-bulma-versions"
 
+SECTION = "/libs/kestros/commons/components/structure/section"
+
 TEXTS = [
     ("acpl-p3-datasources", "acpl-p5-bulma-versions"),
     ("ACPL — P3 Bootstrap + datasources", "ACPL — P5 Bulma version walk"),
@@ -33,6 +35,18 @@ VARIATIONS = {
     "navbar-dark": None, "bg-dark": "is-dark",
 }
 
+# Bulma stretches a picture to the width of its cell or card, so each list that holds crests or
+# portraits names one of the library's own picture sizes.
+CREST = "is-24x24"
+PORTRAIT = "is-32x32"
+HEADER = "is-128x128"
+IMAGES = {
+    "fixtures": CREST, "results": CREST, "standings": CREST, "match-meetings": CREST,
+    "match-goals": CREST, "match-bookings": CREST, "player-last5": CREST, "player-career": CREST,
+    "squad": PORTRAIT, "league-leaders": PORTRAIT,
+    "clubs": HEADER, "team-header": HEADER, "player-header": HEADER, "match-players": HEADER,
+}
+
 
 def layout(match):
     name = LAYOUTS[match.group(2)]
@@ -40,16 +54,31 @@ def layout(match):
 
 
 def variations(match):
-    names = [VARIATIONS[name] for name in match.group(1).split(",")]
+    names = [VARIATIONS[name] for name in match.group(2).split(",")]
     names = [name for name in names if name]
-    return f' variations="[{",".join(names)}]"' if names else ""
+    return f' {match.group(1)}="[{",".join(names)}]"' if names else ""
+
+
+def images(match):
+    size = IMAGES.get(match.group(2))
+    return f'{match.group(1)} imageVariations="[{size}]"' if size else match.group(1)
+
+
+def section(match):
+    """Bulma's container has no side padding of its own: its section gives a page that."""
+    inner = re.sub(r"(?m)^(?=[^\n])", "    ", match.group(3).strip("\n"))
+    return (f"{match.group(1)}\n            <section jcr:primaryType=\"nt:unstructured\""
+            f' sling:resourceType="{SECTION}">\n{inner.rstrip()}\n            </section>\n        '
+            f"</{match.group(2)}>")
 
 
 def convert(xml):
     for before, after in TEXTS:
         xml = xml.replace(before, after)
     xml = re.sub(r'\s+(layout|cardLayout)="([^"]*)"', layout, xml)
-    return re.sub(r'\s+variations="\[([^"]*)]"', variations, xml)
+    xml = re.sub(r'\s+(variations|buttonVariations)="\[([^"]*)]"', variations, xml)
+    xml = re.sub(r'(kes:datasource="([^"]*)")', images, xml)
+    return re.sub(r"(<(main|footer) [^>]*[^/]>)(.*?)</\2>", section, xml, flags=re.DOTALL)
 
 
 def main():
