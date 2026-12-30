@@ -1,5 +1,5 @@
 <sly data-sly-use.header="${'io.kestros.samples.acpl.application.components.MatchHeaderComponent'}"/>
-<div class="${header.inlineVariations}" style="padding: 1.5rem 0; text-align: center;">
+<div class="${header.inlineVariations}" style="padding: 1.5rem 0; text-align: center; overflow-wrap: break-word;">
     <h1 data-sly-test="${header.titleElement}" data-sly-element="${header.titleElement.headingType}" style="margin-bottom: 1rem;">${header.titleElement.headingText}</h1>
     <div data-sly-test="${header.homeClub || header.awayClub}" style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
         <div data-sly-test.club="${header.homeClub}" style="flex: 1 1 0; min-width: 0;">
@@ -8,7 +8,7 @@
             <div data-sly-test="${club.record}">${club.record}</div>
             <div data-sly-test="${club.place}">${club.place} in the table</div>
         </div>
-        <div style="flex: 0 1 auto;">
+        <div style="flex: 1 1 0; min-width: 0;">
             <div data-sly-test="${header.label}">${header.label}</div>
             <strong data-sly-test="${header.homeScore}" style="display: block; font-size: 2rem; line-height: 1.2; white-space: nowrap;">${header.homeScore} – ${header.awayScore}</strong>
             <strong data-sly-test="${header.kickoff}" style="display: block; font-size: 2rem; line-height: 1.2;">${header.kickoff}</strong>
