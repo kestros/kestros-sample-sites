@@ -1,10 +1,26 @@
 <sly data-sly-use.header="${'io.kestros.samples.acpl.application.components.MatchHeaderComponent'}"/>
-<div class="${header.inlineVariations}">
-    <h1 data-sly-test="${header.titleElement}" data-sly-element="${header.titleElement.headingType}">${header.titleElement.headingText}</h1>
-    <p data-sly-test="${header.label}">${header.label}</p>
-    <p data-sly-test.club="${header.homeClub}"><a data-sly-unwrap="${!club.page}" href="${club.page}">${club.name}</a> ${club.record}</p>
-    <p data-sly-test="${header.homeScore}">${header.homeScore} – ${header.awayScore}</p>
-    <p data-sly-test="${header.kickoff}">${header.kickoff}</p>
-    <p data-sly-test.club="${header.awayClub}"><a data-sly-unwrap="${!club.page}" href="${club.page}">${club.name}</a> ${club.record}</p>
-    <p data-sly-repeat.line="${header.details}">${line}</p>
+<div class="${header.inlineVariations}" style="padding: 1.5rem 0; text-align: center;">
+    <h1 data-sly-test="${header.titleElement}" data-sly-element="${header.titleElement.headingType}" style="margin-bottom: 1rem;">${header.titleElement.headingText}</h1>
+    <div data-sly-test="${header.homeClub || header.awayClub}" style="display: flex; align-items: center; justify-content: center; gap: 1rem;">
+        <div data-sly-test.club="${header.homeClub}" style="flex: 1 1 0; min-width: 0;">
+            <img data-sly-test="${club.crest}" src="${club.crest}" alt="" style="display: block; height: 5rem; width: auto; margin: 0 auto .5rem;"/>
+            <strong><a data-sly-unwrap="${!club.page}" href="${club.page}">${club.name}</a></strong>
+            <div data-sly-test="${club.record}">${club.record}</div>
+            <div data-sly-test="${club.place}">${club.place} in the table</div>
+        </div>
+        <div style="flex: 0 1 auto;">
+            <div data-sly-test="${header.label}">${header.label}</div>
+            <strong data-sly-test="${header.homeScore}" style="display: block; font-size: 2rem; line-height: 1.2; white-space: nowrap;">${header.homeScore} – ${header.awayScore}</strong>
+            <strong data-sly-test="${header.kickoff}" style="display: block; font-size: 2rem; line-height: 1.2;">${header.kickoff}</strong>
+        </div>
+        <div data-sly-test.club="${header.awayClub}" style="flex: 1 1 0; min-width: 0;">
+            <img data-sly-test="${club.crest}" src="${club.crest}" alt="" style="display: block; height: 5rem; width: auto; margin: 0 auto .5rem;"/>
+            <strong><a data-sly-unwrap="${!club.page}" href="${club.page}">${club.name}</a></strong>
+            <div data-sly-test="${club.record}">${club.record}</div>
+            <div data-sly-test="${club.place}">${club.place} in the table</div>
+        </div>
+    </div>
+    <p data-sly-test="${header.description}" style="margin: 1rem 0 0;">${header.description}</p>
+    <p data-sly-test="${header.referee}" style="margin: 0;">Referee: ${header.referee}</p>
+    <p data-sly-test="${header.primaryButton}" style="margin: 1rem 0 0;"><a href="${header.primaryButton.href}">${header.primaryButton.text}</a></p>
 </div>
