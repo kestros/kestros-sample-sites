@@ -24,7 +24,6 @@
 .headline-card-body { padding-top: 1.25rem; }
 .headline-card-title { margin: .3rem 0 0; font-size: clamp(1.5rem, 9cqi, 4rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.02; }
 .headline-card-text { margin: .9rem 0 0; max-width: 38em; font-family: var(--look-heading); font-size: 1.3125rem; line-height: 1.45; color: #2b374c; }
-.headline-card .card-byline { margin-top: .75rem; font-size: .9375rem; color: var(--look-text); }
 .versus-compact { padding-bottom: 1.25rem; }
 .image-card .card-title { font-weight: 600 !important; letter-spacing: -.01em; }
 .row-card-text { color: var(--look-text); }

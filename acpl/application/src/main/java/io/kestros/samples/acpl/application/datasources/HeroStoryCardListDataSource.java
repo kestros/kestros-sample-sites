@@ -25,7 +25,7 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
 
   private static final Logger LOG = LoggerFactory.getLogger(HeroStoryCardListDataSource.class);
 
-  /** Its first name; framework 0.2.12 has it as {@code hero}. */
+  /** Its first name; framework 0.3.0 has it as {@code hero}. */
   private static final String LOOK = "story-hero";
 
   @OSGiService
@@ -51,7 +51,7 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
       final SyntheticStoryCard card = new SyntheticStoryCard(s.get("headline"), s.get("excerpt"),
           storyImage(s.get("image")),
           ownStory ? "" : s.get("href"), s.get("category"), s.get("byline"), this, "card",
-          LOOK).withSecondButton("Full match stats", s.get("matchHref"));
+          LOOK).withSecondButton("Full match stats", s.get("matchHref")).withOwnLayout(LOOK);
       if (LeagueCardElements.isShownIn(card, this, LOOK) && offeredVariations().hasLayout(card, LOOK)) {
         card.withButton("Read the full story →");
       }

@@ -1,4 +1,4 @@
-/* ACPL Framework 0.1.4: the Bootstrap Classic design on top of Bootstrap.
+/* ACPL Framework 0.3.0: the Bootstrap Classic design on top of Bootstrap.
  * Class names say what a part looks like, not which data it holds, so a view works with any data
  * source of its component. */
 
@@ -93,9 +93,6 @@
 .panel-header p,
 .panel-footer p,
 .section-heading p,
-.hero-category p,
-.hero-byline p,
-.card-byline p,
 .table td p,
 .table th p { margin-bottom: 0; }
 
@@ -376,14 +373,6 @@
   opacity: .45;
 }
 .hero-overlay { position: relative; z-index: 2; width: 100%; padding: 3rem 0 2.5rem; }
-.hero-category {
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--acpl-gold);
-  margin-bottom: .5rem;
-}
 .hero-headline {
   font-size: clamp(2rem, 5vw, 3.4rem);
   font-weight: 900;
@@ -391,18 +380,13 @@
   color: #fff;
   text-shadow: 0 2px 8px rgba(0,0,0,.5);
 }
-.hero-byline { font-size: .82rem; color: rgba(255,255,255,.6); margin-top: .75rem; }
 .hero-dek { font-size: 1.1rem; color: rgba(255,255,255,.85); margin-top: .6rem; max-width: 640px; }
 
 /* ---- card: banner ---- */
 .banner-header { background: var(--acpl-navy); color: #fff; padding: 2rem 0; }
 .banner-header-img { width: 96px; height: 96px; flex: none; object-fit: contain; }
 .banner-header-title { font-size: 2rem; font-weight: 900; color: #fff; }
-.banner-header-line,
 .banner-header-text { font-size: .85rem; color: rgba(255,255,255,.65); }
-.banner-header-line p { display: inline; margin: 0; }
-.banner-header-line strong { color: #ffc107; }
-.banner-header-line p + strong::before { content: "\2014\00a0"; color: rgba(255,255,255,.65); font-weight: 400; }
 
 /* ---- card list: small cards share the full row ---- */
 @media (min-width: 992px) { .fill-row > .col { flex: 1 0 auto; } }
@@ -414,17 +398,14 @@
 /* ---- card: profile ---- */
 .profile-header-img { width: 100%; max-width: 320px; }
 .profile-header-title { font-weight: 900; }
-.profile-header-badges p { margin: 0; }
 
 /* ---- card: image on top, featured ---- */
 .image-card { transition: box-shadow .2s; }
 .image-card:hover { box-shadow: 0 4px 16px rgba(11,30,63,.12) !important; }
 .image-card .card-img-top { height: 180px; object-fit: cover; }
-.image-card .section-heading { font-size: .65rem; }
 .image-card .card-title { font-size: .95rem; line-height: 1.3; }
 .image-card-compact .card-img-top { height: 160px; }
 .image-card-compact .card-title { font-size: 1rem; line-height: 1.2; }
-.card.no-label .section-heading { display: none; }
 .featured-card .h2 { line-height: 1.2; }
 .featured-card-img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
 
@@ -566,7 +547,6 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--look-heading); }
 .btn-outline-primary { --bs-btn-color: var(--look-ink); --bs-btn-border-color: var(--look-ink); --bs-btn-hover-bg: var(--look-ink); --bs-btn-hover-border-color: var(--look-ink); }
 
 .eyebrow, .eyebrow p { margin: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4; }
-.card-byline p { margin: 0; }
 .display-heading { font-size: clamp(2.5rem, 6vw, 5rem); line-height: .98; margin: .5rem 0 0; text-wrap: balance; }
 .block-heading { font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.1; margin: 0; }
 .section-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; margin-bottom: 1.25rem; }
@@ -620,7 +600,6 @@ a.versus-club:hover .versus-name { text-decoration: underline; text-underline-of
 .overlay-card-title { margin: .35rem 0 0; font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.02; text-wrap: balance; }
 .overlay-card-title a { color: #fff; text-decoration: none; }
 .overlay-card-text { max-width: 34em; margin: .75rem 0 0; font-size: 1.0625rem; line-height: 1.5; color: #e3e9f3; }
-.overlay-card .card-byline { margin-top: .75rem; font-size: .875rem; color: #c3cee0; }
 
 /* card: large headline */
 .headline-card { container-type: inline-size; }
@@ -656,11 +635,10 @@ a.versus-club:hover .versus-name { text-decoration: underline; text-underline-of
 .image-card:hover { box-shadow: none !important; }
 .image-card .card-img-top { height: auto; aspect-ratio: 3 / 2; }
 .image-card .card-body { padding: 1rem 0 0; }
-.image-card .section-heading { padding: 0; border: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; color: var(--look-accent); }
 .image-card .card-title { font-size: 1.375rem; line-height: 1.15; }
 .image-card .card-title a { display: inline-block; padding: .1rem 0; }
 .image-card .card-title a:hover { text-decoration: underline !important; }
-.image-card .card-text, .image-card .card-byline { color: var(--look-text) !important; }
+.image-card .card-text { color: var(--look-text) !important; }
 .image-card .card-text { font-size: 1rem; }
 
 /* table: clean */
@@ -741,9 +719,8 @@ a.versus-club:hover .versus-name { text-decoration: underline; text-underline-of
 .band .breadcrumb a { color: #c3cee0; }
 .band .text-white-50 { color: #c3cee0 !important; font-size: 1rem; }
 
-/* section headings; the label on a card keeps the eyebrow look */
+/* section headings */
 :is(h1, h2, h3, h4, h5, h6).section-heading { padding: 0; border: 0; font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--look-ink); }
-.featured-card .section-heading { padding: 0; border: 0; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; color: var(--look-accent); }
 
 /* flat, square boxes */
 :is(.card.panel, .featured-card, .figure-card, .profile-header, .side-image-card) { --bs-card-border-radius: 0; --bs-card-inner-border-radius: 0; --bs-card-bg: transparent; box-shadow: none !important; }
@@ -816,8 +793,7 @@ tr:is(.league-qualify, .league-relegation):where(.league-table *) { border-left:
 /* card headers and the match header */
 .banner-header { padding: 3rem 0; }
 .banner-header-title { font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 700; line-height: 1; }
-.banner-header-line, .banner-header-text { font-size: 1rem; color: #c3cee0; }
-.banner-header-line strong { color: #f0cc5a; }
+.banner-header-text { font-size: 1rem; color: #c3cee0; }
 .profile-header .card-body { padding: 0 !important; }
 .profile-header-title { font-weight: 700; }
 .profile-header-img { border-radius: 0 !important; box-shadow: none !important; }
@@ -848,9 +824,7 @@ tr:is(.league-qualify, .league-relegation):where(.league-table *) { border-left:
 .featured-card .h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 700; line-height: 1.05; text-wrap: balance; }
 .featured-card .text-muted { color: var(--look-text) !important; }
 .featured-card p.text-muted { font-size: 1.0625rem; }
-.hero-category { font-size: .875rem; font-weight: 600; letter-spacing: .08em; color: #f0cc5a; }
 .hero-headline { font-size: clamp(2.25rem, 5.5vw, 4.5rem); font-weight: 700; line-height: 1; text-wrap: balance; }
-.hero-byline { font-size: .9375rem; color: #e3e9f3; }
 .hero-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,16,38,0) 30%, rgba(6,16,38,.85)); }
 .article p { font-size: 1.125rem; line-height: 1.7; color: var(--look-ink); }
 

@@ -9,14 +9,17 @@ import io.kestros.cms.components.basic.core.content.link.KestrosLinkImpl;
 import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
 import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
  * Builds table cells out of the basic image, link and text elements, so every table view can render
  * them: plain Bootstrap or Bulma, the ACPL framework, or a view written for another data source
- * (D-CMS-146). The cells hold no field of their own that a view would have to know about.
+ * (D-CMS-146). The cells of the released framework versions' own layouts are named here too
+ * ({@link #asClub}, {@link #asLink}).
  *
  * <p>The parts come plain, and a part there is no data for is left out. A data source names what a
  * cell holds with {@link SyntheticTableCell#marked}; the site's framework styles it (D-CMS-107).
@@ -128,7 +131,7 @@ final class LeagueTableCells {
       content.add(textElement(text, dataSource, "textElement"));
     }
     if (!isBlank(detail)) {
-      content.add(textElement(detail, dataSource, "detailElement"));
+      content.add(textElement(detail, dataSource, "secondLineElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
   }
@@ -173,6 +176,53 @@ final class LeagueTableCells {
       content.add(textElement(text, dataSource, "textElement"));
     }
     return new SyntheticTableCell("", content, dataSource, "tableCell", name);
+  }
+
+  /**
+   * Has the framework versions up to 0.2.11 show a club cell in their {@code club} layout.
+   *
+   * @param cell the cell.
+   * @param slug club slug.
+   * @param label the club's name or short code.
+   * @param siteRoot root of the site the club page is on.
+   * @param linkClass classes those versions give the club's link.
+   * @return the cell.
+   */
+  @Nonnull
+  static SyntheticTableCell asClub(@Nonnull final SyntheticTableCell cell,
+      @Nullable final String slug, @Nullable final String label, @Nullable final String siteRoot,
+      @Nonnull final String linkClass) {
+    if (isBlank(slug)) {
+      return cell;
+    }
+    final Map<String, String> values = new HashMap<>();
+    values.put("slug", slug);
+    values.put("label", label);
+    values.put("base", siteRoot);
+    values.put("linkClass", linkClass);
+    values.put("cellClass", StandingsTableDataSource.CLUB_CLASS);
+    return cell.withOwnLayout("club", values);
+  }
+
+  /**
+   * Has the framework versions up to 0.2.11 show a cell in one of their layouts for a link.
+   *
+   * @param cell the cell.
+   * @param layout {@code link}, {@code playerlink} or {@code portrait}.
+   * @param label link text, or what the linked picture shows.
+   * @param href link target.
+   * @param imageSrc the linked picture's path, null for none.
+   * @return the cell.
+   */
+  @Nonnull
+  static SyntheticTableCell asLink(@Nonnull final SyntheticTableCell cell,
+      @Nonnull final String layout, @Nullable final String label, @Nullable final String href,
+      @Nullable final String imageSrc) {
+    final Map<String, String> values = new HashMap<>();
+    values.put("label", label);
+    values.put("href", href);
+    values.put("imageSrc", imageSrc);
+    return cell.withOwnLayout(layout, values);
   }
 
   private static boolean isBlank(@Nullable final String value) {

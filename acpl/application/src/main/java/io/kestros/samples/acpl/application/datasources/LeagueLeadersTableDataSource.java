@@ -74,9 +74,13 @@ public class LeagueLeadersTableDataSource extends AbstractLeagueTableDataSource 
         final List<KestrosTableCell> cells = Arrays.asList(
             new SyntheticTableCell(String.valueOf(i + 1), this, "tableCell", "c-" + i + "-0")
                 .asNumeric(),
-            LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-1"),
-            LeagueTableCells.club(p.get("clubSlug"), p.get("club"), p.get("base"), false, this,
-                "c-" + i + "-2").marked(StandingsTableDataSource.CLUB_CLASS),
+            LeagueTableCells.asLink(
+                LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-1"),
+                "link", p.get("name"), p.get("href"), null),
+            LeagueTableCells.asClub(
+                LeagueTableCells.club(p.get("clubSlug"), p.get("club"), p.get("base"), false, this,
+                    "c-" + i + "-2").marked(StandingsTableDataSource.CLUB_CLASS),
+                p.get("clubSlug"), p.get("club"), p.get("base"), "club-link"),
             new SyntheticTableCell(Objects.toString(p.get("value"), ""), this, "tableCell",
                 "c-" + i + "-3")
                 .asNumeric());

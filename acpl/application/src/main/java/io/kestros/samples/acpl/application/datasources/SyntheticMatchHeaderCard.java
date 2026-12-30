@@ -35,9 +35,10 @@ public class SyntheticMatchHeaderCard extends AbstractLeagueCard {
     this.base = base;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return LeagueCardElements.layout(getCardDataSource(), "match-header");
+  protected String getOwnLayout() {
+    return "match-header";
   }
 
   @Nullable

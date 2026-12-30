@@ -104,6 +104,19 @@ final class OfferedVariations {
   }
 
   /**
+   * Whether the site's framework has a layout of exactly this name for an element. The framework
+   * versions up to 0.2.11 have a layout for each kind of league cell and card; later ones, and
+   * Bootstrap and Bulma, draw the same content in general ones.
+   *
+   * @param element card, row, cell or heading the layout is for.
+   * @param name layout name.
+   * @return False when there is no such layout.
+   */
+  boolean hasLayoutNamed(@Nonnull final BaseSyntheticResource element, @Nonnull final String name) {
+    return layout(element, name).isPresent();
+  }
+
+  /**
    * Whether a layout is the later name of a look on the site's framework. The same layout name can
    * be another look on another framework version, so the layout itself says which one it replaces.
    *

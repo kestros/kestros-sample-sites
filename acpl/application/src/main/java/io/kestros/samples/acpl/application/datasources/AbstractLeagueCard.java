@@ -8,10 +8,8 @@ import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import io.kestros.cms.componenttypes.api.models.ComponentVariation;
 import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -34,7 +32,6 @@ public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
 
   private final BaseSlingModelDataSource cardDataSource;
 
-  private final OfferedVariations offeredVariations;
 
   protected AbstractLeagueCard(@Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String resourcePrefix, @Nullable final String forcedResourceName)
@@ -42,12 +39,27 @@ public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
     super(dataSource, resourcePrefix, forcedResourceName);
     this.renderPath = dataSource.getResource().getPath();
     this.cardDataSource = dataSource;
-    this.offeredVariations = OfferedVariations.of(dataSource);
   }
 
   @Nonnull
   protected BaseSlingModelDataSource getCardDataSource() {
     return cardDataSource;
+  }
+
+  /**
+   * The layout made for this kind of card in the framework versions up to 0.2.11. Null means none.
+   *
+   * @return Layout name or null.
+   */
+  @Nullable
+  protected String getOwnLayout() {
+    return null;
+  }
+
+  /** The layout picked on the list; else the card's own where the site's framework has it. */
+  @Override
+  public String getLayout() {
+    return LeagueCardElements.layout(this, cardDataSource, getOwnLayout(), super.getLayout());
   }
 
   /**
@@ -100,25 +112,6 @@ public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
   @Nullable
   protected String crestOf(@Nullable final String club) {
     return StringUtils.isBlank(club) ? null : getAssetRoot() + "/crests/" + club + ".svg";
-  }
-
-  /**
-   * The club whose colour the card has. Null means none.
-   *
-   * @return Club slug or null.
-   */
-  @Nullable
-  protected String getCardClub() {
-    return null;
-  }
-
-  /** The variations picked on the list and, for a club's card, the club's own fixed class. */
-  @Nonnull
-  @Override
-  public List<ComponentVariation> getVariations() {
-    final String club = ClubClass.of(getCardClub());
-    return club == null ? super.getVariations()
-        : offeredVariations.addTo(super.getVariations(), this, Collections.singletonList(club));
   }
 
   /**

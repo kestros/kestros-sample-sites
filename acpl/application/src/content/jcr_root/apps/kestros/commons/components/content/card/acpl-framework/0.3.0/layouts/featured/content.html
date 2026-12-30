@@ -9,17 +9,11 @@
         </div>
         <div class="col-md d-flex align-items-center">
             <div class="card-body p-4">
-                <sly data-sly-list.child="${resource.children}">
-                    <div data-sly-test="${child.name == 'labelElement'}" class="section-heading mb-2"><sly data-sly-resource="${child}"/></div>
-                </sly>
                 <h2 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="h2 fw-bold mb-2">
                     <a data-sly-test.titleTarget="${card.linkHref}" href="${titleTarget}" class="text-decoration-none text-dark">${card.titleElement.headingText}</a>
                     <sly data-sly-test="${!titleTarget}">${card.titleElement.headingText}</sly>
                 </h2>
                 <p data-sly-test="${card.description}" class="text-muted mb-3">${card.description}</p>
-                <sly data-sly-list.child="${resource.children}">
-                    <div data-sly-test="${child.name == 'detailElement'}" class="card-byline small text-muted"><sly data-sly-resource="${child}"/></div>
-                </sly>
                 <a data-sly-test="${card.primaryButton}" class="btn btn-primary btn-sm mt-3" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
             </div>
         </div>

@@ -2,12 +2,10 @@
 <div class="overlay-card ${card.inlineVariations}">
     <img data-sly-test="${card.imageElement}" src="${card.imageElement.imagePath}" alt="" class="overlay-card-img"/>
     <div class="overlay-card-body">
-        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'labelElement'}" class="eyebrow"><sly data-sly-resource="${child}"/></div></sly>
         <h3 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="overlay-card-title">
             <a data-sly-test.titleTarget="${card.linkHref}" href="${titleTarget}" class="stretched-link">${card.titleElement.headingText}</a>
             <sly data-sly-test="${!titleTarget}">${card.titleElement.headingText}</sly>
         </h3>
         <p data-sly-test="${card.description}" class="overlay-card-text">${card.description}</p>
-        <sly data-sly-list.child="${resource.children}"><div data-sly-test="${child.name == 'detailElement'}" class="card-byline"><sly data-sly-resource="${child}"/></div></sly>
     </div>
 </div>

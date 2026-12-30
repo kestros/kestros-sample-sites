@@ -70,10 +70,14 @@ public class PlayerLast5TableDataSource extends AbstractLeagueTableDataSource {
       try {
         final List<KestrosTableCell> cells = Arrays.asList(
             cell(m.get("mw"), i, 0),
-            LeagueTableCells.club(m.get("oppSlug"), m.get("opp"), m.get("base"), false, this,
-                "c-" + i + "-1"),
-            LeagueTableCells.text(m.get("venue"), this, "c-" + i + "-2"),
-            LeagueTableCells.link(m.get("res"), m.get("href"), null, this, "c-" + i + "-3"),
+            LeagueTableCells.asLink(
+                LeagueTableCells.club(m.get("oppSlug"), m.get("opp"), m.get("base"), false, this,
+                    "c-" + i + "-1"),
+                "link", m.get("opp"), m.get("href"), null),
+            cell(m.get("venue"), i, 2),
+            LeagueTableCells.asLink(
+                LeagueTableCells.link(m.get("res"), m.get("href"), null, this, "c-" + i + "-3"),
+                "link", m.get("res"), m.get("href"), null),
             cell(m.get("g"), i, 4).asNumeric(),
             cell(m.get("a"), i, 5).asNumeric(),
             cell(m.get("rating"), i, 6).asNumeric());

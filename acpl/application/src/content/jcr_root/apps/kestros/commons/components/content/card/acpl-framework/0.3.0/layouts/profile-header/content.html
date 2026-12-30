@@ -8,12 +8,6 @@
             <div class="col-md">
                 <h1 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="profile-header-title display-5 mb-1">${card.titleElement.headingText}</h1>
                 <p data-sly-test="${card.primaryButton}" class="mb-3"><a class="club-link" href="${card.primaryButton.href}">${card.primaryButton.text}</a></p>
-                <div class="profile-header-badges d-flex flex-wrap gap-2 mb-3">
-                    <sly data-sly-list.child="${resource.children}">
-                        <div data-sly-test="${child.name == 'labelElement'}" class="badge bg-primary fs-6 px-3 py-2"><sly data-sly-resource="${child}"/></div>
-                        <div data-sly-test="${child.name == 'detailElement'}" class="badge bg-secondary fs-6 px-3 py-2"><sly data-sly-resource="${child}"/></div>
-                    </sly>
-                </div>
                 <p data-sly-test="${card.description}" class="fw-bold mb-0">${card.description}</p>
             </div>
         </div>

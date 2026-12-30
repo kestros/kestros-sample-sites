@@ -5,7 +5,6 @@ import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
 import io.kestros.cms.components.basic.api.content.KestrosCard;
 import io.kestros.cms.components.basic.api.content.KestrosHeading;
 import io.kestros.cms.components.basic.api.content.KestrosImage;
-import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
@@ -15,9 +14,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A news story as a basic card: headline, excerpt, linked image and a button to the story, plus a
- * second button when the story has another page to point at. Its category and byline are basic text
- * elements next to those, which a card layout may show and one that does not know them leaves out.
+ * A news story as a basic card: headline, linked image, one line that starts with its category and
+ * byline and goes on with the excerpt, and a button to the story, plus a second button when the
+ * story has another page to point at.
  *
  * <p>Which card layout shows it is the author's choice on the list ({@code cardLayout}), never this
  * card's (D-CMS-146). The plain string getters below exist for the ACPL framework versions up to
@@ -51,6 +50,20 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
   private String buttonText = "Read story →";
   private String secondText;
   private String secondHref;
+
+  private String ownLayout = "story-card";
+
+  /** Names the layout made for this story in the framework versions up to 0.2.11. */
+  SyntheticStoryCard withOwnLayout(@Nonnull final String layout) {
+    this.ownLayout = layout;
+    return this;
+  }
+
+  /** The layout picked on the list; else the story's own where the site's framework has it. */
+  @Override
+  public String getLayout() {
+    return LeagueCardElements.layout(this, cardDataSource, ownLayout, super.getLayout());
+  }
 
   /** Names the button to the story. */
   public SyntheticStoryCard withButton(@Nonnull final String text) {
@@ -99,7 +112,7 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
   @Nullable
   @Override
   public String getDescription() {
-    return excerpt;
+    return LeagueCardElements.line(category, byline, excerpt);
   }
 
   @Nullable
@@ -116,8 +129,7 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
   }
 
   /**
-   * Title, image, button group, category and byline, so they become child resources of the
-   * synthetic card.
+   * Title, image and button group, so they become child resources of the synthetic card.
    *
    * <p>Same gap {@link AbstractLeagueCard#getChildElements()} closed for the league cards: an empty
    * list meant the stock card on a framework with no story layout showed only the excerpt and an
@@ -138,14 +150,6 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
     final KestrosButtonGroup buttonGroup = getButtonGroupElement();
     if (buttonGroup != null) {
       children.add(buttonGroup);
-    }
-    final KestrosText label = LeagueCardElements.text(category, "labelElement", cardDataSource);
-    if (label != null) {
-      children.add(label);
-    }
-    final KestrosText detail = LeagueCardElements.text(byline, "detailElement", cardDataSource);
-    if (detail != null) {
-      children.add(detail);
     }
     return children;
   }

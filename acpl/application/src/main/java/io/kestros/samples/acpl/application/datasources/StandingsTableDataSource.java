@@ -239,7 +239,9 @@ public class StandingsTableDataSource extends AbstractLeagueTableDataSource {
     if (!clubDisplay.startsWith("rich")) {
       return cell(cell.get("label"), row, col);
     }
-    return LeagueTableCells.club(cell.get("slug"), cell.get("label"), cell.get("base"), false, this,
-        "c-" + row + "-" + col).marked(CLUB_CLASS);
+    return LeagueTableCells.asClub(
+        LeagueTableCells.club(cell.get("slug"), cell.get("label"), cell.get("base"), false, this,
+            "c-" + row + "-" + col).marked(CLUB_CLASS),
+        cell.get("slug"), cell.get("label"), cell.get("base"), cell.get("linkClass"));
   }
 }

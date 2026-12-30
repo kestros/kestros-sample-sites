@@ -27,6 +27,12 @@ public class SyntheticFormCard extends AbstractLeagueCard {
 
   @Nullable
   @Override
+  protected String getOwnLayout() {
+    return "form-badge";
+  }
+
+  @Nullable
+  @Override
   protected String getCardTitleText() {
     return result;
   }

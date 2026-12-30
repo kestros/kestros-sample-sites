@@ -16,7 +16,7 @@ import org.apache.commons.lang3.StringUtils;
  */
 public class SyntheticClubCard extends AbstractLeagueCard {
 
-  /** Its first name; framework 0.2.12 has it as {@code logo-card}. */
+  /** Its first name; framework 0.3.0 has it as {@code logo}. */
   private static final String OWN_LOOK = "club-card";
 
   private final String slug;
@@ -81,6 +81,12 @@ public class SyntheticClubCard extends AbstractLeagueCard {
 
   public String getHref() {
     return href;
+  }
+
+  @Nullable
+  @Override
+  protected String getOwnLayout() {
+    return OWN_LOOK;
   }
 
   @Nullable
