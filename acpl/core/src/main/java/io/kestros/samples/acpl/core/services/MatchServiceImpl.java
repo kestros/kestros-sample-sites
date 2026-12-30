@@ -207,6 +207,7 @@ public class MatchServiceImpl extends AbstractDisplayService implements MatchSer
         final Map<String, String> row = new LinkedHashMap<>();
         row.put("name", str(player.get("name")));
         row.put("number", str(player.get("num")));
+        row.put("pos", str(player.get("pos")));
         row.put("detail", leagueDataService.getClubName(club) + " · " + counted(season.get("goals"), "goal")
             + ", " + counted(season.get("assists"), "assist") + " this season");
         row.put("portrait", portraitFor(str(player.get("name")), contextPath));

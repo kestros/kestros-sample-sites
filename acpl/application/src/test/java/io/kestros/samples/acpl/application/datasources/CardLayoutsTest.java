@@ -247,7 +247,7 @@ public class CardLayoutsTest {
     settings("cardLayout", "side-image");
     final String html = print("side-image", club());
     assertHas(html, ">Harborside</h3>",
-        ">Port City · 1st (9-2-1) · Harbor Park · Manager: D. Lane</p>", ">Club page</a>",
+        ">1st (9-2-1) · Port City · Harbor Park · Manager: D. Lane</p>", ">Club page</a>",
         "href=\"" + PAGE + "\"", "alt=\"Harborside crest\"");
   }
 
@@ -293,7 +293,7 @@ public class CardLayoutsTest {
   private void assertWhole() throws Exception {
     assertWhole(team("harborside"), "Premier — 1st · Harbor Park · est. 1901");
     assertWhole(player("FWD", IMAGE), "#9 · FWD · 27 years");
-    assertWhole(club(), "Port City · 1st (9-2-1) · Harbor Park · Manager: D. Lane");
+    assertWhole(club(), "1st (9-2-1) · Port City · Harbor Park · Manager: D. Lane");
     assertWhole(story(), "Match report · By J. Pell · It was close.");
   }
 
@@ -351,9 +351,9 @@ public class CardLayoutsTest {
       final SyntheticPlayerHeaderCard card = new SyntheticPlayerHeaderCard("A. Reid",
           "Harborside", "", "#9", "FWD", "27 years", IMAGE, CardMarkup.SITE, source, "card", "p");
       assertEquals(null, card.getButtonGroupElement());
-      assertTrue(card.getDescription(), card.getDescription().startsWith("Harborside · "));
+      assertEquals("#9 · FWD · Harborside · 27 years", card.getDescription());
       final String html = print(look, card);
-      assertHas(html, "Harborside · ", "27 years");
+      assertHas(html, "#9 · FWD · Harborside · 27 years");
       assertFalse(html, html.contains("<a"));
     }
   }

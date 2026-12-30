@@ -99,7 +99,7 @@ public class SyntheticClubCard extends AbstractLeagueCard {
   @Override
   public String getDescription() {
     final String season = StringUtils.isBlank(record) ? pos : pos + " (" + record + ")";
-    return LeagueCardElements.line(city, season, stadium,
+    return LeagueCardElements.line(season, city, stadium,
         StringUtils.isBlank(mgr) ? null : "Manager: " + mgr);
   }
 

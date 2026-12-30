@@ -38,9 +38,9 @@ public class MatchPlayersCardListDataSource extends AbstractLeagueCardListDataSo
         break;
       }
       try {
-        cards.add(new SyntheticDetailCard(row.get("name") + " · #" + row.get("number"),
-            row.get("detail"), row.get("portrait"),
-            row.get("href"), "Full profile", this, "card", "player-" + cards.size()));
+        cards.add(new SyntheticDetailCard(row.get("name"),
+            LeagueCardElements.line("#" + row.get("number"), row.get("pos"), row.get("detail")),
+            row.get("portrait"), row.get("href"), "Full profile", this, "card", "player-" + cards.size()));
       } catch (final Exception e) {
         LOG.error("player skipped: {}", e.getMessage(), e);
       }

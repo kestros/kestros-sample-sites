@@ -60,7 +60,7 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
   @Override
   public String getDescription() {
     final String unlinkedClub = clubHref.isBlank() ? club : "";
-    return LeagueCardElements.line(unlinkedClub, number, pos, meta);
+    return LeagueCardElements.line(number, pos, unlinkedClub, meta);
   }
 
   @Nullable

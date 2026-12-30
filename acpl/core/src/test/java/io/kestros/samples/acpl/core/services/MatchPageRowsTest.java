@@ -120,6 +120,7 @@ public class MatchPageRowsTest {
     assertEquals("Harborside United · 8 goals, 1 assist this season",
         players.get(0).get("detail"));
     assertTrue(players.get(0).get("number").matches("\\d+"));
+    assertEquals("CAM", players.get(0).get("pos"));
     assertTrue(matchService.getMatchOutlook(UNPLAYED).startsWith("Harborside United ("));
   }
 
