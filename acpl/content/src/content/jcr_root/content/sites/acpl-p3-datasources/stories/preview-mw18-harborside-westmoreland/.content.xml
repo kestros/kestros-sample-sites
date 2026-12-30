@@ -10,7 +10,7 @@
             jcr:description="1st-placed Harborside United host Westmoreland Athletic (3rd) at Harborside Coliseum — kick-off 16:30."
             cardImage="/content/assets/acpl/story-8.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
-            kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.0.1/themes/default"
+            kes:theme="/etc/ui-frameworks/bootstrap/versions/0.0.2/themes/default"
             kes:tags="[/etc/tags/acpl/category/preview,/etc/tags/acpl/team/harborside,/etc/tags/acpl/team/westmoreland]"
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
