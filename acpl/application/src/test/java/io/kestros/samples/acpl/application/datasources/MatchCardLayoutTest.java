@@ -24,15 +24,22 @@ import org.junit.Rule;
 import org.junit.Test;
 
 /**
- * Match cards have a look of their own, but the card layout an author picks on the list wins, and
- * every card carries a title and text for that layout to show (#2756).
+ * Match cards have a look of their own where the site's framework has it, but the card layout an
+ * author picks on the list wins, and every card carries a title and text for that layout to show
+ * (#2756).
  */
 public class MatchCardLayoutTest {
 
   @Rule
   public SlingContext context = new SlingContext();
 
-  private BaseSlingModelDataSource list(final String name, final String cardLayout) {
+  private BaseSlingModelDataSource list(final String name, final String cardLayout)
+      throws Exception {
+    return list(name, cardLayout, "0.2.11");
+  }
+
+  private BaseSlingModelDataSource list(final String name, final String cardLayout,
+      final String framework) throws Exception {
     final Map<String, Object> properties = new HashMap<>();
     if (cardLayout != null) {
       properties.put("cardLayout", cardLayout);
@@ -42,12 +49,14 @@ public class MatchCardLayoutTest {
     when(source.getResourceResolver()).thenReturn(context.resourceResolver());
     when(source.getResource()).thenReturn(resource);
     when(source.getUiFramework()).thenReturn(mock(UiFramework.class));
-    when(source.getLayout(anyString())).thenReturn("default");
+    when(source.getLayout(anyString())).thenReturn(
+        cardLayout == null || cardLayout.isEmpty() ? "default" : cardLayout);
     when(source.getElementVariations(anyString(), anyString())).thenReturn(new ArrayList<>());
     when(source.getComponentVariationRetrievalService()).thenReturn(
         mock(ComponentVariationRetrievalService.class));
-    when(source.getComponentUiFrameworkViewRetrievalService()).thenReturn(
-        mock(ComponentUiFrameworkViewRetrievalService.class));
+    final ComponentUiFrameworkViewRetrievalService views =
+        FrameworkSite.views(context, framework);
+    when(source.getComponentUiFrameworkViewRetrievalService()).thenReturn(views);
     return source;
   }
 
@@ -84,6 +93,14 @@ public class MatchCardLayoutTest {
       assertEquals(card.getKey(), card.getValue().getLayout());
     }
     assertEquals("result-row", cards(list("blank", "")).get("result-row").getLayout());
+  }
+
+  /** Framework 0.3.0, Bootstrap and Bulma have no layout for one kind of league card. */
+  @Test
+  public void testCardsAreInTheDefaultLookWithoutALookOfTheirOwn() throws Exception {
+    for (final KestrosCard card : cards(list("showpiece", null, "0.3.0")).values()) {
+      assertEquals("default", card.getLayout());
+    }
   }
 
   @Test

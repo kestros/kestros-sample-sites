@@ -44,13 +44,13 @@ public class ViewClassesTest {
 
   private static final Pattern CLASS = Pattern.compile("'(io\\.kestros\\.[\\w.]+)'");
 
-  /** The sample sites, each with its framework version and the library that version builds on. */
+  /** The sample sites, each with its ACPL framework version, if any, and its library. */
   private static final Map<String, String[]> SITES = Map.of(
-      "acpl-p3-datasources", new String[] {"0.0.1", "bootstrap-lib"},
-      "acpl-p4-bootstrap-versions", new String[] {"0.1.4", "bootstrap-lib"},
-      "acpl-p5-bulma-versions", new String[] {"0.2.12", "bulma-lib"},
+      "acpl-p2-bootstrap", new String[] {null, "bootstrap-lib"},
+      "acpl-p3-datasources", new String[] {null, "bootstrap-lib"},
+      "acpl-p5-bulma-versions", new String[] {null, "bulma-lib"},
       "acpl-showpiece", new String[] {"0.3.0", "bootstrap-lib"},
-      "acpl", new String[] {"0.2.12", "bulma-lib"});
+      "acpl", new String[] {"0.2.11", "bulma-lib"});
 
   /** What a component prints of its data source, each with a view of its own. */
   private static final Map<String, List<String>> PRINTS = Map.of(
@@ -66,7 +66,7 @@ public class ViewClassesTest {
     int views = 0;
     for (final Path view : views(APPS)) {
       if (view.toString().matches(
-          ".*/(acpl-framework/(0\\.0\\.1|0\\.1\\.4|0\\.2\\.12|0\\.3\\.0)|common)/.*")) {
+          ".*/(acpl-framework/(0\\.2\\.11|0\\.3\\.0)|common)/.*")) {
         views++;
         classesIn(view).stream().filter(name -> !exists(name))
             .forEach(name -> missing.add(APPS.relativize(view) + " names " + name));
@@ -123,7 +123,7 @@ public class ViewClassesTest {
     final Path folder =
         APPS.resolve(component.startsWith("samples/") ? component : COMPONENTS + component);
     final List<Path> places = new ArrayList<>();
-    if (Files.isDirectory(folder.resolve("acpl-framework"))) {
+    if (version != null && Files.isDirectory(folder.resolve("acpl-framework"))) {
       try (Stream<Path> versions = Files.list(folder.resolve("acpl-framework"))) {
         versions.filter(path -> number(path.getFileName().toString()) <= number(version))
             .sorted((a, b) -> Integer.compare(number(b.getFileName().toString()),
@@ -148,7 +148,7 @@ public class ViewClassesTest {
         .flatMap(view -> classesIn(view).stream()).collect(Collectors.toCollection(TreeSet::new));
   }
 
-  /** 0.2.12 as a number that sorts. */
+  /** 0.2.11 as a number that sorts. */
   private static int number(final String version) {
     return Arrays.stream(version.split("\\.")).mapToInt(Integer::parseInt)
         .reduce(0, (sum, part) -> sum * 1000 + part);

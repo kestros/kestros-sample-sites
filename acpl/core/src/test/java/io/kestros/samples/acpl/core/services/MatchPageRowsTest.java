@@ -15,7 +15,7 @@ import org.junit.Test;
 /** What a match page needs from the bundled {@code /data} resources. */
 public class MatchPageRowsTest {
 
-  private static final String SITE = "/content/sites/acpl-p4-bootstrap-versions";
+  private static final String SITE = "/content/sites/acpl-p3-datasources";
   private static final String PATH = SITE + "/match/jcr:content/main/table";
   private static final String PLAYED = "1366";
   private static final String UNPLAYED = "1367";

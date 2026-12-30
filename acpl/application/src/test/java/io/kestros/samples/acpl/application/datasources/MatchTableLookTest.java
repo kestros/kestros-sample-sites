@@ -6,7 +6,6 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.endsWith;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
@@ -16,15 +15,13 @@ import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.table.KestrosTable;
+import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
 import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.ScheduleService;
 import io.kestros.samples.acpl.application.htl.TableMarkup;
 import java.io.File;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,74 +35,37 @@ import org.junit.Rule;
 import org.junit.Test;
 
 /**
- * Matches, goals and match stats are basic tables. The sources say whose bar a cell is, how long it
- * is and whose goal a row is with fixed classes; framework 0.2.12 gives them a look (D-CMS-107,
- * D-CMS-150, #2756).
+ * Matches, goals and match stats are basic tables, so any framework can draw them (D-CMS-150,
+ * #2756).
  */
 public class MatchTableLookTest {
 
   private static final String SITE = "/content/sites/acpl";
-  private static final String BULMA = "0.2.12";
-  private static final String BULMA_BEFORE = "0.2.11";
-  private static final String BOOTSTRAP = "0.1.4";
-  private static final Path CSS = Path.of("src/content/jcr_root/etc/ui-frameworks/acpl-framework"
-      + "/versions/" + BULMA + "/css/main.css");
-  private static final File CLUBS = new File("../core/src/main/resources/data/clubs.json");
+  private static final String SHOWPIECE = "0.3.0";
 
   @Rule
   public SlingContext context = new SlingContext();
 
+  /** The figures of both sides are in the row as text, whatever share of the total they are. */
   @Test
-  public void testStatCellsCarryTheirClubAndTheLengthOfTheirBar() throws Exception {
-    final KestrosTable stats = stats(BULMA, stat("12", "7", "63", "37", "#0B1E3F", "#C8102E"));
-    assertEquals(List.of("bar-65 club-harborside", "", "bar-35 club-albion"), marks(stats));
-    assertEquals("the headings say which colour is whose",
-        List.of("club-harborside", "", "club-albion"), stats.getHeaderElements().stream()
-            .map(KestrosBasicComponentElement::getInlineVariations).collect(Collectors.toList()));
-  }
-
-  /** Two clubs with the same colour: the away side has none, and the framework's own shows. */
-  @Test
-  public void testAClubWithoutAColourOfItsOwnIsNotNamed() throws Exception {
-    final KestrosTable stats = stats(BULMA, stat("12", "7", "63", "37", "#0B1E3F", ""));
-    assertEquals(List.of("bar-65 club-harborside", "", "bar-35"), marks(stats));
-    assertEquals("", stats.getHeaderElements().get(2).getInlineVariations());
-  }
-
-  /** The two bars fill the line together, and a side with something never shows nothing. */
-  @Test
-  public void testBarsAreInStepsOfFive() throws Exception {
-    final Map<Integer, String> steps = new HashMap<>();
-    for (int home = 0; home <= 100; home++) {
-      final List<String> marks = marks(stats(BULMA, stat("x", "y", String.valueOf(home),
-          String.valueOf(100 - home), "", "")));
-      final int left = Integer.parseInt(marks.get(0).replace("bar-", ""));
-      final int right = Integer.parseInt(marks.get(2).replace("bar-", ""));
-      assertEquals("" + home, 100, left + right);
-      assertEquals("" + home, 0, left % 5);
-      assertEquals("" + home, home == 0, left == 0);
-      assertEquals("" + home, home == 100, right == 0);
-      assertTrue(home + " " + left, Math.abs(home - left) < 5);
-      steps.put(left, marks.get(0));
-    }
-    assertEquals(21, steps.size());
-  }
-
-  /** Values the match has no number for draw no bar, and the row stays. */
-  @Test
-  public void testAStatWithoutNumbersKeepsItsRow() throws Exception {
-    for (final String none : new String[] {null, "", "n/a"}) {
+  public void testAStatRowSaysBothFigures() throws Exception {
+    for (final String share : new String[] {"63", null, "", "n/a"}) {
       final Map<String, String> row = stat("12", "7", "63", "37", "", "");
-      row.put("hPct", none);
-      row.put("aPct", none);
-      assertEquals(List.of("", "", ""), marks(stats(BULMA, row)));
+      row.put("hPct", share);
+      row.put("aPct", share);
+      for (final String framework : List.of(SHOWPIECE, "0.0.1")) {
+        final KestrosTableRow stats = stats(framework, row).getRowElements().get(0);
+        assertEquals(List.of("12", "Shots", "7"), stats.getCellElements().stream()
+            .map(KestrosTableCell::getText).collect(Collectors.toList()));
+        assertEquals("", stats.getInlineVariations());
+      }
     }
   }
 
   @Test
   public void testAGoalWithoutAnAssistNamesNone() throws Exception {
-    final KestrosTable goals = goals(BULMA, goal("home", "B. Cole"), goal("away", null));
-    final String html = new TableMarkup(BULMA).print("no-headings", goals, "event-table");
+    final KestrosTable goals = goals(SHOWPIECE, goal("home", "B. Cole"), goal("away", null));
+    final String html = new TableMarkup(SHOWPIECE).print("no-headings", goals, "event-table");
     assertTrue(html, html.contains("assist B. Cole"));
     assertFalse("no assist is not a word", html.contains("null"));
   }
@@ -114,8 +74,8 @@ public class MatchTableLookTest {
   @Test
   public void testEveryMatchRowLinksItsTwoClubs() throws Exception {
     for (final String mode : List.of("results", "fixtures")) {
-      final KestrosTable table = matches(BULMA, mode, Map.of("rowDetail", "full"));
-      final String html = new TableMarkup(BULMA).print("no-headings", table, "two-sides");
+      final KestrosTable table = matches(SHOWPIECE, mode, Map.of("rowDetail", "full"));
+      final String html = new TableMarkup(SHOWPIECE).print("no-headings", table, "two-sides");
       final String row = html.substring(html.indexOf("<tbody"));
       assertTrue(row, row.contains("href=\"" + SITE + "/teams/harborside.html\""));
       assertTrue(row, row.contains("href=\"" + SITE + "/teams/albion.html\""));
@@ -133,8 +93,8 @@ public class MatchTableLookTest {
     when(service.getResultsByMatchweek(anyString())).thenReturn(
         List.of(Map.of("matchweek", "Matchweek 1", "matches", List.of(match))));
     final KestrosTable table = FrameworkSite.prepare(context, new MatchTableDataSource(),
-        "scheduleService", service, BULMA, Map.of("rowDetail", "full"));
-    final String html = new TableMarkup(BULMA).print("no-headings", table, "");
+        "scheduleService", service, SHOWPIECE, Map.of("rowDetail", "full"));
+    final String html = new TableMarkup(SHOWPIECE).print("no-headings", table, "");
     assertFalse(html, html.contains("/crests/.svg"));
     assertTrue(html, html.contains("/crests/albion.svg"));
   }
@@ -163,7 +123,7 @@ public class MatchTableLookTest {
   private MatchTableDataSource onPage(final ScheduleService service,
       final Map<String, String> settings) throws Exception {
     final MatchTableDataSource table = FrameworkSite.prepare(context, new MatchTableDataSource(),
-        "scheduleService", service, BULMA, new HashMap<>(settings));
+        "scheduleService", service, SHOWPIECE, new HashMap<>(settings));
     doReturn(context.request()).when(table).getRequest();
     return table;
   }
@@ -195,7 +155,7 @@ public class MatchTableLookTest {
   public void testShortFixturesShowTheDayAndTheTime() throws Exception {
     for (final Map<String, Object> settings : List.of(Map.<String, Object>of(),
         Map.<String, Object>of("matchweek", "1"))) {
-      final String html = print(matches(BULMA, "fixtures", settings));
+      final String html = print(matches(SHOWPIECE, "fixtures", settings));
       assertTrue(settings + html, html.contains("Sat 15:00"));
     }
   }
@@ -206,7 +166,7 @@ public class MatchTableLookTest {
       for (final String detail : List.of("short", "full")) {
         for (final String[] names : new String[][] {{"full", "Harborside United"},
             {"short", "Harborside"}, {"code", "HU"}}) {
-          assertEquals(mode + " " + detail, names[1], home(matches(BULMA, mode,
+          assertEquals(mode + " " + detail, names[1], home(matches(SHOWPIECE, mode,
               Map.of("rowDetail", detail, "clubNames", names[0]))));
         }
       }
@@ -216,11 +176,11 @@ public class MatchTableLookTest {
   /** Tables saved before there was a choice keep the names they had. */
   @Test
   public void testATableWithoutAChoiceNamesClubsAsBefore() throws Exception {
-    assertEquals("HU", home(matches(BULMA, "results", Map.of())));
-    assertEquals("Harborside United", home(matches(BULMA, "fixtures", Map.of())));
+    assertEquals("HU", home(matches(SHOWPIECE, "results", Map.of())));
+    assertEquals("Harborside United", home(matches(SHOWPIECE, "fixtures", Map.of())));
     for (final String mode : List.of("results", "fixtures")) {
       assertEquals("Harborside United",
-          home(matches(BULMA, mode, Map.of("rowDetail", "full"))));
+          home(matches(SHOWPIECE, mode, Map.of("rowDetail", "full"))));
     }
   }
 
@@ -259,8 +219,8 @@ public class MatchTableLookTest {
       assertEquals(mode, 1, shown.size());
       for (final String detail : List.of("short", "full")) {
         assertEquals(mode + " " + detail,
-            print(matches(BULMA, mode, Map.of("rowDetail", detail))),
-            print(matches(BULMA, mode, Map.of("rowDetail", detail, "clubNames", shown.get(0)))));
+            print(matches(SHOWPIECE, mode, Map.of("rowDetail", detail))),
+            print(matches(SHOWPIECE, mode, Map.of("rowDetail", detail, "clubNames", shown.get(0)))));
       }
     }
   }
@@ -273,15 +233,15 @@ public class MatchTableLookTest {
   }
 
   private static String print(final KestrosTable table) throws Exception {
-    final String html = new TableMarkup(BULMA).print("no-headings", table, "two-sides");
+    final String html = new TableMarkup(SHOWPIECE).print("no-headings", table, "two-sides");
     return html.substring(html.indexOf("<tbody"));
   }
 
   /** Screen readers still hear what the columns are, and the row looks stay a table for them. */
   @Test
   public void testNoHeadingsKeepsThemForScreenReaders() throws Exception {
-    final String html = new TableMarkup(BULMA).print("no-headings",
-        matches(BULMA, "results", Map.of()), "two-sides large-middle");
+    final String html = new TableMarkup(SHOWPIECE).print("no-headings",
+        matches(SHOWPIECE, "results", Map.of()), "two-sides large-middle");
     assertTrue(html,
         html.startsWith("<table class=\"table two-sides large-middle\" role=\"table\""));
     assertTrue(html, html.contains("<thead class=\"headings-hidden\" role=\"rowgroup\""));
@@ -289,105 +249,6 @@ public class MatchTableLookTest {
         ">Home</th>", ">Score</th>", ">Away</th>")) {
       assertTrue(part + " in " + html, html.contains(part));
     }
-  }
-
-  @Test
-  public void testFrameworksWithoutTheMarksStayAsTheyAre() throws Exception {
-    for (final String framework : List.of(BULMA_BEFORE, BOOTSTRAP)) {
-      assertEquals(List.of("", "", ""),
-          marks(stats(framework, stat("12", "7", "63", "37", "#0B1E3F", "#C8102E"))));
-      assertEquals("", goals(framework, goal("away", "")).getRowElements().get(0)
-          .getInlineVariations());
-    }
-  }
-
-  @Test
-  public void testMarksAreLookedUpOncePerTable() throws Exception {
-    final MatchStatsTableDataSource table = (MatchStatsTableDataSource) stats(BULMA,
-        stat("1", "2", "33", "67", "#0B1E3F", "#C8102E"),
-        stat("1", "2", "33", "67", "#0B1E3F", "#C8102E"));
-    for (final KestrosTableRow row : table.getRowElements()) {
-      row.getCellElements().forEach(KestrosBasicComponentElement::getInlineVariations);
-    }
-    verify(table.getComponentUiFrameworkViewRetrievalService(), times(1))
-        .getResolvedComponentUiFrameworkView(endsWith("/table-cell"), any(), any());
-    verify(table.getComponentVariationRetrievalService(), times(1))
-        .getComponentVariation(endsWith("/marks/club-harborside"), any());
-  }
-
-  /** The colour a club had from the league data is the colour of its class. */
-  @Test
-  public void testEveryClubHasItsColour() throws Exception {
-    final String css = css();
-    final List<String> clubs = new ArrayList<>();
-    for (final JsonNode club : new ObjectMapper().readTree(CLUBS)) {
-      final String slug = club.get("slug").asText();
-      clubs.add("club-" + slug);
-      final Matcher rule = Pattern.compile("\\.club-" + slug + "\\s*\\{([^}]*)}").matcher(css);
-      assertTrue(slug, rule.find());
-      assertTrue(slug + rule.group(1), rule.group(1).toLowerCase().contains(
-          "--club-color: " + onLight(club.get("primary").asText())));
-    }
-    assertEquals(12, clubs.size());
-    for (final String part : List.of("card", "table-cell", "table-header")) {
-      assertTrue(part, FrameworkSite.names(FrameworkSite.marksOf(part, BULMA)).containsAll(clubs));
-    }
-  }
-
-  @Test
-  public void testEveryBarLengthHasItsWidth() throws Exception {
-    final String css = css();
-    for (int length = 0; length <= 100; length += 5) {
-      assertTrue("" + length, Pattern.compile("\\.bar-" + length
-          + "\\s*\\{\\s*--bar:\\s*" + length + "%").matcher(css).find());
-      assertTrue("" + length, FrameworkSite.names(FrameworkSite.marksOf("table-cell", BULMA))
-          .contains("bar-" + length));
-    }
-  }
-
-  /** Same names and words as on Bootstrap, so an author finds the same looks on every site. */
-  @Test
-  public void testTheTableLooksAreTheOnesAuthorsKnow() throws Exception {
-    for (final String look : List.of("two-sides", "large-middle", "wide-rows", "event-table")) {
-      assertTrue(look, FrameworkSite.names(FrameworkSite.offered("table", BULMA)).contains(look));
-      assertTrue(look, css().contains("." + look));
-      assertEquals(look, words(look, BOOTSTRAP), words(look, BULMA));
-    }
-    final String layout = "table/acpl-framework/%s/layouts/no-headings/.content.xml";
-    assertEquals(Files.readString(view(String.format(layout, BOOTSTRAP))),
-        Files.readString(view(String.format(layout, BULMA))));
-  }
-
-  private static String words(final String look, final String framework) throws Exception {
-    final Matcher node = Pattern.compile("<" + look + "\\s([^>]*)/>").matcher(Files.readString(view(
-        "table/acpl-framework/" + framework + "/variations/table-look/.content.xml")));
-    assertTrue(framework + " " + look, node.find());
-    return node.group(1).replaceAll("\\s+", " ");
-  }
-
-  private static Path view(final String path) {
-    return Path.of("src/content/jcr_root/apps/kestros/commons/components/content", path);
-  }
-
-  private static String css() throws Exception {
-    return Files.readString(CSS).replaceAll("(?s)/\\*.*?\\*/", "");
-  }
-
-  /** What the league data makes of a club's first colour: a light one is darkened to be read. */
-  private static String onLight(final String hex) {
-    final int[] rgb = new int[3];
-    for (int i = 0; i < 3; i++) {
-      rgb[i] = Integer.parseInt(hex.substring(1 + 2 * i, 3 + 2 * i), 16);
-    }
-    final double light = (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255d;
-    final double factor = light <= 0.55 ? 1 : 0.55 / light;
-    return String.format("#%02x%02x%02x", (int) (rgb[0] * factor), (int) (rgb[1] * factor),
-        (int) (rgb[2] * factor));
-  }
-
-  private static List<String> marks(final KestrosTable table) {
-    return table.getRowElements().get(0).getCellElements().stream()
-        .map(KestrosBasicComponentElement::getInlineVariations).collect(Collectors.toList());
   }
 
   private static Map<String, String> stat(final String home, final String away,

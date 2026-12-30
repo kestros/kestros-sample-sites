@@ -21,12 +21,13 @@ import org.junit.Test;
 import org.w3c.dom.Element;
 
 /**
- * On the two 0.2.x sites matches, goals and match stats are basic tables and a match's header is the
- * Match Header component, as on the Phase 4 site (D-CMS-150, #2756).
+ * Matches, goals and match stats are basic tables and a match's header is the Match Header component
+ * (D-CMS-150, #2756). The original ACPL site keeps the content it was shipped with.
  */
 public class MatchTablePagesTest {
 
-  private static final List<String> SITES = Arrays.asList("acpl", "acpl-p5-bulma-versions");
+  private static final List<String> SITES =
+      Arrays.asList("acpl-p3-datasources", "acpl-p5-bulma-versions", "acpl-showpiece");
 
   private static final List<String> MATCH_CARDS = Arrays.asList("results", "fixtures",
       "grouped-results", "grouped-fixtures", "match-h2h", "match-goals", "match-stat-bars",
@@ -61,9 +62,11 @@ public class MatchTablePagesTest {
       assertEquals(site, fixtures, tables(site, "schedule"));
       assertEquals(site, Arrays.asList("results", "fixtures"), tables(site, "matches"));
       assertEquals(site, Arrays.asList("fixtures", "standings", "results"), tables(site, ""));
-      assertEquals(site, Arrays.asList("match-goals", "match-stats", "match-meetings"),
-          tables(site, "match"));
-      assertEquals(site, Arrays.asList("standings", "match-meetings"),
+      assertEquals(site,
+          new TreeSet<>(Arrays.asList("match-goals", "match-stats", "match-bookings", "match-info")),
+          new TreeSet<>(tables(site, "match")));
+      assertEquals(site,
+          Arrays.asList("standings", "results", "results", "match-meetings", "match-info"),
           tables(site, "match-preview"));
     }
   }
@@ -74,8 +77,7 @@ public class MatchTablePagesTest {
    */
   @Test
   public void testNoPageHasMoreThanSixFullTables() {
-    for (final String site : Arrays.asList("acpl", "acpl-p3-datasources",
-        "acpl-p4-bootstrap-versions", "acpl-p5-bulma-versions")) {
+    for (final String site : SITES) {
       for (final Path page : SamplePages.of(site)) {
         final long full = SamplePages.components(page, "table").stream()
             .filter(table -> "full".equals(table.getAttribute("rowDetail"))).count();
@@ -101,21 +103,19 @@ public class MatchTablePagesTest {
   /** A short results table names clubs by their codes unless it says so, and these all say. */
   @Test
   public void testTheShortResultsSayHowTheyNameClubs() {
-    for (final String site : Arrays.asList("acpl", "acpl-p5-bulma-versions",
-        "acpl-p3-datasources", "acpl-p4-bootstrap-versions")) {
-      final String names = SITES.contains(site) ? "short" : "code";
+    for (final String site : Arrays.asList("acpl-p3-datasources", "acpl-p5-bulma-versions")) {
       int tables = 0;
       for (final Path page : SamplePages.of(site)) {
         for (final Element table : SamplePages.components(page, "table")) {
           if ("results".equals(table.getAttribute("kes:datasource"))
               && !"full".equals(table.getAttribute("rowDetail"))
               && !"page".equals(table.getAttribute("clubs"))) {
-            assertEquals(page.toString(), names, table.getAttribute("clubNames"));
+            assertEquals(page.toString(), "code", table.getAttribute("clubNames"));
             tables++;
           }
         }
       }
-      assertEquals(site, SITES.contains(site) ? 2 : 4, tables);
+      assertEquals(site, 4, tables);
     }
   }
 
@@ -157,11 +157,11 @@ public class MatchTablePagesTest {
   /** A layout or variation the framework does not have falls back without a word. */
   @Test
   public void testEveryLookOnAMatchPageExists() throws Exception {
-    for (final String site : SITES) {
+    for (final String site : Arrays.asList("acpl-showpiece")) {
       for (final String page : Arrays.asList("", "results", "results/matchweeks-6-11",
           "results/matchweeks-1-5", "schedule", "matches", "match", "match-preview")) {
         for (final Element table : SamplePages.components(SamplePages.page(site, page), "table")) {
-          final Path view = VIEWS.resolve("content/table/acpl-framework/0.2.12");
+          final Path view = VIEWS.resolve("content/table/acpl-framework/0.3.0");
           final String layout = table.getAttribute("layout");
           assertTrue(site + " " + page + " " + layout,
               layout.isEmpty() || Files.isDirectory(view.resolve("layouts").resolve(layout)));

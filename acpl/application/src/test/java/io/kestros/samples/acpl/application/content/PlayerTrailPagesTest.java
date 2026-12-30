@@ -13,8 +13,8 @@ import org.w3c.dom.Element;
  */
 public class PlayerTrailPagesTest {
 
-  private static final List<String> SITES = Arrays.asList("acpl", "acpl-p3-datasources",
-      "acpl-p4-bootstrap-versions", "acpl-p5-bulma-versions");
+  private static final List<String> SITES = Arrays.asList("acpl-p3-datasources",
+      "acpl-p5-bulma-versions", "acpl-showpiece");
 
   @Test
   public void testThePlayerPageNamesThePlayerInItsTrail() {

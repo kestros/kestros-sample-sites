@@ -32,12 +32,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
@@ -57,12 +57,9 @@ public class LeagueTableLookTest {
       "src/content/jcr_root/apps/kestros/commons/components/content/";
   private static final String FRAMEWORKS =
       "src/content/jcr_root/etc/ui-frameworks/acpl-framework/versions/";
-  private static final String BULMA = "0.2.12";
-  private static final String BULMA_BEFORE = "0.2.11";
-  private static final String BOOTSTRAP = "0.1.4";
+  private static final String ORIGINAL = "0.2.11";
   private static final String SHOWPIECE = "0.3.0";
   private static final String NO_VARIATIONS = "0.0.1";
-  private static final String NUM = "is-numeric";
 
   private static final Map<String, String> LEADER = Map.of("name", "Jo Reed", "href",
       "/jo-reed.html", "clubSlug", "riverside", "club", "Riverside Town", "base", SITE, "value",
@@ -82,53 +79,68 @@ public class LeagueTableLookTest {
   public SlingContext context = new SlingContext();
 
   @Test
-  public void testStandingsMarkTheClubAndTheFigures() throws Exception {
-    assertEquals(List.of("", "league-club", NUM, NUM, NUM, NUM, NUM, NUM, NUM, NUM),
-        marks(standings(BULMA, Map.of())));
-    assertEquals("the match preview", List.of("", "league-club", NUM, NUM, NUM, NUM, NUM, NUM),
-        marks(standings(BULMA, Map.of("columns", "compact"))));
-    assertEquals("the home page", List.of("", "league-club", NUM, NUM),
-        marks(standings(BULMA, Map.of("columns", "mini"))));
+  public void testStandingsMarkTheClub() throws Exception {
+    assertEquals(List.of("", "league-club", "", "", "", "", "", "", "", ""),
+        marks(standings(SHOWPIECE, Map.of())));
+    assertEquals("the match preview", List.of("", "league-club", "", "", "", "", "", ""),
+        marks(standings(SHOWPIECE, Map.of("columns", "compact"))));
+    assertEquals("the home page", List.of("", "league-club", "", ""),
+        marks(standings(SHOWPIECE, Map.of("columns", "mini"))));
   }
 
   @Test
   public void testStandingsMarkTheZoneRows() throws Exception {
-    assertEquals("league-qualify", standings(BULMA, Map.of("zones", "true")).getRowElements()
+    assertEquals("league-qualify", standings(SHOWPIECE, Map.of("zones", "true")).getRowElements()
         .get(0).getInlineVariations());
-    assertEquals("", standings(BULMA, Map.of()).getRowElements().get(0).getInlineVariations());
+    assertEquals("", standings(SHOWPIECE, Map.of()).getRowElements().get(0).getInlineVariations());
   }
 
   @Test
-  public void testLeadersMarkTheClubAndTheFigures() throws Exception {
-    assertEquals(List.of(NUM, "", "league-club", NUM), marks(leaders(BULMA, LEADER)));
+  public void testLeadersMarkTheClub() throws Exception {
+    assertEquals(List.of("", "", "league-club", ""), marks(leaders(SHOWPIECE, LEADER)));
   }
 
-  @Test
-  public void testLastMatchesMarkOnlyTheFigures() throws Exception {
-    assertEquals(List.of("", "", "", "", NUM, NUM, NUM), marks(lastMatches(BULMA, LAST_MATCH)));
-  }
-
-  @Test
-  public void testSquadMarksItsOwnCells() throws Exception {
-    assertEquals(List.of("league-number", "league-portrait", "league-player", "league-position",
-        NUM, NUM, NUM, NUM), marks(squad(BULMA, Map.of(), PLAYER)));
-  }
-
+  /** The original site's framework lines a column of figures up by this, heading and cells. */
   @Test
   public void testFiguresLineUpWithTheirHeadings() throws Exception {
-    for (final KestrosTable table : List.of(standings(BULMA, Map.of()), leaders(BULMA, LEADER),
-        lastMatches(BULMA, LAST_MATCH), squad(BULMA, Map.of(), PLAYER))) {
-      final List<String> headings = table.getHeaderElements().stream()
-          .map(KestrosBasicComponentElement::getInlineVariations).collect(Collectors.toList());
-      assertEquals(marks(table).stream().map(mark -> NUM.equals(mark) ? NUM : "")
-          .collect(Collectors.toList()), headings);
+    for (final KestrosTable table : List.of(standings(ORIGINAL, Map.of()),
+        leaders(ORIGINAL, LEADER), lastMatches(ORIGINAL, LAST_MATCH),
+        squad(ORIGINAL, Map.of(), PLAYER))) {
+      assertEquals(numeric(table.getRowElements().get(0).getCellElements()),
+          numeric(table.getHeaderElements()));
     }
+  }
+
+  private static List<String> numeric(
+      final List<? extends KestrosBasicComponentElement> elements) {
+    return elements.stream().map(element -> String.valueOf(
+        element.getResource().getValueMap().get("numeric", ""))).collect(Collectors.toList());
+  }
+
+  /** The original site picks no cell layout; its cells take the ones they shipped with. */
+  @Test
+  public void testTheOriginalSiteKeepsItsCellLayouts() throws Exception {
+    assertEquals("club", layouts(standings(ORIGINAL, Map.of())).get(1));
+    assertEquals("club", layouts(leaders(ORIGINAL, LEADER)).get(2));
+    assertTrue(layouts(squad(ORIGINAL, Map.of(), PLAYER)).containsAll(
+        List.of("portrait", "playerlink")));
+    for (final String framework : List.of(SHOWPIECE, NO_VARIATIONS)) {
+      for (final KestrosTable table : List.of(standings(framework, Map.of()),
+          leaders(framework, LEADER), lastMatches(framework, LAST_MATCH),
+          squad(framework, Map.of(), PLAYER))) {
+        assertEquals(framework, Set.of("default"), Set.copyOf(layouts(table)));
+      }
+    }
+  }
+
+  private static List<String> layouts(final KestrosTable table) {
+    return table.getRowElements().get(0).getCellElements().stream()
+        .map(KestrosTableCell::getLayout).collect(Collectors.toList());
   }
 
   @Test
   public void testNoPictureLinkOrTextIsGivenALook() throws Exception {
-    for (final String framework : List.of(BULMA, BULMA_BEFORE, BOOTSTRAP, SHOWPIECE,
-        NO_VARIATIONS)) {
+    for (final String framework : List.of(ORIGINAL, SHOWPIECE, NO_VARIATIONS)) {
       for (final KestrosTable table : List.of(standings(framework, Map.of()),
           standings(framework, Map.of("columns", "mini")), leaders(framework, LEADER),
           lastMatches(framework, LAST_MATCH), squad(framework, Map.of(), PLAYER))) {
@@ -144,15 +156,12 @@ public class LeagueTableLookTest {
   /** The table's own styles say it all there, so the cells ask for nothing. */
   @Test
   public void testFrameworksThatOfferNoMarksStayPlain() throws Exception {
-    for (final String framework : List.of(BULMA_BEFORE, BOOTSTRAP, NO_VARIATIONS)) {
+    for (final String framework : List.of(ORIGINAL, NO_VARIATIONS)) {
       for (final KestrosTable table : List.of(standings(framework, Map.of()),
           leaders(framework, LEADER), lastMatches(framework, LAST_MATCH),
           squad(framework, Map.of(), PLAYER))) {
         for (final String mark : marks(table)) {
           assertEquals(framework, "", mark);
-        }
-        for (final KestrosTableCell cell : table.getRowElements().get(0).getCellElements()) {
-          assertEquals("no layout of its own", "default", cell.getLayout());
         }
       }
     }
@@ -160,25 +169,22 @@ public class LeagueTableLookTest {
 
   @Test
   public void testAnAuthorsVariationsAreKept() throws Exception {
-    final KestrosTable table = squad(BULMA,
+    final KestrosTable table = squad(SHOWPIECE,
         Map.of("linkVariations", new String[] {"club-link"}, "imageVariations",
-            new String[] {"crest-sm"}, "textVariations", new String[] {"mb-0"},
-            "tableCellVariations", new String[] {"text-center"}), PLAYER);
+            new String[] {"crest-sm"}, "tableCellVariations", new String[] {"text-center"}),
+        PLAYER);
     final List<List<String>> cells = cells(table);
     assertEquals(List.of("img: crest-sm"), cells.get(1));
     assertEquals(List.of("a: club-link"), cells.get(2));
-    assertEquals(List.of("p: mb-0"), cells.get(3));
-    assertEquals("the marks come on top", List.of("text-center league-number",
-        "text-center league-portrait", "text-center league-player",
-        "text-center league-position", "text-center is-numeric", "text-center is-numeric",
-        "text-center is-numeric", "text-center is-numeric"), marks(table));
+    assertEquals("the position is the cell's own text", List.of(), cells.get(3));
+    assertEquals(Collections.nCopies(8, "text-center"), marks(table));
   }
 
   /** A player without a portrait keeps the row and its place in every column. */
   @Test
   public void testAPlayerWithoutAPortraitKeepsTheRow() throws Exception {
     for (final String none : new String[] {null, ""}) {
-      final KestrosTable table = squad(BULMA, Map.of(), with(PLAYER, "portrait", none));
+      final KestrosTable table = squad(SHOWPIECE, Map.of(), with(PLAYER, "portrait", none));
       assertEquals(1, table.getRowElements().size());
       assertEquals(8, marks(table).size());
       assertEquals(List.of(), cells(table).get(1));
@@ -190,8 +196,8 @@ public class LeagueTableLookTest {
   @Test
   public void testRowsWithNothingButAPositionKeepTheirCells() throws Exception {
     final Map<String, String> nothing = new HashMap<>();
-    final Map<KestrosTable, Integer> columns = Map.of(squad(BULMA, Map.of(), nothing), 8,
-        leaders(BULMA, nothing), 4, lastMatches(BULMA, nothing), 7);
+    final Map<KestrosTable, Integer> columns = Map.of(squad(SHOWPIECE, Map.of(), nothing), 8,
+        leaders(SHOWPIECE, nothing), 4, lastMatches(SHOWPIECE, nothing), 7);
     for (final Map.Entry<KestrosTable, Integer> table : columns.entrySet()) {
       final String name = table.getKey().getClass().getSimpleName();
       assertEquals(name, 1, table.getKey().getRowElements().size());
@@ -205,7 +211,7 @@ public class LeagueTableLookTest {
   @Test
   public void testAClubWithoutACrestShowsItsNameOnly() throws Exception {
     for (final String none : new String[] {null, ""}) {
-      final KestrosTableCell club = leaders(BULMA, with(LEADER, "clubSlug", none))
+      final KestrosTableCell club = leaders(SHOWPIECE, with(LEADER, "clubSlug", none))
           .getRowElements().get(0).getCellElements().get(2);
       assertEquals(1, club.getCellContentElements().size());
       assertEquals("Riverside Town",
@@ -213,10 +219,10 @@ public class LeagueTableLookTest {
     }
   }
 
-  /** No editor change (D-CMS-107): what the author can pick is what 0.2.11 and 0.1.3 offered. */
+  /** No editor change (D-CMS-107): the marks are not among what an author can pick. */
   @Test
   public void testTheEditorOffersNoMark() throws Exception {
-    for (final String framework : List.of(BULMA, BOOTSTRAP, SHOWPIECE)) {
+    for (final String framework : List.of(ORIGINAL, SHOWPIECE)) {
       for (final String part : List.of("table", "table-header", "table-row", "table-cell")) {
         for (final ComponentVariation variation : FrameworkSite.offered(part, framework)) {
           assertFalse(framework + " " + part + " " + variation.getName(),
@@ -224,15 +230,11 @@ public class LeagueTableLookTest {
         }
       }
     }
-    for (final String part : List.of("table-header", "table-row", "table-cell")) {
-      assertEquals(part, FrameworkSite.names(FrameworkSite.offered(part, BULMA_BEFORE)),
-          FrameworkSite.names(FrameworkSite.offered(part, BULMA)));
-    }
   }
 
   @Test
-  public void testRowsKeepTheirMarksOnBootstrap() throws Exception {
-    for (final String framework : List.of(BOOTSTRAP, SHOWPIECE)) {
+  public void testTheRowMarksOfTheShowpiece() throws Exception {
+    for (final String framework : List.of(SHOWPIECE)) {
       assertEquals(framework, "league-qualify", standings(framework, Map.of("zones", "true"))
           .getRowElements().get(0).getInlineVariations());
       assertEquals(framework, new TreeSet<>(List.of("booking-red", "booking-yellow",
@@ -262,7 +264,7 @@ public class LeagueTableLookTest {
   /** Pages stay quick: one look at the framework for a whole table, however many rows it has. */
   @Test
   public void testEachMarkIsLookedUpOncePerTable() throws Exception {
-    final StandingsTableDataSource table = (StandingsTableDataSource) standings(BULMA,
+    final StandingsTableDataSource table = (StandingsTableDataSource) standings(SHOWPIECE,
         Map.of("zones", "true"));
     for (int i = 0; i < 2; i++) {
       table.getHeaderElements().forEach(KestrosBasicComponentElement::getInlineVariations);
@@ -275,14 +277,14 @@ public class LeagueTableLookTest {
         table.getComponentUiFrameworkViewRetrievalService();
     final ComponentVariationRetrievalService variations =
         table.getComponentVariationRetrievalService();
-    for (final Map.Entry<String, List<String>> marks : Map.of("table-header", List.of(NUM),
-        "table-row", List.of("league-qualify"), "table-cell", List.of(NUM, "league-club"))
+    for (final Map.Entry<String, List<String>> marks : Map.of("table-row",
+        List.of("league-qualify"), "table-cell", List.of("league-club"))
         .entrySet()) {
       verify(views, times(1)).getResolvedComponentUiFrameworkView(
           endsWith("/" + marks.getKey()), any(), any());
       for (final String mark : marks.getValue()) {
         verify(variations, times(1)).getComponentVariation(
-            endsWith("/" + marks.getKey() + "/acpl-framework/" + BULMA + "/marks/" + mark), any());
+            endsWith("/" + marks.getKey() + "/acpl-framework/" + SHOWPIECE + "/marks/" + mark), any());
       }
     }
     verify(variations, never()).getComponentVariations(any());
@@ -298,7 +300,7 @@ public class LeagueTableLookTest {
         Map.of("season", "Career", "clubSlug", "", "club", "", "base", SITE, "apps", "9",
             "goals", "4", "assists", "2")));
     final KestrosTable table = FrameworkSite.prepare(context, new PlayerCareerTableDataSource(),
-        "playerService", players, BULMA, Map.of());
+        "playerService", players, SHOWPIECE, Map.of());
     final List<KestrosBasicComponentElement> named =
         table.getRowElements().get(0).getCellElements().get(1).getCellContentElements();
     assertEquals(1, named.size());
@@ -320,7 +322,7 @@ public class LeagueTableLookTest {
             call -> Map.of("slug", String.valueOf(call.<String>getArgument(0)), "label",
                 String.valueOf(call.<String>getArgument(0)), "base", SITE));
         final KestrosTable table = FrameworkSite.prepare(context, new StandingsTableDataSource(),
-            "standingsService", service, BULMA, Map.of("clubDisplay", display));
+            "standingsService", service, SHOWPIECE, Map.of("clubDisplay", display));
         assertEquals(10, table.getRowElements().get(0).getCellElements().size());
         final KestrosTableCell club = table.getRowElements().get(0).getCellElements().get(1);
         assertEquals(display, List.of(), club.getCellContentElements());
@@ -331,7 +333,7 @@ public class LeagueTableLookTest {
 
   @Test
   public void testHeadingsSayTheyHeadAColumn() throws Exception {
-    for (final String framework : List.of(BULMA, BOOTSTRAP, SHOWPIECE)) {
+    for (final String framework : List.of(SHOWPIECE)) {
       final String html = new TableMarkup(framework).print("default",
           leaders(framework, new HashMap<>()), "");
       assertEquals(framework, 4, html.split("<th scope=\"col\" role=\"columnheader\"",
@@ -339,45 +341,11 @@ public class LeagueTableLookTest {
     }
   }
 
-  /** An author's picture in any other table keeps its size. */
-  @Test
-  public void testOnlyLeagueTablesSizeTheirPictures() throws Exception {
-    final Matcher rules = Pattern.compile("\\.img-fluid[^{]*td[^{]*\\{").matcher(
-        Files.readString(Path.of(FRAMEWORKS + BULMA + "/css/main.css")));
-    int found = 0;
-    while (rules.find()) {
-      assertTrue(rules.group(), rules.group().contains(".league-table"));
-      found++;
-    }
-    assertTrue("league crests have a size", found > 0);
-  }
-
-  /** Taking League table off a table takes the whole league look with it. */
-  @Test
-  public void testOnlyTheLeagueTableVariationStylesTheMarks() throws Exception {
-    final String css = Files.readString(Path.of(FRAMEWORKS + BULMA + "/css/main.css"))
-        .replaceAll("(?s)/\\*.*?\\*/", "");
-    final Set<String> styled = new TreeSet<>();
-    final Matcher rules = Pattern.compile("([^{}]+)\\{[^{}]*\\}").matcher(css);
-    while (rules.find()) {
-      for (final String selector : rules.group(1).split(",(?![^(]*\\))")) {
-        final Matcher mark = Pattern.compile("\\.league-(?!table\\b)[a-z]+").matcher(selector);
-        while (mark.find()) {
-          assertTrue(selector.trim(), selector.contains(".league-table"));
-          styled.add(mark.group().substring(1));
-        }
-      }
-    }
-    assertEquals("every mark has a look", new TreeSet<>(List.of("league-club", "league-number",
-        "league-player", "league-portrait", "league-position", "league-qualify",
-        "league-relegation")), styled);
-  }
-
   /** Every layout renders any table's data, not only the league's (D-CMS-146, D-CMS-147). */
   @Test
   public void testLayoutsReadOnlyTheBasicTable() throws Exception {
     for (final String part : List.of("table", "table-header", "table-row", "table-cell")) {
-      final File[] layouts = new File(VIEWS + part + "/acpl-framework/" + BULMA + "/layouts")
+      final File[] layouts = new File(VIEWS + part + "/acpl-framework/" + SHOWPIECE + "/layouts")
           .listFiles(File::isDirectory);
       assertEquals(part, "table".equals(part) ? Set.of("default",
           "no-headings") : Set.of("default"),

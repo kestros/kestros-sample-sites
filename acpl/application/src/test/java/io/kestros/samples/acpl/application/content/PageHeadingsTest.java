@@ -11,7 +11,8 @@ public class PageHeadingsTest {
 
   @Test
   public void testAPageHasOneMainHeading() {
-    for (final String site : Arrays.asList("acpl", "acpl-p5-bulma-versions")) {
+    for (final String site : Arrays.asList("acpl-p3-datasources",
+        "acpl-p5-bulma-versions", "acpl-showpiece")) {
       for (final Path page : SamplePages.of(site)) {
         if (page.toString().contains("/data/")) {
           continue;

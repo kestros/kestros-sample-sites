@@ -8,6 +8,7 @@ import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.content.KestrosLink;
 import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.samples.acpl.application.components.MatchHeader;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -63,13 +64,17 @@ public final class CardMarkup {
         .render(bindings).replaceAll("\\s+", " ").trim();
   }
 
-  /** Prints the header of a match page. */
-  public String print(final MatchHeader header) {
-    return print("default", header);
+  /** Prints the header of a match page on a site whose framework has no view for it. */
+  public static String printWithoutFramework(final MatchHeader header) {
+    return new CardMarkup("0.3.0").printView("common/content.html", header);
   }
 
   /** Prints the header of a match page in one of its layouts. */
   public String print(final String layout, final MatchHeader header) {
+    return printView("acpl-framework/" + version + "/layouts/" + layout + "/content.html", header);
+  }
+
+  private String printView(final String view, final MatchHeader header) {
     final Map<String, Object> model = model(header);
     model.put("homeClub", header.getHomeClub());
     model.put("awayClub", header.getAwayClub());
@@ -80,7 +85,7 @@ public final class CardMarkup {
     model.put("details", header.getDetails());
     model.put("referee", header.getReferee());
     return new HtlScript(Paths.get("src/content/jcr_root/apps/kestros/samples/acpl/components",
-        "match-header/acpl-framework", version, "layouts", layout, "content.html"),
+        "match-header", view),
         use -> use.endsWith("ComponentRequestContext") ? context() : model, this::include)
         .render(new HashMap<>()).replaceAll("\\s+", " ").trim();
   }
@@ -98,7 +103,10 @@ public final class CardMarkup {
           .collect(Collectors.joining());
     }
     if (element instanceof KestrosText) {
-      return view("text/acpl-framework/" + version + "/content.html", element);
+      final String folder = "text/acpl-framework/" + version;
+      final String layout = folder + "/layouts/default/content.html";
+      return view(Files.exists(COMPONENTS.resolve(layout)) ? layout : folder + "/content.html",
+          element);
     }
     if (element instanceof KestrosImage) {
       return view("image/acpl-framework/" + version + "/layouts/default/content.html", element);
@@ -137,6 +145,7 @@ public final class CardMarkup {
     model.put("buttonGroupElement", buttons);
     model.put("inlineVariations", card.getInlineVariations());
     model.put("primaryButton", all.isEmpty() ? null : all.get(0));
+    model.put("linkHref", all.isEmpty() ? null : all.get(0).getHref());
     return model;
   }
 

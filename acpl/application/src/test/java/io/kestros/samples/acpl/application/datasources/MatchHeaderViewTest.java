@@ -22,14 +22,16 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
-/** The match header is a component of its own (D-CMS-150). This prints its view in 0.2.12. */
+/**
+ * The match header is a component of its own (D-CMS-150). A site on a stock framework shows its
+ * common view, which has everything a match says; the showpiece has three looks of its own (#2756).
+ */
 public class MatchHeaderViewTest {
 
-  private static final String VERSION = "0.2.12";
+  /** A framework version without a view for the match header, as Bootstrap and Bulma have none. */
+  private static final String STOCK = "0.0.1";
 
   private static final String SHOWPIECE = "0.3.0";
-
-  private static final String RESULTS = "href=\"" + CardMarkup.SITE + "/results.html\"";
 
   private static final String PREVIEW = CardMarkup.SITE + "/match-preview.html";
 
@@ -37,8 +39,6 @@ public class MatchHeaderViewTest {
 
   @Rule
   public final SlingContext context = new SlingContext();
-
-  private final CardMarkup markup = new CardMarkup(VERSION);
 
   private final MatchService matches = mock(MatchService.class);
 
@@ -60,22 +60,31 @@ public class MatchHeaderViewTest {
 
   private String print() throws Exception {
     final MatchHeaderDataSource header = FrameworkSite.prepare(context,
-        new MatchHeaderDataSource(), "matchService", matches, VERSION,
+        new MatchHeaderDataSource(), "matchService", matches, STOCK,
         Collections.singletonMap("headingType", "h1"));
     doReturn(Collections.emptyList()).when(header).getVariations();
-    final String html = markup.print(header);
+    final String html = CardMarkup.printWithoutFramework(header);
     assertFalse(html, html.contains("null"));
     assertFalse(html, html.contains("href=\"\""));
     return html;
   }
 
-  /** The trail is on the page (#2756). The page still needs its main heading. */
+  /** The trail is on the page (#2756). The header has the page's main heading, for everyone. */
   @Test
-  public void testTheHeadingIsForScreenReadersAndThereIsNoTrail() throws Exception {
+  public void testTheHeadingIsShownAndThereIsNoTrail() throws Exception {
     played(REPORT);
     final String html = print();
-    assertHas(html, "<h1 class=\"is-sr-only\">Harborside 3–1 Albion FC</h1>");
+    assertHas(html, ">Harborside 3–1 Albion FC</h1>");
+    assertFalse(html, html.contains("sr-only") || html.contains("visually-hidden"));
     assertFalse(html, html.contains("crumb") || html.contains(">Home<"));
+  }
+
+  /** No framework is there to style it, so it has no framework's classes. */
+  @Test
+  public void testItNeedsNoFramework() throws Exception {
+    played(REPORT);
+    final String html = print();
+    assertFalse(html, html.contains("class="));
   }
 
   private static void assertHas(final String html, final String... parts) {
@@ -102,12 +111,15 @@ public class MatchHeaderViewTest {
   public void testAPlayedMatch() throws Exception {
     played(REPORT);
     final String html = print();
-    assertHas(html, ">Harborside 3–1 Albion FC</h1>", ">3 – 1</span>", RESULTS,
-        "alt=\"Harborside crest\"", "alt=\"Albion FC crest\"",
-        "href=\"" + CardMarkup.SITE + "/teams/albion.html\"",
-        ">Matchweek 17 · Harbor Park · Referee: P. Lee</p>", ">← All results</a>",
+    assertHas(html, ">Harborside 3–1 Albion FC</h1>", ">3 – 1</strong>", ">Full Time</div>",
+        "src=\"" + CardMarkup.SITE + "/crests/harborside.svg\"",
+        "src=\"" + CardMarkup.SITE + "/crests/albion.svg\"",
+        "href=\"" + CardMarkup.SITE + "/teams/harborside.html\">Harborside</a>",
+        "href=\"" + CardMarkup.SITE + "/teams/albion.html\">Albion FC</a>",
+        ">Matchweek 17 · Harbor Park · Referee: P. Lee</p>",
         "href=\"" + REPORT + "\">Read the report →</a>");
-    assertFalse(html, html.contains("VS") || html.contains("in the table"));
+    assertFalse(html, html.contains("in the table"));
+    assertFalse("a record is what a club brings to the match", html.contains("9-2-1"));
     verify(matches, times(1)).getMatchClubs(any(), any());
     verify(matches, times(1)).getMatchHeader(any(), any());
   }
@@ -134,12 +146,10 @@ public class MatchHeaderViewTest {
     preview.put("previewHref", PREVIEW);
     when(matches.getPreviewInfo(any(), any())).thenReturn(preview);
     final String html = print();
-    assertHas(html, ">Harborside vs Albion FC</h1>", ">VS</p>", ">15:00</div>",
-        ">1st in the table</div>", ">Saturday, 14 March 2026 · Harbor Park</div>",
-        ">Referee: P. Lee</div>",
-        "href=\"" + PREVIEW + "\" role=\"button\">Read the match preview →</a>");
+    assertHas(html, ">Harborside vs Albion FC</h1>", ">15:00</strong>",
+        ">9-2-1</div>", ">1st in the table</div>", ">Saturday, 14 March 2026 · Harbor Park</p>",
+        ">Referee: P. Lee</p>", "href=\"" + PREVIEW + "\">Read the match preview →</a>");
     assertFalse("no place, no words about it", html.contains("> in the table"));
-    assertFalse(html, html.contains("9-2-1"));
     verify(matches, times(1)).getPreviewInfo(any(), any());
   }
 
@@ -152,14 +162,12 @@ public class MatchHeaderViewTest {
     when(matches.getMatchClubs(any(), any())).thenReturn(Arrays.asList(gone, gone));
     played(REPORT);
     assertNamedOnly(print());
-    assertNamedOnly(printBefore());
     final Map<String, Object> summary = new HashMap<>();
     summary.put("kickoff", "15:00");
     summary.put("title", "Gone FC vs Gone FC");
     when(matches.getMatchSummary(any())).thenReturn(summary);
     when(matches.getPreviewInfo(any(), any())).thenReturn(new HashMap<>());
     assertNamedOnly(print());
-    assertNamedOnly(printBefore());
   }
 
   /** The showpiece has three looks for the header; none of them links to a missing page. */
@@ -188,11 +196,6 @@ public class MatchHeaderViewTest {
         || html.contains("<a>") || html.contains("<a class=\"h5"));
   }
 
-  /** The same header in the Bootstrap framework. */
-  private String printBefore() throws Exception {
-    return print("0.1.4", "default");
-  }
-
   private String print(final String framework, final String layout) throws Exception {
     final MatchHeaderDataSource header = FrameworkSite.prepare(context,
         new MatchHeaderDataSource(), "matchService", matches, framework,
@@ -206,6 +209,6 @@ public class MatchHeaderViewTest {
     when(matches.getMatchClubs(any(), any())).thenReturn(Collections.emptyList());
     when(matches.getMatchSummary(any())).thenReturn(new HashMap<>());
     final String html = print();
-    assertFalse(html, html.contains("<h1") || html.contains("VS") || html.contains("score"));
+    assertFalse(html, html.contains("<h1") || html.contains("–") || html.contains("in the table"));
   }
 }
