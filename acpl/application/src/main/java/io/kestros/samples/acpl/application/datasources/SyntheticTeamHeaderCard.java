@@ -54,14 +54,10 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
     return LeagueCardElements.line(place, meta);
   }
 
-  private boolean inOwnLook() {
-    return LeagueCardElements.isShownIn(this, getCardDataSource(), OWN_LOOK);
-  }
-
   @Nullable
   @Override
   public KestrosButtonGroup getButtonGroupElement() {
-    return StringUtils.isBlank(slug) || !inOwnLook() ? null
+    return StringUtils.isBlank(slug) ? null
         : LeagueCardElements.buttonGroup("All results →", base + "/results.html?club=" + slug,
             "Fixtures →", base + "/schedule.html?club=" + slug, getCardDataSource());
   }

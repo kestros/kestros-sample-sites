@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.Optional;
 import javax.annotation.Nonnull;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.sling.api.resource.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -24,8 +23,8 @@ import org.slf4j.LoggerFactory;
  * {@code variations}, never offers them to an author. A framework that doesn't know a mark renders
  * the plain element. The looks the league's own cards have are found here as well.
  *
- * <p>One of these serves a whole table or card list, so the framework is asked once for each mark and not once
- * for each cell.
+ * <p>One of these serves a whole table or card list, so the framework is asked once for each mark,
+ * not once for each cell.
  */
 final class OfferedVariations {
 
@@ -34,9 +33,6 @@ final class OfferedVariations {
   private static final String MARKS_FOLDER = "/marks/";
 
   private static final String LAYOUTS_FOLDER = "/layouts/";
-
-  /** On a layout that took the place of an older one: the name that one had. */
-  private static final String REPLACES = "replaces";
 
   /** Path of the view that renders a component, by the component's resource type. */
   private final Map<String, Optional<String>> viewPaths = new HashMap<>();
@@ -82,28 +78,6 @@ final class OfferedVariations {
   }
 
   /**
-   * Whether the site's framework has a look for an element, under its first name or a later one.
-   *
-   * @param element card, row, cell or heading the look is for.
-   * @param look first name of the look.
-   * @return False when the element is drawn in another one.
-   */
-  boolean hasLayout(@Nonnull final BaseSyntheticResource element, @Nonnull final String look) {
-    if (layout(element, look).isPresent()) {
-      return true;
-    }
-    final Resource layouts = layout(element, "").orElse(null);
-    if (layouts != null) {
-      for (final Resource layout : layouts.getChildren()) {
-        if (replaces(layout, look)) {
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-
-  /**
    * Whether the site's framework has a layout of exactly this name for an element. The framework
    * versions up to 0.2.11 have a layout for each kind of league cell and card; later ones, and
    * Bootstrap and Bulma, draw the same content in general ones.
@@ -113,32 +87,8 @@ final class OfferedVariations {
    * @return False when there is no such layout.
    */
   boolean hasLayoutNamed(@Nonnull final BaseSyntheticResource element, @Nonnull final String name) {
-    return layout(element, name).isPresent();
-  }
-
-  /**
-   * Whether a layout is the later name of a look on the site's framework. The same layout name can
-   * be another look on another framework version, so the layout itself says which one it replaces.
-   *
-   * @param element card, row, cell or heading the look is for.
-   * @param layout layout name to check.
-   * @param look first name of the look.
-   * @return True when the layout took the look's place.
-   */
-  boolean isLaterNameOf(@Nonnull final BaseSyntheticResource element, @Nonnull final String layout,
-      @Nonnull final String look) {
-    return layout(element, layout).filter(found -> replaces(found, look)).isPresent();
-  }
-
-  @Nonnull
-  private Optional<Resource> layout(@Nonnull final BaseSyntheticResource element,
-      @Nonnull final String name) {
-    return viewPath(element).map(view -> element.getResourceResolver()
-        .getResource(StringUtils.removeEnd(view + LAYOUTS_FOLDER + name, "/")));
-  }
-
-  private static boolean replaces(@Nonnull final Resource layout, @Nonnull final String look) {
-    return look.equals(layout.getValueMap().get(REPLACES, String.class));
+    return viewPath(element).map(view -> view + LAYOUTS_FOLDER + name)
+        .filter(path -> element.getResourceResolver().getResource(path) != null).isPresent();
   }
 
   @Nonnull

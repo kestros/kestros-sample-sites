@@ -38,21 +38,6 @@ final class LeagueCardElements {
   }
 
   /**
-   * Card layout for a card that has a look of its own: the one the author picked on the list
-   * ({@code cardLayout}), else the card's own.
-   *
-   * @param dataSource data source the card was built by
-   * @param ownLayout layout used when the author picked none
-   * @return Layout name.
-   */
-  @Nonnull
-  static String layout(@Nonnull final BaseSlingModelDataSource dataSource,
-      @Nonnull final String ownLayout) {
-    return StringUtils.defaultIfBlank(
-        dataSource.getResource().getValueMap().get("cardLayout", String.class), ownLayout);
-  }
-
-  /**
    * The layout a league card is shown in: the one the author picked on the list
    * ({@code cardLayout}); else, on a framework version that has it, the card's own; else the list's.
    *
@@ -70,21 +55,6 @@ final class LeagueCardElements {
         dataSource.getResource().getValueMap().get("cardLayout", String.class));
     return ownLayout != null && !picked
         && OfferedVariations.of(dataSource).hasLayoutNamed(card, ownLayout) ? ownLayout : listLayout;
-  }
-
-  /**
-   * Whether a card says what its own look shows: that look is picked on the list, or none is.
-   *
-   * @param card the card
-   * @param dataSource data source the card was built by
-   * @param look first name of the card's own layout; a framework version may have it under a later one
-   * @return True when the card says what its own look shows.
-   */
-  static boolean isShownIn(@Nonnull final BaseSyntheticResource card,
-      @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String look) {
-    final String picked = layout(dataSource, look);
-    return look.equals(picked)
-        || OfferedVariations.of(dataSource).isLaterNameOf(card, picked, look);
   }
 
   /**

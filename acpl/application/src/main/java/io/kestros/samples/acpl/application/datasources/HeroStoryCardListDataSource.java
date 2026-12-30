@@ -25,7 +25,7 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
 
   private static final Logger LOG = LoggerFactory.getLogger(HeroStoryCardListDataSource.class);
 
-  /** Its first name; framework 0.3.0 has it as {@code hero}. */
+  /** Layout the framework versions up to 0.2.11 have for it. */
   private static final String LOOK = "story-hero";
 
   @OSGiService
@@ -48,14 +48,10 @@ public class HeroStoryCardListDataSource extends AbstractLeagueCardListDataSourc
       return cards;
     }
     try {
-      final SyntheticStoryCard card = new SyntheticStoryCard(s.get("headline"), s.get("excerpt"),
+      cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"),
           storyImage(s.get("image")),
           ownStory ? "" : s.get("href"), s.get("category"), s.get("byline"), this, "card",
-          LOOK).withSecondButton("Full match stats", s.get("matchHref")).withOwnLayout(LOOK);
-      if (LeagueCardElements.isShownIn(card, this, LOOK) && offeredVariations().hasLayout(card, LOOK)) {
-        card.withButton("Read the full story →");
-      }
-      cards.add(card);
+          LOOK).withSecondButton("Full match stats", s.get("matchHref")).withOwnLayout(LOOK));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe

@@ -75,8 +75,7 @@ public class SquadTableDataSource extends AbstractLeagueTableDataSource {
                     "c-" + i + "-1"),
                 "portrait", p.get("name"), p.get("href"), p.get("portrait")),
             LeagueTableCells.asLink(
-                LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-2")
-                    ,
+                LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-2"),
                 "playerlink", p.get("name"), p.get("href"), null),
             cell(p.get("pos"), i, 3),
             cell(p.get("age"), i, 4).asNumeric(),
