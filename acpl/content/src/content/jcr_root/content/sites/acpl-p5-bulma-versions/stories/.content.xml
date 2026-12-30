@@ -12,17 +12,19 @@
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            <section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
+            <page-header-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <page-header jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <breadcrumbs jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/navigation/breadcrumbs"/>
                     <heading headingText="News &amp; Stories" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                     <intro text="Reports, features, and analysis from across the ACPL" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                 </page-header>
+            </page-header-section>
+            <content-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <featured kes:datasource="featured-story" layout="one-column" headingType="h2" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                     <stories kes:datasource="stories" excludeFeatured="true" headingType="h3" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 </content>
-            </section>
+            </content-section>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
     </jcr:content>

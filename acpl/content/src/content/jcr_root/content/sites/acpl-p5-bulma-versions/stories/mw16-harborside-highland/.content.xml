@@ -15,10 +15,12 @@
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            <section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
+            <hero-area-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <hero-area jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <hero kes:datasource="hero-story" story="page" layout="one-column" headingType="h1" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 </hero-area>
+            </hero-area-section>
+            <content-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <text text="&lt;p&gt;Harborside United claimed a 4-0 win over Highland Park in front of 16,989 at Park Stadium, a result that keeps the Matchweek 16 talking points coming.&lt;/p&gt;&lt;p&gt;The goals came from Stefan Korhonen (6&#39;), Mateo Reyes (48&#39;), Stefan Korhonen (59&#39;) and Kasper Beck (72&#39;).&lt;/p&gt;&lt;p&gt;The hosts saw 62% of the ball, registering 7 shots to the visitors&#39; 10, and referee S. Okafor kept the game flowing (14°C, clear).&lt;/p&gt;&lt;p&gt;Harborside United will feel the scoreline was a fair reflection of the contest, while Highland Park head home knowing the margins at this level remain unforgiving.&lt;/p&gt;&lt;p&gt;Attention now turns to the next round of fixtures, with both camps expected to rotate as the schedule tightens.&lt;/p&gt;" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/richtext"/>
                     <tag-1 text="Match Report" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
@@ -27,11 +29,13 @@
                     <tag-4 text="Matchweek 16" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                     <match href="/content/sites/acpl-p5-bulma-versions/matches/1355.html" text="Match centre →" variations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
                 </content>
+            </content-section>
+            <related-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <related jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                    <heading headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                    <heading headingText="Related Stories" headingType="h2" variations="[is-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                     <stories kes:datasource="related-stories" limit="3" headingType="h3" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 </related>
-            </section>
+            </related-section>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
     </jcr:content>

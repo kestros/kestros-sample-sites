@@ -15,10 +15,12 @@
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-            <section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
+            <hero-area-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <hero-area jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <hero kes:datasource="hero-story" story="page" layout="one-column" headingType="h1" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 </hero-area>
+            </hero-area-section>
+            <content-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <text text="&lt;p&gt;Matchweek 18 brings Highland Park to The Abbey, and hosts Saint Mary&#39;s FC know exactly what a result would mean; the whistle goes at 14:00.&lt;/p&gt;&lt;p&gt;The hosts will look to make home advantage count, while the visitors travel knowing points are precious at this stage of the season.&lt;/p&gt;&lt;p&gt;Team news is expected on the morning of the game; both camps reported clean bills of health after the last round.&lt;/p&gt;&lt;p&gt;Referee M. Fenton takes charge. Forecast: 9°C, light rain.&lt;/p&gt;" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/richtext"/>
                     <tag-1 text="Preview" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
@@ -27,11 +29,13 @@
                     <tag-4 text="Matchweek 18" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                     <match href="/content/sites/acpl-p5-bulma-versions/matches/1369.html" text="Match centre →" variations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button"/>
                 </content>
+            </content-section>
+            <related-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <related jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                    <heading headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
+                    <heading headingText="Related Stories" headingType="h2" variations="[is-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                     <stories kes:datasource="related-stories" limit="3" headingType="h3" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 </related>
-            </section>
+            </related-section>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
     </jcr:content>
