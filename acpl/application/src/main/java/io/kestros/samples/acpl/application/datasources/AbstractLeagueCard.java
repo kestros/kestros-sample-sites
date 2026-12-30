@@ -13,16 +13,16 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.apache.commons.lang3.StringUtils;
 
 /**
- * Base for the ACPL team-detail synthetic cards. Concrete subclasses supply a {@link #getLayout()}
- * name and plain-string getters that serialize into the synthetic resource value map (read as
- * {@code properties.*} by the matching card layout).
+ * Base for the ACPL league cards. Subclasses say what their title, image and link are through
+ * {@link #getCardTitleText()}, {@link #getCardImageSrc()} and {@link #getCardHref()}; those elements
+ * are built here, and every card layout can show them.
  *
- * <p>A UI framework that ships no card layout of its own falls through to the stock card layout,
- * which renders the {@link KestrosCard} element getters rather than {@code properties.*}. Subclasses
- * therefore say what their title, image and link are through {@link #getCardTitleText()},
- * {@link #getCardImageSrc()} and {@link #getCardHref()}, and those elements are built here.
+ * <p>A subclass' plain string getters stay in the resource for the card layouts of the released
+ * framework versions, which read them as {@code properties.*}. Later layouts show the card's own
+ * fields only.
  */
 public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
     implements KestrosCard {
@@ -32,12 +32,34 @@ public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
 
   private final BaseSlingModelDataSource cardDataSource;
 
+
   protected AbstractLeagueCard(@Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String resourcePrefix, @Nullable final String forcedResourceName)
       throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
     this.renderPath = dataSource.getResource().getPath();
     this.cardDataSource = dataSource;
+  }
+
+  @Nonnull
+  protected BaseSlingModelDataSource getCardDataSource() {
+    return cardDataSource;
+  }
+
+  /**
+   * The layout made for this kind of card in the framework versions up to 0.2.11. Null means none.
+   *
+   * @return Layout name or null.
+   */
+  @Nullable
+  protected String getOwnLayout() {
+    return null;
+  }
+
+  /** The layout picked on the list; else the card's own where the site's framework has it. */
+  @Override
+  public String getLayout() {
+    return LeagueCardElements.layout(this, cardDataSource, getOwnLayout(), super.getLayout());
   }
 
   /**
@@ -69,6 +91,27 @@ public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
   @Nullable
   protected String getCardImageSrc() {
     return null;
+  }
+
+  /**
+   * What the card's image shows, for someone who cannot see it.
+   *
+   * @return Alternative text or null.
+   */
+  @Nullable
+  protected String getCardImageAlt() {
+    return getCardTitleText();
+  }
+
+  /**
+   * Path of a club's crest.
+   *
+   * @param club club slug.
+   * @return Image path, or null when there is no club.
+   */
+  @Nullable
+  protected String crestOf(@Nullable final String club) {
+    return StringUtils.isBlank(club) ? null : getAssetRoot() + "/crests/" + club + ".svg";
   }
 
   /**
@@ -106,7 +149,7 @@ public abstract class AbstractLeagueCard extends BaseContainerSyntheticResource
   @Nullable
   @Override
   public KestrosImage getImageElement() {
-    return LeagueCardElements.image(getCardImageSrc(), getCardTitleText(), getCardHref(),
+    return LeagueCardElements.image(getCardImageSrc(), getCardImageAlt(), getCardHref(),
         cardDataSource);
   }
 

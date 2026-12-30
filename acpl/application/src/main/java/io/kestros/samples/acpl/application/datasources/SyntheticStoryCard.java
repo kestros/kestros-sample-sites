@@ -14,12 +14,13 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * A news "story" card rendered through the {@code story-card} card layout. Title / excerpt / image /
- * href / category are plain strings that serialize into the synthetic resource value map, so the
- * layout reads them as {@code properties.title} etc. (avoiding the data-source re-adaptation that
- * loses Java-side child elements). On a framework version with no story layout (p3's 0.0.1) the
- * stock card renders it instead, and reads the title, image and button group back as child
- * resources; see {@link #getChildElements()}.
+ * A news story as a basic card: headline, linked image, one line that starts with its category and
+ * byline and goes on with the excerpt, and a button to the story, plus a second button when the
+ * story has another page to point at.
+ *
+ * <p>Which card layout shows it is the author's choice on the list ({@code cardLayout}), never this
+ * card's (D-CMS-146). The plain string getters below exist for the ACPL framework versions up to
+ * 0.1.3 and 0.2.11, whose card layouts read them as {@code properties.*}.
  */
 public class SyntheticStoryCard extends BaseContainerSyntheticResource implements KestrosCard {
 
@@ -46,16 +47,28 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
     this.cardDataSource = dataSource;
   }
 
-  private String layoutOverride;
+  private String secondText;
+  private String secondHref;
 
-  @Override
-  public String getLayout() {
-    return layoutOverride != null ? layoutOverride : "story-card";
+  private String ownLayout = "story-card";
+
+  /** Names the layout made for this story in the framework versions up to 0.2.11. */
+  SyntheticStoryCard withOwnLayout(@Nonnull final String layout) {
+    this.ownLayout = layout;
+    return this;
   }
 
-  /** Composition override (e.g. story-lead / story-row on the front page). */
-  public SyntheticStoryCard withLayout(final String layout) {
-    this.layoutOverride = layout;
+  /** The layout picked on the list; else the story's own where the site's framework has it. */
+  @Override
+  public String getLayout() {
+    return LeagueCardElements.layout(this, cardDataSource, ownLayout, super.getLayout());
+  }
+
+  /** Adds a second button; a blank target adds none. */
+  public SyntheticStoryCard withSecondButton(@Nullable final String text,
+      @Nullable final String target) {
+    this.secondText = text;
+    this.secondHref = target;
     return this;
   }
 
@@ -92,7 +105,7 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
   @Nullable
   @Override
   public String getDescription() {
-    return excerpt;
+    return LeagueCardElements.line(category, byline, excerpt);
   }
 
   @Nullable
@@ -104,7 +117,8 @@ public class SyntheticStoryCard extends BaseContainerSyntheticResource implement
   @Nullable
   @Override
   public KestrosButtonGroup getButtonGroupElement() {
-    return LeagueCardElements.buttonGroup("Read more", href, cardDataSource);
+    return LeagueCardElements.buttonGroup("Read story →", href, secondText, secondHref,
+        cardDataSource);
   }
 
   /**

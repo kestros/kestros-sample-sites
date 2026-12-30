@@ -14,6 +14,8 @@ import org.osgi.service.component.annotations.Reference;
 @Component(service = TeamService.class, immediate = true)
 public class TeamServiceImpl extends AbstractDisplayService implements TeamService {
 
+  private static final String LEAGUE_NAME = "Atlantic Coast Premier League";
+
   private static final String[][] STAT_TILES = {
       {"p", "Played"}, {"w", "Won"}, {"d", "Drawn"}, {"l", "Lost"},
       {"gf", "GF"}, {"ga", "GA"}, {"gd", "GD"}, {"pts", "Points"}
@@ -33,8 +35,10 @@ public class TeamServiceImpl extends AbstractDisplayService implements TeamServi
     final Map<String, Object> standing = leagueDataService.getStanding(club);
     header.put("slug", club);
     header.put("name", str(c.get("name")));
-    header.put("place",
-        "Atlantic Coast Premier League — " + ordinal(asInt(standing.get("pos"))) + " Place");
+    final String rank = ordinal(asInt(standing.get("pos"))) + " Place";
+    header.put("league", LEAGUE_NAME);
+    header.put("rank", rank);
+    header.put("place", LEAGUE_NAME + " — " + rank);
     final StringBuilder meta = new StringBuilder(str(c.get("stadium")));
     if (!str(c.get("mgr")).isEmpty()) {
       meta.append(" · Manager: ").append(str(c.get("mgr")));
@@ -89,7 +93,7 @@ public class TeamServiceImpl extends AbstractDisplayService implements TeamServi
         row.put("assists", "");
       }
       row.put("portrait", portraitFor(name, contextPath));
-      row.put("href", base + "/players/" + str(p.get("slug")) + ".html");
+      row.put("href", playerHref(leagueDataService, str(p.get("slug")), contextPath));
       row.put("base", base);
       rows.add(row);
     }
@@ -122,12 +126,12 @@ public class TeamServiceImpl extends AbstractDisplayService implements TeamServi
     }
     final boolean home = club.equals(str(fixture.get("home")));
     final String oppSlug = str(home ? fixture.get("away") : fixture.get("home"));
-    card.put("oppSlug", oppSlug);
+    card.put("oppSlug", linkedClub(leagueDataService, oppSlug));
     card.put("oppName", leagueDataService.getClubName(oppSlug));
     card.put("meta", (home ? "Home" : "Away") + " · " + formatDateShort(str(fixture.get("date")))
         + " · " + str(fixture.get("kickoff")));
     card.put("base", siteRoot(contextPath));
-    card.put("href", siteRoot(contextPath) + "/matches/" + str(fixture.get("id")) + ".html");
+    card.put("href", matchHref(leagueDataService, str(fixture.get("id")), contextPath));
     return card;
   }
 
@@ -141,7 +145,7 @@ public class TeamServiceImpl extends AbstractDisplayService implements TeamServi
       final Object season = p.get("season");
       row.put("name", str(p.get("name")));
       row.put("goals", season instanceof Map ? str(((Map<?, ?>) season).get("goals")) : "0");
-      row.put("href", base + "/players/" + str(p.get("slug")) + ".html");
+      row.put("href", playerHref(leagueDataService, str(p.get("slug")), contextPath));
       row.put("base", base);
       rows.add(row);
     }
