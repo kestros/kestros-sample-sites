@@ -29,7 +29,7 @@
             <hero-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <hero jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <hero-heading headingText="Matchweek 18" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                    <featured kes:datasource="hero-story" layout="one-column" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                    <featured kes:datasource="hero-story" layout="one-column" buttonVariations="[is-small,is-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 </hero>
             </hero-section>
             <dashboard-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
@@ -61,7 +61,7 @@
             <stories-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <stories jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                     <stories-heading headingText="Latest Stories" headingType="h2" variations="[is-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                    <latest kes:datasource="stories" limit="3" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                    <latest kes:datasource="stories" limit="3" buttonVariations="[is-small,is-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                     <allstories href="/content/sites/acpl-p5-bulma-versions/stories.html" variations="[is-primary]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="All stories"/>
                 </stories>
             </stories-section>
