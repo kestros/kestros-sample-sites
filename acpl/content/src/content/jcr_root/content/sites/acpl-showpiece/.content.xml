@@ -27,7 +27,7 @@
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
             <fixtures-band variations="[ribbon]" layout="band" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <eyebrow variations="[eyebrow]" text="Matchweek 18, Thursday 19 February" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
-                <fixtures variations="[tile-row]" kes:datasource="fixtures" limit="6" clubs="all" rowDetail="short" layout="no-headings" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                <fixtures variations="[tile-row]" kes:datasource="fixtures" limit="6" clubs="all" rowDetail="short" layout="no-headings" clubNames="full" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
             </fixtures-band>
             <lead variations="[my-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <grid variations="[g-5]" layout="66-33" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">

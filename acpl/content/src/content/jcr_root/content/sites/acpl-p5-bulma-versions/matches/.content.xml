@@ -30,7 +30,7 @@
                         </column-1>
                         <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                             <fixtures-heading headingText="Next Fixtures" headingType="h2" variations="[is-4]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                            <table kes:datasource="fixtures" imageVariations="[is-24x24]" limit="6" variations="[is-fullwidth]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="fixtures" imageVariations="[is-24x24]" limit="6" variations="[is-fullwidth]" clubNames="full" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             <link href="/content/sites/acpl-p5-bulma-versions/schedule.html" text="Full schedule" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                         </column-2>
                     </grid>

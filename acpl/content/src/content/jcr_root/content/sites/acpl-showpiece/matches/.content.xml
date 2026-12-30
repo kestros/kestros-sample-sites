@@ -31,7 +31,7 @@
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <fixtures-heading headingText="Next Fixtures" headingType="h2" variations="[section-heading,mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                         <fixtures layout="panel" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                            <table kes:datasource="fixtures" limit="6" layout="no-headings" variations="[two-sides,mb-0]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                            <table kes:datasource="fixtures" limit="6" layout="no-headings" variations="[two-sides,mb-0]" clubNames="full" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                             <footer layout="panel-footer" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                                 <link href="/content/sites/acpl-showpiece/schedule.html" text="Full schedule" variations="[text-muted,text-decoration-none,small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             </footer>

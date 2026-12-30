@@ -39,7 +39,7 @@
 
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
                         <h headingText="Upcoming Fixtures" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                        <matches layout="responsive" kes:datasource="fixtures" limit="6" clubs="all" rowDetail="short" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                        <matches layout="responsive" kes:datasource="fixtures" limit="6" clubs="all" rowDetail="short" clubNames="full" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                         <all href="/content/sites/acpl-p3-datasources/schedule.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Full schedule"/>
                     </column-1>
 
