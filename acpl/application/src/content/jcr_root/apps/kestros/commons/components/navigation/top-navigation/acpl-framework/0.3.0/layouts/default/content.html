@@ -1,0 +1,22 @@
+<!--/* The logo goes to the site of the request until the model has getBrandHref() (#2757). */-->
+<sly data-sly-use.topNav="${'io.kestros.cms.components.basic.core.navigation.topnav.TopNavigationDataSourceComponent'}"
+     data-sly-use.context="${'io.kestros.cms.sitebuilding.api.models.ComponentRequestContext'}"
+     data-sly-test.homeHref="${context.currentPage.site.path && '{0}.html' @ format=[context.currentPage.site.path]}"/>
+<nav class="navbar navbar-expand-lg ${topNav.inlineVariations}">
+    <div class="container">
+        <a class="navbar-brand" href="${topNav.brandHref || homeHref}">
+            <sly data-sly-test="${topNav.image}" data-sly-resource="${topNav.image}"/>
+            ${topNav.brandName}
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <sly data-sly-list.item="${topNav.navigationLinks}">
+                    <sly data-sly-resource="${item}"/>
+                </sly>
+            </ul>
+        </div>
+    </div>
+</nav>

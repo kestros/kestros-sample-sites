@@ -37,6 +37,21 @@
                     <group>io.kestros.samples</group>
                     <accessControlHandling>ignore</accessControlHandling>
                     <filterSource>${basedir}/src/content/META-INF/vault/filter.xml</filterSource>
+                    <!-- The Bootstrap and Bulma sample sites use these two frameworks as they are:
+                         framework 0.0.2 on bootstrap-lib 1.0.1, framework 0.0.1 on bulma-lib 1.0.1
+                         (D-CMS-148). -->
+                    <dependencies>
+                        <dependency>
+                            <group>io.kestros.cms.community-hub-packages</group>
+                            <name>bootstrap</name>
+                            <version>[1.0.5,2.0.0)</version>
+                        </dependency>
+                        <dependency>
+                            <group>io.kestros.cms.community-hub-packages</group>
+                            <name>bulma</name>
+                            <version>[1.0.2-SNAPSHOT,2.0.0)</version>
+                        </dependency>
+                    </dependencies>
                 </configuration>
             </plugin>
         </plugins>

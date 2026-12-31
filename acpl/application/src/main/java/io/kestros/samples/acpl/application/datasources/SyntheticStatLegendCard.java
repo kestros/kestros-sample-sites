@@ -22,9 +22,16 @@ public class SyntheticStatLegendCard extends AbstractLeagueCard {
     this.awayName = awayName;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
+  protected String getOwnLayout() {
     return "stat-legend";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return homeName + " v " + awayName;
   }
 
   public String getHomeName() {

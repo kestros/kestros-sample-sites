@@ -22,12 +22,12 @@ public interface StandingsService {
   String getZone(int pos);
 
   /**
-   * Club cell data: slug, label, linkClass, base (site root from contextPath).
+   * Club cell data: slug (empty when the club has no page), label, linkClass, base (site root from
+   * contextPath).
    *
    * <p>The label is the full club name for "name" and "rich-name", and the abbreviation for
-   * anything else. A "rich-*" mode additionally tells the datasource to build a cell for the
-   * {@code club} table-cell layout, which exists from ACPL Framework 0.0.2 on; a page on 0.0.1 asks
-   * for plain "name" so the label renders as ordinary cell text.
+   * anything else. A "rich-*" mode additionally tells the datasource to build the cell from a crest
+   * image and a link to the club; any other mode renders the label as ordinary cell text.
    */
   Map<String, String> getClubCell(String slug, String displayMode, String contextPath);
 }

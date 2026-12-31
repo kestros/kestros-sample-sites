@@ -10,6 +10,7 @@ import javax.annotation.Nullable;
 public class SyntheticTableHeader extends BaseSyntheticResource implements KestrosTableHeader {
 
   private final String text;
+  private boolean numeric;
 
   public SyntheticTableHeader(@Nonnull String text,
       @Nonnull BaseSlingModelDataSource dataSource,
@@ -25,14 +26,13 @@ public class SyntheticTableHeader extends BaseSyntheticResource implements Kestr
     return text;
   }
 
-  private boolean numeric;
-
-  /** Numeric column headers right-align with their cells. */
+  /** Says the heading stands over figures. */
   public SyntheticTableHeader asNumeric() {
     this.numeric = true;
     return this;
   }
 
+  /** Whether figures stand under it; read by the ACPL framework versions up to 0.2.11. */
   public boolean getNumeric() {
     return numeric;
   }

@@ -17,7 +17,8 @@ import org.slf4j.LoggerFactory;
 /**
  * Goals as timeline dots on a minutes axis. Thin adapter over
  * {@link MatchService#getGoalRows} (which supplies leftPct/side/color); rendered by the
- * {@code timeline} list layout + {@code goal-dot} card layout.
+ * {@code timeline} list layout + {@code goal-dot} card layout, which the framework versions up to
+ * 0.2.11 have.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class MatchTimelineCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -40,7 +41,7 @@ public class MatchTimelineCardListDataSource extends AbstractLeagueCardListDataS
         : matchService.getGoalRows(getParam("match", ""), contextPath())) {
       try {
         cards.add(new SyntheticGoalCard(g.get("minute"), g.get("scorer"), g.get("href"),
-            g.get("teamSlug"), g.get("assist"), g.get("base"), g.get("side"), this, "tl",
+            g.get("teamSlug"), g.get("assist"), g.get("base"), g.get("side"), this, "card",
             "tl-" + i).asTimelineDot(g.get("leftPct"), g.get("color")));
         i++;
       } catch (final Exception e) {

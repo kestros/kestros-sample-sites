@@ -8,7 +8,7 @@ public interface ScheduleService {
 
   /**
    * Played matches grouped by matchweek, ascending. Each group: {@code matchweek} ("Matchweek N") +
-   * {@code matches} (list of row maps: homeSlug/homeName/homeRec, awaySlug/awayName/awayRec, href,
+   * {@code matches} (list of row maps: home/homeSlug/homeName/homeRec, away/awaySlug/…, href,
    * score, date).
    */
   List<Map<String, Object>> getResultsByMatchweek(String contextPath);
