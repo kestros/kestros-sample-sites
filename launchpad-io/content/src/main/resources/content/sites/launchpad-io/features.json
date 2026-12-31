@@ -21,8 +21,8 @@
         "heading": {
           "jcr:primaryType": "nt:unstructured",
           "sling:resourceType": "kestros/commons/components/content/heading",
-          "level": "h1",
-          "text": "Features"
+          "headingType": "h1",
+          "headingText": "Features"
         },
         "text": {
           "jcr:primaryType": "nt:unstructured",
@@ -46,8 +46,8 @@
               "heading": {
                 "jcr:primaryType": "nt:unstructured",
                 "sling:resourceType": "kestros/commons/components/content/heading",
-                "level": "h3",
-                "text": "Continuous Deployment"
+                "headingType": "h3",
+                "headingText": "Continuous Deployment"
               },
               "text": {
                 "jcr:primaryType": "nt:unstructured",
@@ -61,8 +61,8 @@
               "heading": {
                 "jcr:primaryType": "nt:unstructured",
                 "sling:resourceType": "kestros/commons/components/content/heading",
-                "level": "h3",
-                "text": "Global CDN"
+                "headingType": "h3",
+                "headingText": "Global CDN"
               },
               "text": {
                 "jcr:primaryType": "nt:unstructured",
@@ -89,8 +89,8 @@
               "heading": {
                 "jcr:primaryType": "nt:unstructured",
                 "sling:resourceType": "kestros/commons/components/content/heading",
-                "level": "h3",
-                "text": "Database Management"
+                "headingType": "h3",
+                "headingText": "Database Management"
               },
               "text": {
                 "jcr:primaryType": "nt:unstructured",
@@ -104,8 +104,8 @@
               "heading": {
                 "jcr:primaryType": "nt:unstructured",
                 "sling:resourceType": "kestros/commons/components/content/heading",
-                "level": "h3",
-                "text": "Team Collaboration"
+                "headingType": "h3",
+                "headingText": "Team Collaboration"
               },
               "text": {
                 "jcr:primaryType": "nt:unstructured",
