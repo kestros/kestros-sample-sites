@@ -172,20 +172,11 @@
                         >
                             <card
                                     description="Retirement, education funding, insurance review, and estate transfer. A single plan that covers the whole picture and gets updated when anything changes."
+                                    headingText="Financial Planning"
+                                    headingType="h5"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
-                            >
-                                <titleElement
-                                        headingText="Financial Planning"
-                                        headingType="h5"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
-                                <image
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="kestros/commons/components/content/image"
-                                />
-                            </card>
+                            />
                         </column-1>
                         <column-2
                                 jcr:primaryType="nt:unstructured"
@@ -193,20 +184,11 @@
                         >
                             <card
                                     description="Diversified portfolios built on boring, evidence-based strategies. Regular rebalancing and tax-loss harvesting. No market timing, no stock picking, no story stocks."
+                                    headingText="Investment Management"
+                                    headingType="h5"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
-                            >
-                                <titleElement
-                                        headingText="Investment Management"
-                                        headingType="h5"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
-                                <image
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="kestros/commons/components/content/image"
-                                />
-                            </card>
+                            />
                         </column-2>
                         <column-3
                                 jcr:primaryType="nt:unstructured"
@@ -214,20 +196,11 @@
                         >
                             <card
                                     description="Social Security optimization, withdrawal sequencing, and income modeling for the first ten years of retirement, which is where most of the hard decisions live."
+                                    headingText="Retirement Planning"
+                                    headingType="h5"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
-                            >
-                                <titleElement
-                                        headingText="Retirement Planning"
-                                        headingType="h5"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
-                                <image
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="kestros/commons/components/content/image"
-                                />
-                            </card>
+                            />
                         </column-3>
                     </grid>
                     <all-services
@@ -618,20 +591,11 @@
                             >
                                 <card
                                         description="Cash flow planning, retirement modeling, education funding, insurance review, and estate transfer. One plan that covers all of it, written in plain English."
+                                        headingText="Comprehensive Financial Planning"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Comprehensive Financial Planning"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -639,20 +603,11 @@
                             >
                                 <card
                                         description="Globally diversified portfolios, tax-aware rebalancing, and evidence-based fund selection. No stock picking. No market timing. No &quot;house view&quot;."
+                                        headingText="Investment Management"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Investment Management"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -660,20 +615,11 @@
                             >
                                 <card
                                         description="Social Security timing, withdrawal sequencing, Roth conversion analysis, and required-minimum-distribution coordination. The years between 60 and 73 are where we spend the most time."
+                                        headingText="Retirement Income Planning"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Retirement Income Planning"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -702,20 +648,11 @@
                             >
                                 <card
                                         description="Year-round tax-loss harvesting, capital gains coordination, and multi-year projections so a decision in April is not a surprise in December."
+                                        headingText="Tax Planning"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Tax Planning"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -723,20 +660,11 @@
                             >
                                 <card
                                         description="Beneficiary reviews, gifting strategies, charitable planning, and working alongside your estate attorney on the documents they prepare."
+                                        headingText="Estate &amp; Legacy Planning"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Estate &amp; Legacy Planning"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -744,20 +672,11 @@
                             >
                                 <card
                                         description="Entity structure, retirement plan design, succession planning, and modeling the sale of a business before the offer is on the table."
+                                        headingText="Business Owner Planning"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Business Owner Planning"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -832,15 +751,11 @@
                             >
                                 <card
                                         description="Sarah started Northstar in 2008 after ten years at a large wirehouse in Manhattan. She is the founding partner and most of her clients are families in the five years either side of retirement. She is a CFP and holds an MBA from Wharton. Outside the office she coaches her daughter's hockey team badly."
+                                        headingText="Sarah Chen, CFP"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
                                 >
-                                    <titleElement
-                                            headingText="Sarah Chen, CFP"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
                                     <image
                                             altText="Sarah Chen, founding partner"
                                             imagePath="/content/assets/team/nf-headshot-sarah.svg"
@@ -855,15 +770,11 @@
                             >
                                 <card
                                         description="Marcus runs the investment side of the practice. Before joining Northstar in 2015 he managed portfolios at a $15B asset manager, which is the kind of job that teaches you to be allergic to market timing. He is a CFA and a CFP. He writes most of the quarterly notes that go to clients."
+                                        headingText="Marcus Thompson, CFA, CFP"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
                                 >
-                                    <titleElement
-                                            headingText="Marcus Thompson, CFA, CFP"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
                                     <image
                                             altText="Marcus Thompson, investment partner"
                                             imagePath="/content/assets/team/nf-headshot-marcus.svg"
@@ -878,15 +789,11 @@
                             >
                                 <card
                                         description="Elena leads the planning and tax work. She came to Northstar from a regional CPA firm where she spent eight years untangling complicated returns for business owners and inheritors. CPA and Personal Financial Specialist credentials. The rest of the firm asks her questions before we answer them."
+                                        headingText="Elena Rodriguez, CPA, PFS"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
                                 >
-                                    <titleElement
-                                            headingText="Elena Rodriguez, CPA, PFS"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
                                     <image
                                             altText="Elena Rodriguez, planning lead"
                                             imagePath="/content/assets/team/nf-headshot-elena.svg"
@@ -994,20 +901,11 @@
                             >
                                 <card
                                         description="100 percent employee-owned, no parent company, no sales quotas, no products to push. If someone else would be a better fit we will say so."
+                                        headingText="Independence"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Independence"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1015,20 +913,11 @@
                             >
                                 <card
                                         description="Plain-English explanations of fees, conflicts, and the reasoning behind every recommendation. If a client cannot explain it back to us we have not finished the conversation."
+                                        headingText="Transparency"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Transparency"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1036,20 +925,11 @@
                             >
                                 <card
                                         description="Average client tenure is 14 years. We make decisions with that in mind. Short-term thinking does not survive the first review."
+                                        headingText="Long-term focus"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Long-term focus"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1173,20 +1053,11 @@
                             >
                                 <card
                                         description="Northstar Financial Advisors 1200 Market Street, Suite 800 Philadelphia, PA 19107"
+                                        headingText="Address"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Address"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1194,20 +1065,11 @@
                             >
                                 <card
                                         description="(215) 555-0142"
+                                        headingText="Phone"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Phone"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1215,20 +1077,11 @@
                             >
                                 <card
                                         description="Monday – Friday: 9:00am – 6:00pm Weekends: by appointment"
+                                        headingText="Hours"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Hours"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1340,20 +1193,11 @@
                             >
                                 <card
                                         description="30 minutes, no cost. We ask what brought you in today and what is keeping you up at night. You ask us anything you want, and we decide together whether it is a fit."
+                                        headingText="First call"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="First call"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1361,20 +1205,11 @@
                             >
                                 <card
                                         description="We send a short secure checklist of statements, tax returns, insurance policies, and estate documents. You upload what you have. We do the organizing from there."
+                                        headingText="Gathering the picture"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Gathering the picture"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1382,20 +1217,11 @@
                             >
                                 <card
                                         description="Two meetings, three weeks apart. The first covers what we found and how we are thinking about the tradeoffs. The second is the written plan and our specific recommendations."
+                                        headingText="The written plan"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="The written plan"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1424,20 +1250,11 @@
                             >
                                 <card
                                         description="We run the plan with you. Opening accounts, moving assets, rebalancing portfolios, and coordinating with your CPA and attorney on anything that touches their world."
+                                        headingText="Running the plan"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Running the plan"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1445,20 +1262,11 @@
                             >
                                 <card
                                         description="Quarterly portfolio updates, semi-annual check-ins, annual deep reviews. Plus unlimited calls when life does something you were not expecting."
+                                        headingText="Ongoing reviews"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Ongoing reviews"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1466,20 +1274,11 @@
                             >
                                 <card
                                         description="A new baby, a job change, an inheritance, a market panic, or a big purchase that feels too big to make alone. You already have a team that knows the whole picture."
+                                        headingText="When life happens"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="When life happens"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1554,20 +1353,11 @@
                             >
                                 <card
                                         description="Five to fifteen years from retirement, trying to answer &quot;do I have enough?&quot; We model multiple retirement dates and spending scenarios so the answer is specific."
+                                        headingText="Pre-Retirees (50–65)"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Pre-Retirees (50–65)"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1575,20 +1365,11 @@
                             >
                                 <card
                                         description="Succession planning, entity structure, retirement plan design, and eventual sale."
+                                        headingText="Business Owners"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Business Owners"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1596,20 +1377,11 @@
                             >
                                 <card
                                         description="Late-start savers with high income, student debt, and complex benefits. 403(b)/457 coordination, disability coverage."
+                                        headingText="Physicians &amp; Professionals"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Physicians &amp; Professionals"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1638,20 +1410,11 @@
                             >
                                 <card
                                         description="Estate planning, gifting strategies, 529 funding, and preparing the next generation for inherited wealth."
+                                        headingText="Multi-Generational Families"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Multi-Generational Families"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1659,20 +1422,11 @@
                             >
                                 <card
                                         description="Sudden wealth from an inheritance brings tax, estate, and emotional considerations. We help you take the time to make good decisions."
+                                        headingText="Recent Inheritors"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Recent Inheritors"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1680,20 +1434,11 @@
                             >
                                 <card
                                         description="Job change, sabbatical, early retirement. We help you evaluate the financial side of life decisions."
+                                        headingText="Career Transitioners"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Career Transitioners"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1768,20 +1513,11 @@
                             >
                                 <card
                                         description="1.00% per year on assets under management. Includes the ongoing financial plan and all the planning work that goes with it."
+                                        headingText="Up to $1M"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Up to $1M"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1789,20 +1525,11 @@
                             >
                                 <card
                                         description="0.75% per year on the portion above one million. Adds annual tax-projection reviews."
+                                        headingText="$1M – $3M"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="$1M – $3M"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1810,20 +1537,11 @@
                             >
                                 <card
                                         description="0.50% per year on the portion above three million. Adds quarterly portfolio reviews and dedicated CPA coordination."
+                                        headingText="$3M – $5M"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="$3M – $5M"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1852,20 +1570,11 @@
                             >
                                 <card
                                         description="$5,000 to $8,000 depending on complexity. One-time engagement, 90-day delivery, a written plan at the end."
+                                        headingText="Comprehensive Plan"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Comprehensive Plan"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -1873,20 +1582,11 @@
                             >
                                 <card
                                         description="$350 per hour for specific questions or a second opinion on something you are already considering."
+                                        headingText="Project Work"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Project Work"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -1894,20 +1594,11 @@
                             >
                                 <card
                                         description="From $4,500 per year. Quarterly check-ins and unlimited calls for clients who do not want an AUM relationship."
+                                        headingText="Annual Retainer"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Annual Retainer"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -1982,20 +1673,11 @@
                             >
                                 <card
                                         description="Yes. Northstar Financial Advisors is a Registered Investment Advisor legally bound to act in the client's best interest on every recommendation."
+                                        headingText="Are you a fiduciary?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Are you a fiduciary?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2003,20 +1685,11 @@
                             >
                                 <card
                                         description="We are paid only by our clients. We do not earn commissions from mutual funds, insurance products, or anyone else. The fee you pay us is the only money we make from our work with you."
+                                        headingText="What does &quot;fee-only&quot; mean?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="What does &quot;fee-only&quot; mean?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2024,20 +1697,11 @@
                             >
                                 <card
                                         description="Yes. The firm is 100 percent employee-owned. There is no parent company, no revenue-sharing with a broker-dealer, and no product shelf anyone is pushing us to sell."
+                                        headingText="Are you independent?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Are you independent?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -2066,20 +1730,11 @@
                             >
                                 <card
                                         description="$500,000 in investable assets for a standard AUM relationship. Planning-only engagements have no minimum."
+                                        headingText="Do you have an account minimum?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Do you have an account minimum?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2087,20 +1742,11 @@
                             >
                                 <card
                                         description="Formal reviews happen quarterly and annually. Outside those, as often as you need. Clients tend to call a few extra times a year when life does something unexpected."
+                                        headingText="How often will we meet?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="How often will we meet?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2108,20 +1754,11 @@
                             >
                                 <card
                                         description="At Charles Schwab or Fidelity, in your own name. We never take custody. You can see your accounts on the custodian's own app any time you want."
+                                        headingText="Where are my assets held?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Where are my assets held?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -2150,20 +1787,11 @@
                             >
                                 <card
                                         description="We offer second-opinion engagements for a flat fee. No pressure to switch firms at the end of it."
+                                        headingText="What if I already have an advisor?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="What if I already have an advisor?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2171,20 +1799,11 @@
                             >
                                 <card
                                         description="We have a succession plan in place with a neighbouring Philadelphia RIA. If something happens to your advisor the relationship continues uninterrupted."
+                                        headingText="What if something happens to my advisor?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="What if something happens to my advisor?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2192,20 +1811,11 @@
                             >
                                 <card
                                         description="A 30-minute call, free, from the contact page. It is the best way to find out whether the firm is a fit for your situation, and the only way we start any engagement."
+                                        headingText="How do I get started?"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="How do I get started?"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -2280,20 +1890,11 @@
                             >
                                 <card
                                         description="Published March 2026. How we structure withdrawals across taxable, tax-deferred, and Roth accounts to minimize lifetime taxes."
+                                        headingText="The Retirement Paycheck: Building Income from a Portfolio"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="The Retirement Paycheck: Building Income from a Portfolio"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2301,20 +1902,11 @@
                             >
                                 <card
                                         description="Published February 2026. Exchange funds, charitable remainder trusts, direct indexing, 10b5-1 plans, and plain old selling."
+                                        headingText="Concentrated Stock: Five Ways to Diversify Without a Tax Bill"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Concentrated Stock: Five Ways to Diversify Without a Tax Bill"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2322,20 +1914,11 @@
                             >
                                 <card
                                         description="Published January 2026. A look at the historical accuracy of market forecasts and what we focus on instead."
+                                        headingText="Why We Don't Forecast the Market"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Why We Don't Forecast the Market"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -2364,20 +1947,11 @@
                             >
                                 <card
                                         description="Published December 2025. How spousal benefits, longevity, and tax brackets change the math."
+                                        headingText="Social Security Timing: It's Not Just About the Break-Even"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Social Security Timing: It's Not Just About the Break-Even"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2385,20 +1959,11 @@
                             >
                                 <card
                                         description="Published November 2025. Duration risk, reinvestment risk, and why we still hold bonds."
+                                        headingText="What a Rising-Rate Environment Means for Bond Allocations"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="What a Rising-Rate Environment Means for Bond Allocations"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2406,20 +1971,11 @@
                             >
                                 <card
                                         description="Published October 2025. The years between retirement and Social Security are often the best window for conversions."
+                                        headingText="The Roth Conversion Window: Timing and Tax Brackets"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="The Roth Conversion Window: Timing and Tax Brackets"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -2494,20 +2050,11 @@
                             >
                                 <card
                                         description="A dual-income couple in their mid-fifties assumed they would work until 67. When we modelled their actual spending we found they could stop at 64 by reshaping two 401(k) withdrawals and delaying Social Security by three years. The plan saved them 28 months."
+                                        headingText="The Martins: Retiring Three Years Earlier"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="The Martins: Retiring Three Years Earlier"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2515,20 +2062,11 @@
                             >
                                 <card
                                         description="A founder selling her services firm for $4M came to us in the middle of the M&amp;A negotiation. We coordinated with her CPA and attorney on the deal structure, ran tax projections on three exit scenarios, and built a post-sale withdrawal schedule before the wire cleared."
+                                        headingText="A Business Owner's Exit"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="A Business Owner's Exit"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2536,20 +2074,11 @@
                             >
                                 <card
                                         description="A client inherited $1.2M across a taxable brokerage, an inherited IRA, and a small trust. We consolidated the portfolio, built a ten-year RMD schedule for the inherited account, and set up a donor-advised fund to handle a year of unusually high income."
+                                        headingText="Inheriting Complexity"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Inheriting Complexity"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -2624,20 +2153,11 @@
                             >
                                 <card
                                         description="Two-page Client Relationship Summary describing our services, fees, conflicts, and disciplinary history. (Placeholder PDF link.)"
+                                        headingText="Form CRS"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Form CRS"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2645,20 +2165,11 @@
                             >
                                 <card
                                         description="Our firm brochure. Full description of services, fees, conflicts of interest, and business practices. (Placeholder PDF link.)"
+                                        headingText="Form ADV Part 2A"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Form ADV Part 2A"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2666,20 +2177,11 @@
                             >
                                 <card
                                         description="Advisor brochure supplements for each of our advisors, including their education and professional history. (Placeholder PDF link.)"
+                                        headingText="Form ADV Part 2B"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Form ADV Part 2B"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
@@ -2708,20 +2210,11 @@
                             >
                                 <card
                                         description="How we collect, use, and protect your personal information. We never sell client data."
+                                        headingText="Privacy Policy"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Privacy Policy"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-1>
                             <column-2
                                     jcr:primaryType="nt:unstructured"
@@ -2729,20 +2222,11 @@
                             >
                                 <card
                                         description="Our plan for maintaining service in the event of a significant business disruption."
+                                        headingText="Business Continuity"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Business Continuity"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-2>
                             <column-3
                                     jcr:primaryType="nt:unstructured"
@@ -2750,20 +2234,11 @@
                             >
                                 <card
                                         description="The standards of conduct we hold ourselves to in every client engagement."
+                                        headingText="Code of Ethics"
+                                        headingType="h3"
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="/libs/kestros/commons/components/content/card"
-                                >
-                                    <titleElement
-                                            headingText="Code of Ethics"
-                                            headingType="h3"
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                    />
-                                    <image
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="kestros/commons/components/content/image"
-                                    />
-                                </card>
+                                />
                             </column-3>
                         </grid>
                     </container>
