@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="League styles"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}true">
+    <section-heading jcr:primaryType="kes:ComponentVariation"
+                    jcr:title="Section heading"
+                    jcr:description="ACPL's heading style for a page section."
+                    inline="true"/>
+    <footer-heading jcr:primaryType="kes:ComponentVariation"
+                   jcr:title="Footer heading"
+                   jcr:description="Small heading style used in the site footer."
+                   inline="true"/>
+    <hero-category jcr:primaryType="kes:ComponentVariation"
+                  jcr:title="Hero category label"
+                  jcr:description="Small label above the hero headline."
+                  inline="true"/>
+    <hero-dek jcr:primaryType="kes:ComponentVariation"
+             jcr:title="Hero summary"
+             jcr:description="The short summary line under the hero headline."
+             inline="true"/>
+    <story-category jcr:primaryType="kes:ComponentVariation"
+                   jcr:title="Story category label"
+                   jcr:description="Small label naming a news story's category."
+                   inline="true"/>
+    <card-text jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Card text"
+              jcr:description="Paragraph spacing for text inside a card."
+              inline="true"/>
+    <breadcrumb-sep jcr:primaryType="kes:ComponentVariation"
+                   jcr:title="Breadcrumb separator"
+                   jcr:description="The divider between breadcrumb links."
+                   inline="true"/>
+</jcr:root>
