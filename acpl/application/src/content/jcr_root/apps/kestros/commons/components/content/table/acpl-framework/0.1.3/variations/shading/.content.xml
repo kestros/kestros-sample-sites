@@ -17,8 +17,4 @@
                 jcr:title="Highlight row on hover"
                 jcr:description="Shades the row under the pointer."
                 inline="true"/>
-    <table-dark jcr:primaryType="kes:ComponentVariation"
-               jcr:title="Dark"
-               jcr:description="Light text on a dark table."
-               inline="true"/>
 </jcr:root>

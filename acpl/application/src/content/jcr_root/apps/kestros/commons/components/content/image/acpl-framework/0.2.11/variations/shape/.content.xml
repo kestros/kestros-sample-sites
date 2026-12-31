@@ -6,7 +6,7 @@
           jcr:description=""
           mutuallyExclusive="{Boolean}true">
     <rounded jcr:primaryType="kes:ComponentVariation"
-            jcr:title="Rounded corners"
+            jcr:title="Rounded"
             jcr:description="Softens the corners."
             inline="true"/>
     <rounded-circle jcr:primaryType="kes:ComponentVariation"

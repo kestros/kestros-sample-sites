@@ -11,6 +11,6 @@
          inline="true"/>
     <mb-0 jcr:primaryType="kes:ComponentVariation"
          jcr:title="Margin below, none"
-         jcr:description="Removes the gap under this component."
+         jcr:description="Removes the outer gap below."
          inline="true"/>
 </jcr:root>
