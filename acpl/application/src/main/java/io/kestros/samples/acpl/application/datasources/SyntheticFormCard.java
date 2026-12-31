@@ -7,7 +7,7 @@ import javax.annotation.Nullable;
 
 /**
  * A single recent-form result badge (W/D/L + Bootstrap badge class), rendered by the
- * {@code form-badge} card layout. {@code title} carries the opponent and score for a hover tooltip.
+ * {@code badge} card layout. {@code title} carries the opponent and score for a hover tooltip.
  */
 public class SyntheticFormCard extends AbstractLeagueCard {
 
@@ -25,9 +25,22 @@ public class SyntheticFormCard extends AbstractLeagueCard {
     this.title = title;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
+  protected String getOwnLayout() {
     return "form-badge";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return result;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return title;
   }
 
   public String getResult() {

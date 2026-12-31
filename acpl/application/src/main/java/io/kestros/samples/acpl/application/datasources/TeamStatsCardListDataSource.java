@@ -17,7 +17,7 @@ import org.slf4j.LoggerFactory;
 /**
  * Season-statistics tiles for a team-detail page. Thin adapter over
  * {@link TeamService#getTeamStatTiles}; each tile is a {@link SyntheticStatCard} rendered by the
- * {@code stat-tile} card layout.
+ * {@code figure} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TeamStatsCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -39,7 +39,7 @@ public class TeamStatsCardListDataSource extends AbstractLeagueCardListDataSourc
     for (final Map<String, String> tile : teamService.getTeamStatTiles(getTeam())) {
       try {
         cards.add(new SyntheticStatCard(tile.get("value"), tile.get("label"),
-            this, "stat", "stat-" + i));
+            this, "card", "stat-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

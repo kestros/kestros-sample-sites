@@ -52,7 +52,7 @@ public class StandingsServiceImplTest {
     assertNotEquals(leagueDataService.getClubShort(SLUG), cell.get("label"));
   }
 
-  /** {@code rich-name} is unchanged — p4 and p5 still use it against the {@code club} layout. */
+  /** {@code rich-name} is unchanged — the original site still uses it against the {@code club} layout. */
   @Test
   public void richNameStillGivesTheFullNameAndTheRichLinkClass() {
     final Map<String, String> cell = service.getClubCell(SLUG, "rich-name", CONTEXT_PATH);

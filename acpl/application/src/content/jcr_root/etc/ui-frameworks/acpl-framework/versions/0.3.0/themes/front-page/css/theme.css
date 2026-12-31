@@ -1,0 +1,44 @@
+/* Front page: light, newspaper */
+:root {
+  --look-heading: 'Newsreader', Georgia, serif;
+  --look-body: 'Libre Franklin', system-ui, sans-serif;
+  --look-page: #fff;
+  --look-ink: #101c33;
+  --look-text: #4a566b;
+  --look-line: #cfd5df;
+}
+.logo-nav { border-bottom: 1px solid var(--look-ink); padding: .9rem 0; }
+.logo-nav-name { font-size: 1.75rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.05; }
+.logo-nav .nav-link { font-weight: 500; }
+.logo-nav-img { height: 52px; }
+.ribbon { border-bottom: 1px solid var(--look-line); padding: 0; }
+.ribbon .tile-row tr { border-left: 1px solid var(--look-line); padding: .75rem .9rem .8rem; }
+.ribbon .tile-row tr:last-child { border-right: 1px solid var(--look-line); }
+.ribbon .tile-row tr:hover { background: #f3f5f8; }
+.ribbon .tile-row td { font-size: .875rem; }
+.ribbon .tile-row td:nth-child(2) p { font-family: var(--look-body); font-size: .9375rem; font-weight: 700; color: var(--look-accent); }
+.block-heading { font-weight: 600; letter-spacing: -.01em; }
+.section-title { border-top: 3px solid var(--look-ink); padding-top: .7rem; }
+.section-title .block-heading { font-size: 1.5rem; }
+.eyebrow { color: var(--look-accent); }
+.headline-card-body { padding-top: 1.25rem; }
+.headline-card-title { margin: .3rem 0 0; font-size: clamp(1.5rem, 9cqi, 4rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.02; }
+.headline-card-text { margin: .9rem 0 0; max-width: 38em; font-family: var(--look-heading); font-size: 1.3125rem; line-height: 1.45; color: #2b374c; }
+.versus-compact { padding-bottom: 1.25rem; }
+.image-card .card-title { font-weight: 600 !important; letter-spacing: -.01em; }
+.row-card-text { color: var(--look-text); }
+.score-list td:nth-child(2) a { font-weight: 600; }
+@media (max-width: 1199.98px) { .ribbon .tile-row tr:nth-child(n+4) { border-top: 1px solid var(--look-line); } }
+@media (max-width: 576px) { .logo-nav-name { font-size: 1.2rem; max-width: 11rem; } .logo-nav-img { height: 42px; } .ribbon .tile-row tr:nth-child(n+3) { border-top: 1px solid var(--look-line); } }
+.headline-card-img { aspect-ratio: 2 / 1; object-position: 50% 100%; }
+.ribbon .eyebrow { padding: .6rem 0 .5rem; color: var(--look-ink); }
+.ribbon .tile-row { border-top: 1px solid var(--look-line); }
+@media (max-width: 340px) { .ribbon .tile-row td { font-size: .75rem; } }
+/* pages below the home page */
+:is(h1, h2, h3, h4, h5, h6).section-heading { border-top: 3px solid var(--look-ink); padding-top: .7rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; }
+.band.bg-primary h1, .band.bg-primary h2, .banner-header-title, .hero-headline, .featured-card .h2, .profile-header-title { font-weight: 600 !important; letter-spacing: -.02em; }
+/* the menu marks the current page */
+.logo-nav .nav-link.active { color: var(--look-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+/* The body font is wide: a seven-column table needs tighter cells on a phone. */
+@container (max-width: 25rem) { .table-acpl.bold-last-column:has(td:nth-child(7)) :is(th, td) { padding-inline: .15rem; font-size: .75rem; } .table-acpl.bold-last-column:has(td:nth-child(7)) td:nth-child(2):has(a + a) { padding-left: 1.75rem; } }
+@container (max-width: 22rem) { .table-acpl.bold-last-column:has(td:nth-child(7)) :is(th, td) { padding-inline: .1rem; font-size: .6875rem; } }

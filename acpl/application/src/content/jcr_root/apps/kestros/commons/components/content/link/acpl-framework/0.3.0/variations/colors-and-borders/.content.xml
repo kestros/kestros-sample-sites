@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="Colors and Borders"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <text-dark jcr:primaryType="kes:ComponentVariation"
+              jcr:title="Dark text"
+              jcr:description="Colours the text dark."
+              inline="true"/>
+    <text-white jcr:primaryType="kes:ComponentVariation"
+               jcr:title="White text"
+               jcr:description="Colours the text white."
+               inline="true"/>
+    <text-white-50 jcr:primaryType="kes:ComponentVariation"
+                  jcr:title="Faded white text"
+                  jcr:description="Half-transparent white, for dark backgrounds."
+                  inline="true"/>
+    <text-muted jcr:primaryType="kes:ComponentVariation"
+               jcr:title="Muted text"
+               jcr:description="Grey, low-emphasis text."
+               inline="true"/>
+    <text-decoration-none jcr:primaryType="kes:ComponentVariation"
+                         jcr:title="No underline"
+                         jcr:description="Removes the underline from links."
+                         inline="true"/>
+</jcr:root>
