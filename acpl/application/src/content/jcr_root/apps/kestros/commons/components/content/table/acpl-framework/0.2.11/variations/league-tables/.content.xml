@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0"
+          xmlns:kes="http://kestros.io/kes/1.0"
+          jcr:primaryType="kes:ComponentVariationGroup"
+          jcr:title="League tables"
+          jcr:description=""
+          mutuallyExclusive="{Boolean}false">
+    <table-acpl jcr:primaryType="kes:ComponentVariation"
+               jcr:title="League look"
+               jcr:description="ACPL's colors and spacing for tables."
+               inline="true"/>
+    <league-table jcr:primaryType="kes:ComponentVariation"
+                 jcr:title="Full standings"
+                 jcr:description="Layout for the full standings table."
+                 inline="true"/>
+    <standings-widget jcr:primaryType="kes:ComponentVariation"
+                     jcr:title="Home-page standings"
+                     jcr:description="Compact look for the short home-page table."
+                     inline="true"/>
+</jcr:root>
