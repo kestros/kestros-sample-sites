@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Current-season statistic tiles for a player-detail page. Thin adapter over
- * {@link PlayerService#getPlayerStatTiles}; reuses {@link SyntheticStatCard} + the {@code stat-tile}
+ * {@link PlayerService#getPlayerStatTiles}; reuses {@link SyntheticStatCard} + the {@code figure}
  * card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
@@ -37,10 +37,10 @@ public class PlayerStatsCardListDataSource extends AbstractLeagueCardListDataSou
     }
     int i = 0;
     for (final Map<String, String> tile
-        : playerService.getPlayerStatTiles(getParam("player", "harborside-mateo-reyes"))) {
+        : playerService.getPlayerStatTiles(PagePlayer.of(getRequest(), getResource()))) {
       try {
         cards.add(new SyntheticStatCard(tile.get("value"), tile.get("label"),
-            this, "stat", "pstat-" + i));
+            this, "card", "pstat-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

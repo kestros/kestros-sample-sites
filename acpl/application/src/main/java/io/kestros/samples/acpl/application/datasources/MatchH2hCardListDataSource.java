@@ -41,7 +41,7 @@ public class MatchH2hCardListDataSource extends AbstractLeagueCardListDataSource
       try {
         cards.add(new SyntheticMatchCard("result-row", m.get("base"), m.get("href"),
             m.get("homeSlug"), m.get("homeShort"), m.get("homeName"), m.get("awaySlug"),
-            m.get("awayShort"), m.get("awayName"), m.get("mid"), this, "h2h", "h2h-" + i)
+            m.get("awayShort"), m.get("awayName"), m.get("mid"), this, "card", "h2h-" + i)
             .withSubText(m.get("subText")));
         i++;
       } catch (final Exception e) {
