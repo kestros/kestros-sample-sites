@@ -39,7 +39,7 @@
         <dependency>
             <groupId>io.kestros.cms</groupId>
             <artifactId>kestros-site-building-api</artifactId>
-            <version>0.1.13-SNAPSHOT</version>
+            <version>0.1.14-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
