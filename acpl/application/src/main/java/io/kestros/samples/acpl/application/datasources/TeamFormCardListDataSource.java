@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Recent-form badges for a team-detail page. Thin adapter over {@link TeamService#getFormBadges};
- * each result is a {@link SyntheticFormCard} rendered by the {@code form-badge} card layout.
+ * each result is a {@link SyntheticFormCard} rendered by the {@code badge} card layout.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class TeamFormCardListDataSource extends AbstractLeagueCardListDataSource {
@@ -51,7 +51,7 @@ public class TeamFormCardListDataSource extends AbstractLeagueCardListDataSource
     for (final Map<String, String> badge : teamService.getFormBadges(resolveClub())) {
       try {
         cards.add(new SyntheticFormCard(badge.get("result"), badge.get("badgeClass"),
-            badge.get("tip"), this, "form", "form-" + i));
+            badge.get("tip"), this, "card", "form-" + i));
         i++;
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);

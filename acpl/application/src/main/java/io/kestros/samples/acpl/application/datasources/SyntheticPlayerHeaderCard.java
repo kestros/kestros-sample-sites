@@ -1,15 +1,20 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Player-detail header card (portrait, name, club, shirt-number and position badges, meta line),
- * rendered by the {@code player-header} card layout.
+ * Player-detail header, a basic card: the portrait is its image, the player's name its title, the
+ * line about them its description and the club its button. The line starts with the shirt number and
+ * position. A club without a page is no button; the line starts with its name.
  */
 public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
+
+  /** Its layout in the framework versions up to 0.2.11. */
+  private static final String OWN_LOOK = "player-header";
 
   private final String name;
   private final String club;
@@ -24,7 +29,7 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
 
   public SyntheticPlayerHeaderCard(@Nonnull final String name, @Nonnull final String club,
       @Nullable final String clubHref, @Nonnull final String number, @Nonnull final String pos,
-      @Nonnull final String meta, @Nonnull final String photo, @Nullable final String base,
+      @Nonnull final String meta, @Nullable final String photo, @Nullable final String base,
       @Nonnull final BaseSlingModelDataSource dataSource,
       @Nonnull final String resourcePrefix, @Nullable final String forcedResourceName)
       throws ComponentConfigurationException {
@@ -39,9 +44,48 @@ public class SyntheticPlayerHeaderCard extends AbstractLeagueCard {
     this.photo = photo;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return "player-header";
+  protected String getOwnLayout() {
+    return OWN_LOOK;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return name;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    final String unlinkedClub = clubHref.isBlank() ? club : "";
+    return LeagueCardElements.line(number, pos, unlinkedClub, meta);
+  }
+
+  @Nullable
+  @Override
+  protected String getCardImageSrc() {
+    return photo;
+  }
+
+  /** The portrait links nowhere: its page is the one it is on. */
+  @Nullable
+  @Override
+  public KestrosImage getImageElement() {
+    return LeagueCardElements.image(photo, getCardImageAlt(), null, getCardDataSource());
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return clubHref;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return club;
   }
 
   public String getPlayerName() {

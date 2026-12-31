@@ -1,0 +1,9 @@
+<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
+<div class="row-card ${card.inlineVariations}">
+    <img data-sly-test="${card.imageElement}" src="${card.imageElement.imagePath}" alt="" class="row-card-img"/>
+        <h3 data-sly-test="${card.titleElement}" data-sly-element="${card.titleElement.headingType}" class="row-card-title">
+            <a data-sly-test.titleTarget="${card.linkHref}" href="${titleTarget}" class="stretched-link">${card.titleElement.headingText}</a>
+            <sly data-sly-test="${!titleTarget}">${card.titleElement.headingText}</sly>
+        </h3>
+    <p data-sly-test="${card.description}" class="row-card-text">${card.description}</p>
+</div>
