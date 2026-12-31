@@ -11,6 +11,15 @@ public final class MatchHeaderClub {
   private final String record;
   private final String place;
 
+  /**
+   * A club as the header shows it.
+   *
+   * @param name club name
+   * @param crest path of the club's crest, empty for a club without a page
+   * @param page address of the club's page, empty when it has none
+   * @param record wins, draws and losses, empty when the header does not show them
+   * @param place place in the league table, empty when the match is played
+   */
   public MatchHeaderClub(@Nonnull final String name, @Nonnull final String crest,
       @Nonnull final String page, @Nonnull final String record, @Nonnull final String place) {
     this.name = name;
@@ -20,6 +29,7 @@ public final class MatchHeaderClub {
     this.place = place;
   }
 
+  /** Name of the club. */
   @Nonnull
   public String getName() {
     return name;

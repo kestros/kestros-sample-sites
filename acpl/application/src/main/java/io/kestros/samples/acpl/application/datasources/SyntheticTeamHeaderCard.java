@@ -1,23 +1,20 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.apache.commons.lang3.StringUtils;
 
 /**
  * Header card for a team-detail page: the crest is its image, the club its title, the line on its
- * ground, manager and founding year its description. In the club's own look, {@code team-header}, the
- * line starts with the club's place and the buttons go to its results and fixtures; in any other the
- * league and the place are two short texts next to the title, as a story's category and byline are.
+ * place, ground, manager and founding year its description. In the club's own look,
+ * {@code team-header}, the buttons go to its results and fixtures; in any other it has none.
  */
 public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
 
-  /** Its first name; framework 0.2.12 has it as {@code banner-header}. */
+  /** Its first name; framework 0.3.0 has it as {@code banner-header}. */
   private static final String OWN_LOOK = "team-header";
 
   private final String slug;
@@ -26,8 +23,6 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
   private final String meta;
   private final String base;
   private String color = "";
-  private String league;
-  private String rank;
 
   public SyntheticTeamHeaderCard(@Nonnull final String slug, @Nonnull final String name,
       @Nonnull final String place, @Nonnull final String meta, @Nonnull final String base,
@@ -43,6 +38,12 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
 
   @Nullable
   @Override
+  protected String getOwnLayout() {
+    return OWN_LOOK;
+  }
+
+  @Nullable
+  @Override
   protected String getCardTitleText() {
     return name;
   }
@@ -50,25 +51,15 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
   @Nullable
   @Override
   public String getDescription() {
-    return inOwnLook() ? LeagueCardElements.line(place, meta) : meta;
-  }
-
-  private boolean inOwnLook() {
-    return LeagueCardElements.isShownIn(this, getCardDataSource(), OWN_LOOK);
+    return LeagueCardElements.line(place, meta);
   }
 
   @Nullable
   @Override
   public KestrosButtonGroup getButtonGroupElement() {
-    return StringUtils.isBlank(slug) || !inOwnLook() ? null
+    return StringUtils.isBlank(slug) ? null
         : LeagueCardElements.buttonGroup("All results →", base + "/results.html?club=" + slug,
             "Fixtures →", base + "/schedule.html?club=" + slug, getCardDataSource());
-  }
-
-  @Nullable
-  @Override
-  protected String getCardClub() {
-    return slug;
   }
 
   @Nullable
@@ -81,34 +72,6 @@ public class SyntheticTeamHeaderCard extends AbstractLeagueCard {
   @Override
   protected String getCardImageSrc() {
     return crestOf(slug);
-  }
-
-  /**
-   * Adds the two short texts beside the title: the league and the club's place in it.
-   *
-   * @param league league name.
-   * @param rank place in the table.
-   * @return this card.
-   */
-  public SyntheticTeamHeaderCard withLeague(@Nullable final String league,
-      @Nullable final String rank) {
-    this.league = league;
-    this.rank = rank;
-    return this;
-  }
-
-  @Nonnull
-  @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    final List<KestrosBasicComponentElement> children = super.getChildElements();
-    if (inOwnLook()) {
-      return children;
-    }
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(league, "labelElement", getCardDataSource()));
-    LeagueCardElements.add(children,
-        LeagueCardElements.text(rank, "detailElement", getCardDataSource()));
-    return children;
   }
 
   public String getSlug() {

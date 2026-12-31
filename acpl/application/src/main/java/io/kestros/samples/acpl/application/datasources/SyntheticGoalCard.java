@@ -41,9 +41,10 @@ public class SyntheticGoalCard extends AbstractLeagueCard {
   private String leftPct = "";
   private String color = "";
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return LeagueCardElements.layout(getCardDataSource(), layoutName);
+  protected String getOwnLayout() {
+    return layoutName;
   }
 
   @Nullable

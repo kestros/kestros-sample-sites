@@ -42,8 +42,7 @@ public class TeamHeaderCardListDataSource extends AbstractLeagueCardListDataSour
     try {
       cards.add(new SyntheticTeamHeaderCard(header.get("slug"), header.get("name"),
           header.get("place"), header.get("meta"), header.get("base"),
-          this, "card", "team-header").withColor(header.get("color"))
-          .withLeague(header.get("league"), header.get("rank")));
+          this, "card", "team-header").withColor(header.get("color")));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe: skip on build failure

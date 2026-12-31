@@ -27,7 +27,7 @@ public class SyntheticTableRow extends BaseContainerSyntheticResource implements
 
   /**
    * Row the data source marks with a look of its own (e.g. {@code league-qualify}). A framework
-   * version that knows the mark gets it as one of the row's variations; versions before 0.1.4 read
+   * version that knows the mark gets it as one of the row's variations; the versions up to 0.2.11 read
    * {@link #getRowClass()} instead (D-CMS-107).
    */
   public SyntheticTableRow(@Nonnull List<KestrosTableCell> cells,

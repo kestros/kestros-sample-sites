@@ -6,7 +6,6 @@ import io.kestros.cms.components.basic.api.content.KestrosButton;
 import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
 import io.kestros.cms.components.basic.api.content.KestrosHeading;
 import io.kestros.cms.components.basic.api.content.KestrosImage;
-import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import io.kestros.cms.components.basic.core.BaseSyntheticResource;
@@ -14,7 +13,6 @@ import io.kestros.cms.components.basic.core.content.button.KestrosButtonImpl;
 import io.kestros.cms.components.basic.core.content.buttongroup.KestrosButtonGroupImpl;
 import io.kestros.cms.components.basic.core.content.heading.KestrosHeadingImpl;
 import io.kestros.cms.components.basic.core.content.image.KestrosImageImpl;
-import io.kestros.cms.components.basic.core.content.text.KestrosTextImpl;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -27,7 +25,7 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Builds the elements a league card is made of: the title, image and button group every card layout
- * shows, and the short texts a story and the two page headers have besides those.
+ * shows.
  *
  * <p>Each factory logs and returns null rather than throwing when the element cannot be built, which
  * leaves the card rendering exactly as it did before instead of failing the whole list.
@@ -40,33 +38,23 @@ final class LeagueCardElements {
   }
 
   /**
-   * Card layout for a card that has a look of its own: the one the author picked on the list
-   * ({@code cardLayout}), else the card's own.
-   *
-   * @param dataSource data source the card was built by
-   * @param ownLayout layout used when the author picked none
-   * @return Layout name.
-   */
-  @Nonnull
-  static String layout(@Nonnull final BaseSlingModelDataSource dataSource,
-      @Nonnull final String ownLayout) {
-    return StringUtils.defaultIfBlank(
-        dataSource.getResource().getValueMap().get("cardLayout", String.class), ownLayout);
-  }
-
-  /**
-   * Whether a card's text is that of its own look: that look is picked on the list, or none is.
+   * The layout a league card is shown in: the one the author picked on the list
+   * ({@code cardLayout}); else, on a framework version that has it, the card's own; else the list's.
    *
    * @param card the card
    * @param dataSource data source the card was built by
-   * @param look first name of the card's own layout; a framework version may have it under a later one
-   * @return True when the card says what its own look shows.
+   * @param ownLayout name of the card's own layout, null for none
+   * @param listLayout layout the list gives its cards
+   * @return Layout name.
    */
-  static boolean isShownIn(@Nonnull final BaseSyntheticResource card,
-      @Nonnull final BaseSlingModelDataSource dataSource, @Nonnull final String look) {
-    final String picked = layout(dataSource, look);
-    return look.equals(picked)
-        || OfferedVariations.of(dataSource).isLaterNameOf(card, picked, look);
+  @Nullable
+  static String layout(@Nonnull final BaseSyntheticResource card,
+      @Nonnull final BaseSlingModelDataSource dataSource, @Nullable final String ownLayout,
+      @Nullable final String listLayout) {
+    final boolean picked = StringUtils.isNotBlank(
+        dataSource.getResource().getValueMap().get("cardLayout", String.class));
+    return ownLayout != null && !picked
+        && OfferedVariations.of(dataSource).hasLayoutNamed(card, ownLayout) ? ownLayout : listLayout;
   }
 
   /**
@@ -180,29 +168,6 @@ final class LeagueCardElements {
       throws ComponentConfigurationException {
     return new KestrosButtonImpl(StringUtils.defaultIfBlank(text, "Read more"), href, null,
         AnchorTarget.SAME_WINDOW, null, null, null, null, false, dataSource, "button", name);
-  }
-
-  /**
-   * A line of text the card carries besides its title, description, image and buttons, or null when
-   * there is none.
-   *
-   * @param text the text
-   * @param name resource name of the element
-   * @param dataSource data source the card was built by
-   * @return Text element or null.
-   */
-  @Nullable
-  static KestrosText text(@Nullable final String text, @Nonnull final String name,
-      @Nonnull final BaseSlingModelDataSource dataSource) {
-    if (StringUtils.isBlank(text)) {
-      return null;
-    }
-    try {
-      return new KestrosTextImpl(text, dataSource, "text", name);
-    } catch (final ComponentConfigurationException e) {
-      LOG.error("card text '{}' skipped: {}", text, e.getMessage(), e);
-      return null;
-    }
   }
 
   /**

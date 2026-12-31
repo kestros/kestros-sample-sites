@@ -15,14 +15,11 @@ import io.kestros.cms.components.basic.api.navigation.KestrosBreadCrumb;
 import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.PlayerService;
 import io.kestros.samples.acpl.api.services.TeamService;
-import io.kestros.samples.acpl.application.htl.HtlScript;
 import java.io.File;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
 import org.junit.Rule;
@@ -114,44 +111,6 @@ public class LeagueBreadcrumbsTest {
     assertTrue(pom.contains(SOURCES + ";overwrite:=true;path:=" + SOURCES));
   }
 
-  /** Framework 0.2.12 has views of its own: Bulma 1.0.0's cannot be shown. */
-  @Test
-  public void testTheViewsPrintTheTrail() throws Exception {
-    final String html = print(trail("player"));
-    assertTrue(html, html.startsWith("<nav class=\"breadcrumb is-small\" aria-label=\"breadcrumbs\">"));
-    assertTrue(html, html.contains("<li class=\" \"><a href=\"" + SITE + ".html\">Home</a></li>"));
-    assertTrue(html, html.contains("<li class=\"is-active \"><a href=\"" + SITE
-        + "/players/a-reid.html\" aria-current=\"page\">A. Reid</a></li>"));
-    assertEquals(4, html.split("<li ", -1).length - 1);
-  }
-
-  @Test
-  public void testTheViewPrintsNothingWithoutATrail() {
-    assertEquals("", print(List.of()));
-  }
-
-  /** The page's band is around the trail, so it goes when there is no trail. */
-  @Test
-  public void testTheBandGoesWithTheTrail() throws Exception {
-    assertTrue(Files.readString(Path.of("src/content/jcr_root/etc/ui-frameworks/acpl-framework"
-        + "/versions/0.2.12/css/main.css")).contains(".bg-primary:has(.component-breadcrumbs)"
-        + ":not(:has(:not(.container, .component-breadcrumbs))) { display: none; }"));
-  }
-
-  private static String print(final List<KestrosBreadCrumb> trail) {
-    return view("breadcrumbs", Map.of("links", trail, "inlineVariations", "is-small"),
-        step -> view("breadcrumb", Map.of("text", ((KestrosBreadCrumb) step).getText(), "href",
-            ((KestrosBreadCrumb) step).getHref(), "lastItem",
-            ((KestrosBreadCrumb) step).isLastItem(), "inlineVariations", ""), null)).trim();
-  }
-
-  private static String view(final String component, final Object model,
-      final Function<Object, String> steps) {
-    return new HtlScript(Path.of("src/content/jcr_root/apps/kestros/commons/components/navigation",
-        component, "acpl-framework/0.2.12/layouts/default/content.html"), name -> model, steps)
-        .render(Map.of());
-  }
-
   private static List<String> steps(final List<KestrosBreadCrumb> trail) {
     return trail.stream().map(step -> step.getText() + " " + step.getHref())
         .collect(Collectors.toList());
@@ -193,7 +152,7 @@ public class LeagueBreadcrumbsTest {
         Map.of("base", SITE, "played", "false", "href", SITE + "/matches/m2.html")));
     when(matches.getMatchSummary("next")).thenReturn(Map.of("title", "Harborside vs Albion FC"));
     final LeagueBreadcrumbsDataSource source = FrameworkSite.prepare(context,
-        new LeagueBreadcrumbsDataSource(), "teamService", teams, "0.2.12", Map.of("mode", mode));
+        new LeagueBreadcrumbsDataSource(), "teamService", teams, "0.3.0", Map.of("mode", mode));
     FrameworkSite.set(source, LeagueBreadcrumbsDataSource.class, "playerService", players);
     FrameworkSite.set(source, LeagueBreadcrumbsDataSource.class, "matchService", matches);
     doReturn(context.request()).when(source).getRequest();

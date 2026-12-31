@@ -43,7 +43,8 @@ public class StoriesCardListDataSource extends AbstractLeagueCardListDataSource 
     int i = 0;
     for (final Map<String, String> s : stories) {
       try {
-        cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"), s.get("image"),
+        cards.add(new SyntheticStoryCard(s.get("headline"), s.get("excerpt"),
+            storyImage(s.get("image")),
             s.get("href"), s.get("category"), s.get("byline"), this, "card", "story-" + i));
         i++;
       } catch (final Exception e) {

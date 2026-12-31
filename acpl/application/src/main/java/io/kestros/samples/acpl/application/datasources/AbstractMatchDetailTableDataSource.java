@@ -41,20 +41,6 @@ public abstract class AbstractMatchDetailTableDataSource extends AbstractLeagueT
   protected abstract String[] getHeadings(@Nonnull MatchService service, @Nonnull String matchId);
 
   /**
-   * Fixed class the heading of a column is marked with, which a framework may style (D-CMS-107).
-   *
-   * @param service match data.
-   * @param matchId the match.
-   * @param column the column, counted from 0.
-   * @return the class, or null for none.
-   */
-  @Nullable
-  protected String getHeadingClass(@Nonnull final MatchService service,
-      @Nonnull final String matchId, final int column) {
-    return null;
-  }
-
-  /**
    * What the rows show.
    *
    * @param service match data.
@@ -99,10 +85,7 @@ public abstract class AbstractMatchDetailTableDataSource extends AbstractLeagueT
     final String[] headings = getHeadings(matchService, matchId);
     for (int i = 0; i < headings.length; i++) {
       try {
-        final SyntheticTableHeader header =
-            new SyntheticTableHeader(headings[i], this, "tableHeader", "h-" + i);
-        final String mark = getHeadingClass(matchService, matchId, i);
-        headers.add(mark == null ? header : header.marked(mark));
+        headers.add(new SyntheticTableHeader(headings[i], this, "tableHeader", "h-" + i));
       } catch (final Exception e) {
         LOG.error("header cell {} failed; the table will misalign: {}", i, e.getMessage(), e);
       }

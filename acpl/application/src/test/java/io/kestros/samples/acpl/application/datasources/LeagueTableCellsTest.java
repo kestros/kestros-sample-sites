@@ -25,7 +25,6 @@ import io.kestros.cms.uiframeworks.api.models.UiFramework;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
 import org.junit.Before;
@@ -178,7 +177,7 @@ public class LeagueTableCellsTest {
     when(top.getName()).thenReturn("league-qualify");
     when(top.isInlineVariation()).thenReturn(true);
     final ComponentUiFrameworkView view = mock(ComponentUiFrameworkView.class);
-    when(view.getPath()).thenReturn("/apps/table-row/acpl-framework/0.1.4");
+    when(view.getPath()).thenReturn("/apps/table-row/acpl-framework/0.3.0");
     when(dataSource.getComponentUiFrameworkViewRetrievalService()
         .getResolvedComponentUiFrameworkView(anyString(), any(), any())).thenReturn(view);
     final ComponentVariationRetrievalService variations =
@@ -186,7 +185,7 @@ public class LeagueTableCellsTest {
     doThrow(new ComponentVariationRetrievalException("booking-red", "not there")).when(variations)
         .getComponentVariation(anyString(), any());
     doReturn(top).when(variations).getComponentVariation(
-        eq("/apps/table-row/acpl-framework/0.1.4/marks/league-qualify"), any());
+        eq("/apps/table-row/acpl-framework/0.3.0/marks/league-qualify"), any());
 
     assertEquals("league-qualify", row("league-qualify").getInlineVariations());
     assertEquals("", row("booking-red").getInlineVariations());
@@ -231,15 +230,12 @@ public class LeagueTableCellsTest {
     assertEquals(SITE + "/matches/1.html", two.get(1).getHref());
   }
 
+  /** Category and byline are the first words of the text, in every layout (#2756, "Card labels"). */
   @Test
-  public void testStoryCardHandsOutCategoryAndBylineOnlyWhenPresent() throws Exception {
-    final List<String> texts = story("News", "By A").getChildElements().stream()
-        .filter(KestrosText.class::isInstance)
-        .map(e -> ((KestrosText) e).getText())
-        .collect(Collectors.toList());
-    assertEquals(List.of("News", "By A"), texts);
-
-    assertEquals(0, story("", "").getChildElements().stream()
+  public void testStoryCardStartsItsTextWithCategoryAndByline() throws Exception {
+    assertEquals("News · By A · Excerpt", story("News", "By A").getDescription());
+    assertEquals("Excerpt", story("", "").getDescription());
+    assertEquals(0, story("News", "By A").getChildElements().stream()
         .filter(KestrosText.class::isInstance).count());
   }
 }

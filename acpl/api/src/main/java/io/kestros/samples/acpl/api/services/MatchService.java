@@ -36,8 +36,8 @@ public interface MatchService {
   List<Map<String, String>> getBookingRows(String matchId, String contextPath);
 
   /**
-   * The top scorer of each club, home first: name, number, detail (position, club and figures),
-   * portrait, href, base.
+   * The top scorer of each club, home first: name, number, pos, detail (club and
+   * figures), portrait, href, base.
    */
   List<Map<String, String>> getPlayersToWatch(String matchId, String contextPath);
 

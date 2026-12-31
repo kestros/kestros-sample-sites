@@ -13,7 +13,7 @@ import org.junit.Test;
 /** What the home page's match tables and hero need from the bundled {@code /data} resources. */
 public class HomePageRowsTest {
 
-  private static final String SITE = "/content/sites/acpl-p4-bootstrap-versions";
+  private static final String SITE = "/content/sites/acpl-p3-datasources";
   private static final String CONTEXT_PATH = SITE + "/jcr:content/main/dashboard/table";
 
   private ScheduleServiceImpl scheduleService;

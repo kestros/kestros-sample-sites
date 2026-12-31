@@ -1,0 +1,25 @@
+<sly data-sly-use.header="${'io.kestros.samples.acpl.application.components.MatchHeaderComponent'}"/>
+<div class="versus versus-large ${header.inlineVariations}">
+    <p data-sly-test="${header.titleElement}" class="visually-hidden">${header.titleElement.headingText}</p>
+    <div class="versus-sides">
+        <sly data-sly-test.club="${header.homeClub}">
+            <a data-sly-element="${club.page ? 'a' : 'div'}" href="${club.page}" class="versus-club">
+                <img data-sly-test="${club.crest}" src="${club.crest}" alt="" class="versus-crest"/>
+                <span class="versus-name">${club.name}</span>
+                <span data-sly-test="${club.record}" class="versus-record">${club.record}</span>
+            </a>
+        </sly>
+        <div class="versus-middle">
+            <p data-sly-test="${header.homeScore}" class="versus-figure">${header.homeScore} – ${header.awayScore}</p>
+            <p data-sly-test="${header.kickoff}" class="versus-figure">${header.kickoff}</p>
+            <p data-sly-repeat.line="${header.details}" class="versus-line">${line}</p>
+        </div>
+        <sly data-sly-test.club="${header.awayClub}">
+            <a data-sly-element="${club.page ? 'a' : 'div'}" href="${club.page}" class="versus-club">
+                <img data-sly-test="${club.crest}" src="${club.crest}" alt="" class="versus-crest"/>
+                <span class="versus-name">${club.name}</span>
+                <span data-sly-test="${club.record}" class="versus-record">${club.record}</span>
+            </a>
+        </sly>
+    </div>
+</div>

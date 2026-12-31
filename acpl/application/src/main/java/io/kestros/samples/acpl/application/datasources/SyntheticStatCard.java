@@ -23,6 +23,12 @@ public class SyntheticStatCard extends AbstractLeagueCard {
 
   @Nullable
   @Override
+  protected String getOwnLayout() {
+    return "stat-tile";
+  }
+
+  @Nullable
+  @Override
   protected String getCardTitleText() {
     return value;
   }

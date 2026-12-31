@@ -21,7 +21,6 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -106,20 +105,12 @@ final class FrameworkSite {
           for (final File layout : layouts == null ? new File[0] : layouts) {
             final String layoutPath = path + "/layouts/" + layout.getName();
             if (context.resourceResolver().getResource(layoutPath) == null) {
-              context.create().resource(layoutPath, replaces(layout));
+              context.create().resource(layoutPath);
             }
           }
           return view;
         });
     return views;
-  }
-
-  /** The first name of a layout's look, where the layout has one. */
-  private static Map<String, Object> replaces(final File layout) throws Exception {
-    final File content = new File(layout, ".content.xml");
-    final String first = !content.isFile() ? "" : DocumentBuilderFactory.newInstance()
-        .newDocumentBuilder().parse(content).getDocumentElement().getAttribute("replaces");
-    return first.isEmpty() ? Collections.emptyMap() : Collections.singletonMap("replaces", first);
   }
 
   /** The data source definition the author picked, which says whether it lists results or fixtures. */

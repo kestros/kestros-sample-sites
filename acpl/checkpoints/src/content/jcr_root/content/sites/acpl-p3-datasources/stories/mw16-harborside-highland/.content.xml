@@ -10,13 +10,13 @@
             jcr:description="A 4-0 scoreline at Park Stadium flattered nobody — Harborside United got exactly what their performance deserved."
             cardImage="/content/assets/acpl/story-2.jpg"
             kes:template="/libs/kestros/commons/base-page-template"
-            kes:theme="/etc/ui-frameworks/acpl-framework/versions/0.0.1/themes/default"
+            kes:theme="/etc/ui-frameworks/bootstrap/versions/0.0.2/themes/default"
             kes:tags="[/etc/tags/acpl/category/match-report,/etc/tags/acpl/team/harborside,/etc/tags/acpl/team/highland]"
             sling:resourceType="kestros/commons/components/kestros-base-page">
         <header jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>
         <main jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
             <hero-area variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <hero kes:datasource="hero-story" story="page" layout="one-column" cardLayout="horizontal" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                <hero kes:datasource="hero-story" story="page" layout="one-column" cardLayout="horizontal" headingType="h1" buttonVariations="[btn-outline-primary,btn-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
             </hero-area>
             <content variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <text text="&lt;p&gt;Harborside United claimed a 4-0 win over Highland Park in front of 16,989 at Park Stadium, a result that keeps the Matchweek 16 talking points coming.&lt;/p&gt;&lt;p&gt;The goals came from Stefan Korhonen (6&#39;), Mateo Reyes (48&#39;), Stefan Korhonen (59&#39;) and Kasper Beck (72&#39;).&lt;/p&gt;&lt;p&gt;The hosts saw 62% of the ball, registering 7 shots to the visitors&#39; 10, and referee S. Okafor kept the game flowing (14°C, clear).&lt;/p&gt;&lt;p&gt;Harborside United will feel the scoreline was a fair reflection of the contest, while Highland Park head home knowing the margins at this level remain unforgiving.&lt;/p&gt;&lt;p&gt;Attention now turns to the next round of fixtures, with both camps expected to rotate as the schedule tightens.&lt;/p&gt;" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/richtext"/>
@@ -28,7 +28,7 @@
             </content>
             <related variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
                 <heading headingText="Related Stories" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <stories kes:datasource="related-stories" limit="3" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                <stories kes:datasource="related-stories" limit="3" headingType="h3" buttonVariations="[btn-outline-primary,btn-sm]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
             </related>
         </main>
         <footer jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/inherited-content-area"/>

@@ -5,6 +5,7 @@ import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.cms.sitebuilding.api.models.BaseComponent;
 import io.kestros.commons.structuredslingmodels.exceptions.NoValidAncestorException;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,6 +50,20 @@ public abstract class AbstractLeagueCardListDataSource extends BaseContainerSlin
   /** This datasource's content path — passed to services so they can derive the site root. */
   protected String contextPath() {
     return getResource().getPath();
+  }
+
+  /**
+   * A story's picture. When the list names a photos folder, the picture of the same file name in
+   * that folder; otherwise the story's own.
+   */
+  @Nonnull
+  String storyImage(@Nullable final String image) {
+    final String own = image == null ? "" : image;
+    final String folder = getResource().getValueMap().get("photosFolder", "").trim();
+    if (folder.isEmpty() || own.isEmpty()) {
+      return own;
+    }
+    return (folder.endsWith("/") ? folder : folder + "/") + own.substring(own.lastIndexOf('/') + 1);
   }
 
   /**

@@ -61,16 +61,16 @@ public class TeamPageElementsTest {
   @Test
   public void testTeamHeaderIsABasicCard() throws Exception {
     final SyntheticTeamHeaderCard card = new SyntheticTeamHeaderCard("riverside", "Riverside Town",
-        "League — 2nd Place", "Riverside Park", SITE, dataSource, "card", "team-header")
-        .withLeague("League", "2nd Place");
+        "League — 2nd Place", "Riverside Park", SITE, dataSource, "card", "team-header");
 
     assertEquals("chosen", card.getLayout());
     assertEquals("Riverside Town", card.getTitleElement().getHeadingText());
-    assertEquals("Riverside Park", card.getDescription());
+    assertEquals("League — 2nd Place · Riverside Park", card.getDescription());
     assertEquals("/content/assets/acpl/crests/riverside.svg",
         card.getImageElement().getImagePath());
-    assertNull("a club has no buttons", card.getButtonGroupElement());
-    assertEquals(List.of("League", "2nd Place"), texts(card.getChildElements()));
+    assertEquals("its two match lists, in every layout", 2,
+        card.getButtonGroupElement().getButtonsElements().size());
+    assertEquals("the description says it all", List.of(), texts(card.getChildElements()));
   }
 
   @Test
@@ -108,14 +108,14 @@ public class TeamPageElementsTest {
 
     assertEquals("chosen", card.getLayout());
     assertEquals("Mateo Reyes", card.getTitleElement().getHeadingText());
-    assertEquals("Age 26", card.getDescription());
+    assertEquals("#10 · CAM · Age 26", card.getDescription());
     assertEquals("/p1.svg", card.getImageElement().getImagePath());
     assertNull("the portrait is on its own page already", card.getImageElement().getHref());
     assertEquals("Riverside Town",
         card.getButtonGroupElement().getButtonsElements().get(0).getText());
     assertEquals(SITE + "/teams/riverside.html",
         card.getButtonGroupElement().getButtonsElements().get(0).getHref());
-    assertEquals(List.of("#10", "CAM"), texts(card.getChildElements()));
+    assertEquals("the description says it all", List.of(), texts(card.getChildElements()));
   }
 
   @Test

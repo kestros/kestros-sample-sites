@@ -27,6 +27,12 @@ public class SyntheticScorerCard extends AbstractLeagueCard {
 
   @Nullable
   @Override
+  protected String getOwnLayout() {
+    return "scorer-row";
+  }
+
+  @Nullable
+  @Override
   protected String getCardTitleText() {
     return name;
   }

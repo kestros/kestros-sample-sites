@@ -1,0 +1,6 @@
+<sly data-sly-use.cardList="${'io.kestros.cms.components.basic.core.lists.cardlist.CardListDataSourceComponent'}"/>
+<ol class="ranked-list ${cardList.inlineVariations}">
+    <sly data-sly-list.card="${cardList.cards}">
+        <li><sly data-sly-resource="${card}"/></li>
+    </sly>
+</ol>

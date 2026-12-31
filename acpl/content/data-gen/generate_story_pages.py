@@ -14,7 +14,7 @@ ROOT = os.path.join(BASE, "src", "content", "jcr_root")
 SITES_ROOT = os.path.join(BASE, "..", "checkpoints", "src", "content", "jcr_root")
 SITE = "/content/sites/acpl"
 TEMPLATE = "/libs/kestros/commons/base-site-template"
-THEME = "/etc/ui-frameworks/acpl-framework/versions/0.2.12/themes/default"
+THEME = "/etc/ui-frameworks/acpl-framework/versions/0.2.11/themes/default"
 
 stories = json.load(open(os.path.join(DATA, "stories.json")))
 clubs = {c["slug"]: c for c in json.load(open(os.path.join(DATA, "clubs.json")))}

@@ -32,6 +32,12 @@ public class SyntheticFixtureCard extends AbstractLeagueCard {
 
   @Nullable
   @Override
+  protected String getOwnLayout() {
+    return "next-fixture";
+  }
+
+  @Nullable
+  @Override
   protected String getCardTitleText() {
     return oppName;
   }

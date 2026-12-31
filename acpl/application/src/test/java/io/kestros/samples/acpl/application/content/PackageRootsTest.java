@@ -34,8 +34,8 @@ public class PackageRootsTest {
   public void testCheckpointsPackageBringsTheSevenSites() {
     assertEquals(Set.of("/content/sites/acpl", "/content/sites/acpl-static",
         "/content/sites/acpl-p1-structure", "/content/sites/acpl-p2-bootstrap",
-        "/content/sites/acpl-p3-datasources", "/content/sites/acpl-p4-bootstrap-versions",
-        "/content/sites/acpl-p5-bulma-versions"), roots(CHECKPOINTS));
+        "/content/sites/acpl-p3-datasources", "/content/sites/acpl-p5-bulma-versions",
+        "/content/sites/acpl-showpiece"), roots(CHECKPOINTS));
   }
 
   /** A site outside the filter is left out of the package, and the build only warns. */

@@ -26,9 +26,11 @@ public interface MatchHeader extends KestrosCard {
   @Nullable
   String getLabel();
 
+  /** Club playing at home, or null when the page's match is not found. */
   @Nullable
   MatchHeaderClub getHomeClub();
 
+  /** Visiting club, or null when the page's match is not found. */
   @Nullable
   MatchHeaderClub getAwayClub();
 

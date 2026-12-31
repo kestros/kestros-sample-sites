@@ -22,9 +22,10 @@ public class SyntheticMatchPreviewCard extends AbstractLeagueCard {
     this.info = info;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return LeagueCardElements.layout(getCardDataSource(), "match-preview-info");
+  protected String getOwnLayout() {
+    return "match-preview-info";
   }
 
   @Nullable

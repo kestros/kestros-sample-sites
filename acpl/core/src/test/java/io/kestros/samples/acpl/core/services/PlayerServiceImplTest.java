@@ -11,7 +11,7 @@ import org.junit.Test;
 /** What the player page needs from the bundled {@code /data} resources. */
 public class PlayerServiceImplTest {
 
-  private static final String SITE = "/content/sites/acpl-p4-bootstrap-versions";
+  private static final String SITE = "/content/sites/acpl-p3-datasources";
   private static final String CONTEXT_PATH = SITE + "/jcr:content/main/content/career/table";
 
   private PlayerServiceImpl playerService;

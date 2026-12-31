@@ -36,9 +36,10 @@ public class SyntheticMatchweekGroup extends AbstractLeagueCard {
     this.matches = matches;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
-    return LeagueCardElements.layout(getCardDataSource(), layoutName);
+  protected String getOwnLayout() {
+    return layoutName;
   }
 
   @Nullable

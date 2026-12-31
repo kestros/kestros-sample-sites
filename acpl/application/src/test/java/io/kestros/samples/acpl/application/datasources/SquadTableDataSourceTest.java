@@ -9,7 +9,6 @@ import static org.mockito.Mockito.when;
 
 import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.content.KestrosLink;
-import io.kestros.cms.components.basic.api.content.KestrosText;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.componenttypes.api.services.ComponentUiFrameworkViewRetrievalService;
 import io.kestros.cms.componenttypes.api.services.ComponentVariationRetrievalService;
@@ -74,7 +73,7 @@ public class SquadTableDataSourceTest {
     final KestrosLink name = (KestrosLink) cells.get(2).getCellContentElements().get(0);
     assertEquals("Jo Reed", name.getText());
     assertEquals(SITE + "/players/jo-reed.html", name.getHref());
-    assertEquals("FW", ((KestrosText) cells.get(3).getCellContentElements().get(0)).getText());
+    assertEquals("FW", cells.get(3).getText());
     assertEquals("3", cells.get(7).getText());
   }
 

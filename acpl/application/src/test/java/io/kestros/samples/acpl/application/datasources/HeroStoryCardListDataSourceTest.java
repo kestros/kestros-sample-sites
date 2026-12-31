@@ -14,6 +14,7 @@ import io.kestros.cms.componenttypes.api.services.ComponentVariationRetrievalSer
 import io.kestros.samples.acpl.api.services.StoryService;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
 import org.junit.Before;
@@ -65,20 +66,16 @@ public class HeroStoryCardListDataSourceTest {
     verify(storyService, never()).getFeaturedStoryCard(anyString());
   }
 
-  /** The words on the button are the source's; the look prints them as they are. */
+  /** The button says the same in every layout (#2756). */
   @Test
-  public void testTheButtonNamesTheFullStoryInTheHeroLook() throws Exception {
-    assertEquals("Read the full story →", button("0.2.12", Map.of("cardLayout", "hero")));
-    assertEquals("Read the full story →", button("0.2.11", Map.of("cardLayout", "story-hero")));
-    assertEquals("Read story →", button("0.1.4", Map.of("cardLayout", "hero")));
-    assertEquals("Read story →", button("0.2.12", Map.of("cardLayout", "horizontal")));
-  }
-
-  /** Without a pick the button keeps the hero's words, on a framework that has that look. */
-  @Test
-  public void testTheButtonIsTheSameWithoutAPickedLook() throws Exception {
-    assertEquals("Read the full story →", button("0.2.12", Map.of()));
-    assertEquals("Read story →", button("0.0.1", Map.of()));
+  public void testTheButtonSaysTheSameInEveryLayout() throws Exception {
+    for (final String framework : List.of("0.3.0", "0.2.11", "0.0.1")) {
+      for (final Map<String, Object> settings : List.of(Map.<String, Object>of(),
+          Map.<String, Object>of("cardLayout", "hero"),
+          Map.<String, Object>of("cardLayout", "horizontal"))) {
+        assertEquals("Read story →", button(framework, settings));
+      }
+    }
   }
 
   private String button(final String framework, final Map<String, Object> settings)

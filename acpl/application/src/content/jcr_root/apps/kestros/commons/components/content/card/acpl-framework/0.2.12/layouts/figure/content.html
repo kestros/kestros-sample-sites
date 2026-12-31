@@ -1,8 +1,0 @@
-<sly data-sly-use.card="${'io.kestros.cms.components.basic.core.content.card.CardDataSourceComponent'}"/>
-<sly data-sly-test.href="${card.imageElement.href || card.primaryButton.href}"/>
-<div class="card text-center border-0 shadow-sm px-3 py-2 ${card.inlineVariations}">
-    <a data-sly-test="${card.imageElement}" data-sly-unwrap="${!href}" href="${href}"><img src="${card.imageElement.imagePath}" alt="${card.imageElement.altText}" class="crest-lg"/></a>
-    <p data-sly-test="${card.titleElement}" class="player-stat-val mb-0">${card.titleElement.headingText}</p>
-    <p data-sly-test="${card.description}" class="player-stat-label mb-0">${card.description}</p>
-    <a data-sly-test="${card.primaryButton}" class="btn btn-sm btn-outline-primary mt-2" href="${card.primaryButton.href}" role="button">${card.primaryButton.text}</a>
-</div>

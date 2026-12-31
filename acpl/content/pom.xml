@@ -33,7 +33,7 @@
         <dependency>
             <groupId>io.kestros.samples</groupId>
             <artifactId>acpl-application</artifactId>
-            <version>0.3.4-SNAPSHOT</version>
+            <version>0.3.3-SNAPSHOT</version>
             <classifier>bundle</classifier>
         </dependency>
     </dependencies>

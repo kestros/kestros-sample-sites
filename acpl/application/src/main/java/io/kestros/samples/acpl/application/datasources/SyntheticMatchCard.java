@@ -78,7 +78,7 @@ public class SyntheticMatchCard extends BaseContainerSyntheticResource implement
 
   @Override
   public String getLayout() {
-    return LeagueCardElements.layout(cardDataSource, layoutName);
+    return LeagueCardElements.layout(this, cardDataSource, layoutName, super.getLayout());
   }
 
   public String getBase() {
