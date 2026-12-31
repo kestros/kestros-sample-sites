@@ -122,4 +122,19 @@ public class AcplPageFilterMetadataTest {
     assertMetadata(context.registerInjectActivateService(new AcplMatchPreviewPageFilter()),
         "/matches/1369", "Bridgeport FC vs Central City", "Harbour Lane");
   }
+
+  @Test
+  public void testTitleIsEmptyWhenTheItemHasNoName() {
+    final Map<String, String> noName = new HashMap<>();
+    noName.put("dynamicPageTitle", null);
+    for (final DynamicPageFilter filter : new DynamicPageFilter[]{new AcplTeamPageFilter(),
+        new AcplPlayerPageFilter(),
+        new AcplMatchPageFilter(),
+        new AcplMatchPreviewPageFilter()}) {
+      assertEquals(filter.getFilterType(), "",
+          filter.getMetadataTitle(new HashMap<>(), site, context.request()));
+      assertEquals(filter.getFilterType(), "",
+          filter.getMetadataTitle(noName, site, context.request()));
+    }
+  }
 }

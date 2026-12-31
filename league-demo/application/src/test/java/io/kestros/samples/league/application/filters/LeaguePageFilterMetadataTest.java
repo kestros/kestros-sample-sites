@@ -32,6 +32,7 @@ import io.kestros.samples.league.api.models.Player;
 import io.kestros.samples.league.api.models.Season;
 import io.kestros.samples.league.api.models.Team;
 import io.kestros.samples.league.api.services.LeagueDataService;
+import java.util.HashMap;
 import java.util.Map;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.testing.mock.sling.junit.SlingContext;
@@ -144,5 +145,20 @@ public class LeaguePageFilterMetadataTest {
     assertMetadata(context.registerInjectActivateService(new LeagueMatchPageFilter()),
         "/matches/1369", "Bridgeport FC vs Central City",
         "Matchday 4 - 2026-09-12 - Harbour Lane");
+  }
+
+  @Test
+  public void testTitleIsEmptyWhenTheItemHasNoName() {
+    final Map<String, String> noName = new HashMap<>();
+    noName.put("dynamicPageTitle", null);
+    for (final DynamicPageFilter filter : new DynamicPageFilter[]{new LeagueTeamPageFilter(),
+        new LeaguePlayerPageFilter(),
+        new LeagueSeasonPageFilter(),
+        new LeagueMatchPageFilter()}) {
+      assertEquals(filter.getFilterType(), "",
+          filter.getMetadataTitle(new HashMap<>(), site, context.request()));
+      assertEquals(filter.getFilterType(), "",
+          filter.getMetadataTitle(noName, site, context.request()));
+    }
   }
 }
