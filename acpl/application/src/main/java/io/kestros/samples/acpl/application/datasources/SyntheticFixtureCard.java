@@ -1,13 +1,14 @@
 package io.kestros.samples.acpl.application.datasources;
 
+import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Next-fixture card (opponent crest slug, opponent name, and a Home/Away · date · kickoff meta line),
- * rendered by the {@code next-fixture} card layout.
+ * Next-fixture card: the opponent's crest, linked to the club's page, its name, a line with
+ * Home/Away · date · kickoff, and a button to the match.
  */
 public class SyntheticFixtureCard extends AbstractLeagueCard {
 
@@ -29,9 +30,47 @@ public class SyntheticFixtureCard extends AbstractLeagueCard {
     this.href = href == null ? "" : href;
   }
 
+  @Nullable
   @Override
-  public String getLayout() {
+  protected String getOwnLayout() {
     return "next-fixture";
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return oppName;
+  }
+
+  @Nullable
+  @Override
+  public String getDescription() {
+    return meta;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardImageSrc() {
+    return crestOf(oppSlug);
+  }
+
+  @Nullable
+  @Override
+  public KestrosImage getImageElement() {
+    return LeagueCardElements.image(getCardImageSrc(), oppName + " crest",
+        base + "/teams/" + oppSlug + ".html", getCardDataSource());
+  }
+
+  @Nullable
+  @Override
+  protected String getCardHref() {
+    return href;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "Match preview →";
   }
 
   public String getOppSlug() {

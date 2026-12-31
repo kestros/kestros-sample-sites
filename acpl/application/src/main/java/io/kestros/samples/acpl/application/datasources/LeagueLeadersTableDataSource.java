@@ -2,16 +2,15 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.samples.acpl.api.services.PlayerService;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.Nonnull;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
@@ -27,8 +26,7 @@ import org.slf4j.LoggerFactory;
  * and {@code limit} (default 10). Player and club cells link to their pages.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class LeagueLeadersTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class LeagueLeadersTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(LeagueLeadersTableDataSource.class);
 
@@ -76,11 +74,15 @@ public class LeagueLeadersTableDataSource extends BaseContainerSlingModelDataSou
         final List<KestrosTableCell> cells = Arrays.asList(
             new SyntheticTableCell(String.valueOf(i + 1), this, "tableCell", "c-" + i + "-0")
                 .asNumeric(),
-            new SyntheticRichCell(p.get("name"), "link", p.get("href"), "", p.get("name"),
-                p.get("base"), this, "tableCell", "c-" + i + "-1"),
-            new SyntheticClubCell(p.get("clubSlug"), p.get("club"), "club-link", p.get("base"),
-                this, "tableCell", "c-" + i + "-2"),
-            new SyntheticTableCell(p.get("value"), this, "tableCell", "c-" + i + "-3")
+            LeagueTableCells.asLink(
+                LeagueTableCells.link(p.get("name"), p.get("href"), null, this, "c-" + i + "-1"),
+                "link", p.get("name"), p.get("href"), null),
+            LeagueTableCells.asClub(
+                LeagueTableCells.club(p.get("clubSlug"), p.get("club"), p.get("base"), false, this,
+                    "c-" + i + "-2").marked(StandingsTableDataSource.CLUB_CLASS),
+                p.get("clubSlug"), p.get("club"), p.get("base"), "club-link"),
+            new SyntheticTableCell(Objects.toString(p.get("value"), ""), this, "tableCell",
+                "c-" + i + "-3")
                 .asNumeric());
         rows.add(new SyntheticTableRow(cells, this, "tableRow", "r-" + i));
         i++;

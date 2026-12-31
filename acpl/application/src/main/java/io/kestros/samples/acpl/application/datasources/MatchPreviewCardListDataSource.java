@@ -40,7 +40,7 @@ public class MatchPreviewCardListDataSource extends AbstractLeagueCardListDataSo
       return cards;
     }
     try {
-      cards.add(new SyntheticMatchPreviewCard(info, this, "preview", "match-preview"));
+      cards.add(new SyntheticMatchPreviewCard(info, this, "card", "match-preview"));
     } catch (final Exception e) {
       LOG.error("element could not be built: {}", e.getMessage(), e);
       // null-safe

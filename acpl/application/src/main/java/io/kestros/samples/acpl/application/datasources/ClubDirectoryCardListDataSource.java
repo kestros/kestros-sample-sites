@@ -38,7 +38,7 @@ public class ClubDirectoryCardListDataSource extends AbstractLeagueCardListDataS
       try {
         cards.add(new SyntheticClubCard(c.get("slug"), c.get("name"), c.get("city"),
             c.get("stadium"), c.get("mgr"), c.get("pos"), c.get("record"), c.get("base"),
-            c.get("href"), this, "club", "club-" + c.get("slug")));
+            c.get("href"), this, "card", "club-" + c.get("slug")));
       } catch (final Exception e) {
         LOG.error("row skipped: {}", e.getMessage(), e);
         // null-safe: skip a club that fails to build

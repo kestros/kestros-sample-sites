@@ -2,15 +2,16 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
+import io.kestros.samples.acpl.api.services.MatchService;
 import io.kestros.samples.acpl.api.services.StandingsService;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.Nonnull;
 import org.apache.sling.api.SlingHttpServletRequest;
 import org.apache.sling.api.resource.Resource;
@@ -24,13 +25,12 @@ import org.slf4j.LoggerFactory;
  * League standings table. Thin adapter over {@link StandingsService}; the node configures
  * {@code columns} (a preset: {@code full}, {@code compact} or {@code mini}) / {@code limit} /
  * {@code zones} / {@code clubDisplay}, the service supplies the data (rows, zone classification,
- * rich club-cell fields). Each column always carries its standard heading. The table marks its own
- * zone rows and club cells with fixed classes; how they look is the ACPL framework's League table
- * variation (D-CMS-107).
+ * club names). Each column always carries its standard heading. A club cell holds a basic image and
+ * link, see {@link LeagueTableCells}. The table marks its own zone rows with fixed classes; how they
+ * look is the ACPL framework's League table variation (D-CMS-107).
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class StandingsTableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(StandingsTableDataSource.class);
 
@@ -45,13 +45,23 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
   static final String QUALIFY_CLASS = "league-qualify";
   /** Fixed class on a relegation-zone row. */
   static final String RELEGATION_CLASS = "league-relegation";
+  /** Fixed class on a cell holding a club's crest and name. */
+  static final String CLUB_CLASS = "league-club";
 
   @OSGiService
   @Optional
   private StandingsService standingsService;
 
+  @OSGiService
+  @Optional
+  private MatchService matchService;
+
+  private String getColumnsPreset() {
+    return getResource().getValueMap().get("columns", "");
+  }
+
   private String[] getColumnKeys() {
-    return columnsFor(getResource().getValueMap().get("columns", ""));
+    return columnsFor(getColumnsPreset());
   }
 
   /**
@@ -123,7 +133,7 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
         final List<KestrosTableCell> cells = new ArrayList<>();
         for (int c = 0; c < columns.length; c++) {
           if ("club".equals(columns[c])) {
-            cells.add(clubCell(String.valueOf(row.get("club")), clubDisplay, i, c));
+            cells.add(clubCell(Objects.toString(row.get("club"), ""), clubDisplay, i, c));
           } else {
             final Object v = row.get(columns[c]);
             final SyntheticTableCell dataCell = cell(v == null ? "" : String.valueOf(v), i, c);
@@ -148,9 +158,16 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
   /**
    * Rows to render: if the node names {@code clubsAttr} (comma-separated request-attribute names,
    * each resolving to a club slug — e.g. "homeTeam,awayTeam" on match routes), render just those
-   * clubs' rows as a mini-table slice; else the usual position-ordered list.
+   * clubs' rows as a mini-table slice. {@code clubs="match"} does the same for the two clubs of
+   * the page's match. Else the usual position-ordered list.
    */
   private List<Map<String, Object>> selectRows(final int limit) {
+    if ("match".equals(getResource().getValueMap().get("clubs", "all"))) {
+      final String matchId = PageMatch.of(getRequest(), getResource());
+      return standingsService.getStandingsRowsForClubs(
+          Arrays.asList(PageMatch.club(matchId, false, matchService),
+              PageMatch.club(matchId, true, matchService)));
+    }
     final String clubsAttr = getResource().getValueMap().get("clubsAttr", "");
     if (!clubsAttr.isEmpty() && getRequest() != null) {
       final List<String> clubs = new ArrayList<>();
@@ -214,12 +231,17 @@ public class StandingsTableDataSource extends BaseContainerSlingModelDataSource
 
   private KestrosTableCell clubCell(final String slug, final String clubDisplay, final int row,
       final int col) throws ComponentConfigurationException {
+    if (slug.isBlank()) {
+      return cell("", row, col);
+    }
     final Map<String, String> cell =
         standingsService.getClubCell(slug, clubDisplay, getResource().getPath());
     if (!clubDisplay.startsWith("rich")) {
       return cell(cell.get("label"), row, col);
     }
-    return new SyntheticClubCell(cell.get("slug"), cell.get("label"), cell.get("linkClass"),
-        cell.get("base"), this, "tableCell", "c-" + row + "-" + col);
+    return LeagueTableCells.asClub(
+        LeagueTableCells.club(cell.get("slug"), cell.get("label"), cell.get("base"), false, this,
+            "c-" + row + "-" + col).marked(CLUB_CLASS),
+        cell.get("slug"), cell.get("label"), cell.get("base"), cell.get("linkClass"));
   }
 }

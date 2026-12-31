@@ -106,7 +106,7 @@ public class LeagueCardChildElementsTest {
 
   @Test
   public void testStoryCardHandsOutTitleImageAndButtonGroup() {
-    // SyntheticStoryCard (and the hero / featured cards that extend it) does not extend
+    // SyntheticStoryCard does not extend
     // AbstractLeagueCard either; its empty list left p3's stock cards without headline or image.
     final SyntheticStoryCard card = mock(SyntheticStoryCard.class, CALLS_REAL_METHODS);
     doReturn(heading).when(card).getTitleElement();

@@ -2,11 +2,9 @@ package io.kestros.samples.acpl.application.datasources;
 
 import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.api.table.KestrosTable;
 import io.kestros.cms.components.basic.api.table.KestrosTableCell;
 import io.kestros.cms.components.basic.api.table.KestrosTableHeader;
 import io.kestros.cms.components.basic.api.table.KestrosTableRow;
-import io.kestros.cms.components.basic.core.BaseContainerSlingModelDataSource;
 import io.kestros.samples.acpl.api.services.PlayerService;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,8 +25,7 @@ import org.slf4j.LoggerFactory;
  * property.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
-public class PlayerLast5TableDataSource extends BaseContainerSlingModelDataSource
-    implements KestrosTable {
+public class PlayerLast5TableDataSource extends AbstractLeagueTableDataSource {
 
   private static final Logger LOG = LoggerFactory.getLogger(PlayerLast5TableDataSource.class);
 
@@ -37,13 +34,7 @@ public class PlayerLast5TableDataSource extends BaseContainerSlingModelDataSourc
   private PlayerService playerService;
 
   private String getPlayerSlug() {
-    if (getRequest() != null && getRequest().getAttribute("player") != null) {
-      final String player = String.valueOf(getRequest().getAttribute("player"));
-      if (!player.isEmpty()) {
-        return player;
-      }
-    }
-    return getResource().getValueMap().get("player", "harborside-mateo-reyes");
+    return PagePlayer.of(getRequest(), getResource());
   }
 
   @Nonnull
@@ -79,11 +70,14 @@ public class PlayerLast5TableDataSource extends BaseContainerSlingModelDataSourc
       try {
         final List<KestrosTableCell> cells = Arrays.asList(
             cell(m.get("mw"), i, 0),
-            new SyntheticRichCell(m.get("opp"), "link", m.get("href"), "", m.get("opp"),
-                m.get("base"), this, "tableCell", "c-" + i + "-1"),
+            LeagueTableCells.asLink(
+                LeagueTableCells.club(m.get("oppSlug"), m.get("opp"), m.get("base"), false, this,
+                    "c-" + i + "-1"),
+                "link", m.get("opp"), m.get("href"), null),
             cell(m.get("venue"), i, 2),
-            new SyntheticRichCell(m.get("res"), "link", m.get("href"), "", m.get("res"),
-                m.get("base"), this, "tableCell", "c-" + i + "-3"),
+            LeagueTableCells.asLink(
+                LeagueTableCells.link(m.get("res"), m.get("href"), null, this, "c-" + i + "-3"),
+                "link", m.get("res"), m.get("href"), null),
             cell(m.get("g"), i, 4).asNumeric(),
             cell(m.get("a"), i, 5).asNumeric(),
             cell(m.get("rating"), i, 6).asNumeric());
