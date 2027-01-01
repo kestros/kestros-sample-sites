@@ -70,6 +70,31 @@ public class MatchTableLookTest {
     assertFalse("no assist is not a word", html.contains("null"));
   }
 
+  /** An author adds a row first and its cells after: a row without cells is there to be edited. */
+  @Test
+  public void testARowWithoutCellsIsDrawn() {
+    final KestrosTableRow empty = mock(KestrosTableRow.class);
+    when(empty.getInlineVariations()).thenReturn("striped");
+    when(empty.getCellElements()).thenReturn(List.of());
+    final KestrosTableRow full = mock(KestrosTableRow.class);
+    when(full.getInlineVariations()).thenReturn("");
+    final KestrosTableCell cell = mock(KestrosTableCell.class);
+    when(cell.getInlineVariations()).thenReturn("");
+    when(cell.getText()).thenReturn("Shots");
+    when(cell.getCellContentElements()).thenReturn(List.of());
+    when(full.getCellElements()).thenReturn(List.of(cell, cell));
+    final KestrosTable table = mock(KestrosTable.class);
+    when(table.getHeaderElements()).thenReturn(List.of());
+    when(table.getRowElements()).thenReturn(List.of(empty, full));
+    for (final String layout : List.of("default", "no-headings")) {
+      final String html = new TableMarkup(SHOWPIECE).print(layout, table, "");
+      final String body = html.substring(html.indexOf("<tbody"));
+      assertTrue(body, body.contains("<tr class=\"striped\" role=\"row\"> </tr>"));
+      assertEquals(body, 2, body.split("<tr", -1).length - 1);
+      assertEquals(body, 2, body.split("<td", -1).length - 1);
+    }
+  }
+
   /** The match filter keeps a row by the club pages it links to. */
   @Test
   public void testEveryMatchRowLinksItsTwoClubs() throws Exception {
