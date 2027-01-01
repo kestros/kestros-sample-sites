@@ -502,10 +502,10 @@ p.tag-badge {
 
 /* The footer area sits at the bottom of the window on short pages. */
 body { display: flex; flex-direction: column; min-height: 100vh; }
-body > .component-inherited-content-area:has(.acpl-footer) { margin-top: auto; }
+body > :has(.acpl-footer) { margin-top: auto; }
 
-/* A sticky navigation needs the page as its container, not the header area around it. */
-body > .component-inherited-content-area:has(> .sticky-top) { display: contents; }
+/* A sticky navigation keeps the header area around it at the top of the window. */
+body > :has(.navbar.sticky-top) { position: sticky; top: 0; z-index: 1020; }
 
 /* ---- keyboard focus ---- */
 a:focus-visible,
@@ -562,10 +562,9 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--look-heading); }
 @media (max-width: 991.98px) { .logo-nav .navbar-brand { flex: 1 1 0; min-width: 0; white-space: normal; line-height: 1.15; } .logo-nav .navbar-toggler { flex: none; } }
 .light-bar { --bs-navbar-color: #0b1e3f; --bs-navbar-hover-color: #c8102e; --bs-navbar-active-color: #0b1e3f; background: #fff; }
 
-/* photo band */
-.photo-band { position: relative; isolation: isolate; overflow: hidden; background: var(--acpl-navy); color: #fff; }
-.photo-band > .container > img:first-of-type { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.photo-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,16,38,.62), rgba(6,16,38,.42) 40%, rgba(6,16,38,.94)); }
+/* dark overlay: a background image, darkened, under light text */
+.dark-overlay { position: relative; isolation: isolate; padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); background: var(--acpl-navy) center / cover no-repeat; color: #fff; }
+.dark-overlay::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(6,16,38,.62), rgba(6,16,38,.42) 40%, rgba(6,16,38,.94)); }
 
 /* versus: two sides of a match */
 .versus-sides { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 1rem; }
@@ -602,7 +601,8 @@ a.versus-club:hover .versus-name { text-decoration: underline; text-underline-of
 .overlay-card-text { max-width: 34em; margin: .75rem 0 0; font-size: 1.0625rem; line-height: 1.5; color: #e3e9f3; }
 
 /* card: large headline */
-.headline-card { container-type: inline-size; }
+/* The title is sized by the column. A size container on the card itself leaves parts of it undrawn in the page editor. */
+[class*="col-md-"]:has(.headline-card) { container-type: inline-size; }
 .headline-card-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .headline-card-title { text-wrap: balance; }
 .headline-card-title a { color: inherit; text-decoration: none; }
