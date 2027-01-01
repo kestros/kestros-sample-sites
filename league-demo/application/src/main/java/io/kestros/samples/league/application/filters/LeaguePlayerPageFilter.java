@@ -4,8 +4,11 @@ import io.kestros.cms.sitebuilding.api.filters.DynamicPageFilter;
 import io.kestros.cms.sitebuilding.api.models.BaseSite;
 import io.kestros.cms.sitebuilding.core.filters.AbstractDynamicPageFilter;
 import io.kestros.samples.league.api.services.LeagueDataService;
+import java.util.Calendar;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.servlet.Filter;
@@ -62,5 +65,47 @@ public class LeaguePlayerPageFilter extends AbstractDynamicPageFilter {
     params.put("dynamicPageTitle", player.getFirstName() + " " + player.getLastName());
     params.put("dynamicPageDescription", player.getPosition() + " #" + player.getNumber() + " for " + teamName);
     return params;
+  }
+
+  @Nonnull
+  @Override
+  public String getMetadataTitle(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    // Empty when there is no name: the head then prints the template page's own title
+    return Objects.toString(parameters.get("dynamicPageTitle"), "");
+  }
+
+  @Nullable
+  @Override
+  public String getMetadataDescription(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return parameters.get("dynamicPageDescription");
+  }
+
+  @Nullable
+  @Override
+  public String getMetadataImage(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return null;
+  }
+
+  @Nullable
+  @Override
+  public Calendar getMetadataLastModified(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return null;
+  }
+
+  @Override
+  public boolean isMetadataNoIndex(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return false;
+  }
+
+  @Nonnull
+  @Override
+  public Map<String, String> getAdditionalMetadata(@Nonnull final Map<String, String> parameters,
+      @Nonnull final BaseSite site, @Nonnull final SlingHttpServletRequest request) {
+    return Collections.emptyMap();
   }
 }
