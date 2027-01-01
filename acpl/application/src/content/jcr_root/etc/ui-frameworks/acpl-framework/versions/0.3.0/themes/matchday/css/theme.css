@@ -9,10 +9,9 @@
 .logo-nav .nav-link { font-weight: 600; padding-inline: 1rem !important; }
 .display-heading { font-weight: 700; }
 .block-heading, .overlay-card-title, .image-card .card-title { font-weight: 700; }
-.photo-band { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); text-align: center; }
-.photo-band .eyebrow { color: #f0cc5a; font-size: 1rem; }
-.photo-band .versus { max-width: 60rem; margin: clamp(1.75rem, 4vw, 3.25rem) auto 0; }
-.photo-band .btn { --bs-btn-padding-x: 1.5rem; font-size: 1.0625rem; }
+.dark-overlay .eyebrow { color: #f0cc5a; font-size: 1rem; }
+.dark-overlay .versus { max-width: 60rem; margin: clamp(1.75rem, 4vw, 3.25rem) auto 0; }
+.dark-overlay .btn { --bs-btn-padding-x: 1.5rem; font-size: 1.0625rem; }
 .versus-line { font-size: 1.0625rem; }
 .ribbon { background: #061026; color: #fff; --look-ink: #fff; --look-text: #c3cee0; padding: 0; }
 .ribbon .section-title { margin: 0; padding: 1.1rem 0 .7rem; }
