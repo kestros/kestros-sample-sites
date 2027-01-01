@@ -1,0 +1,5 @@
+/* Launchpad.io vendor library - site-specific Bulma extensions */
+
+.launchpad-gradient {
+  background: linear-gradient(135deg, #00d1b2, #3273dc);
+}

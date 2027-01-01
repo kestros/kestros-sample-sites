@@ -1,4 +1,4 @@
 {
   "jcr:primaryType": "sling:OrderedFolder",
-  "include": ["custom-styles.less"]
+  "include": ["custom-styles.css"]
 }
