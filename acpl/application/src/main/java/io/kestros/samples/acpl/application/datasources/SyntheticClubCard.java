@@ -1,29 +1,23 @@
 package io.kestros.samples.acpl.application.datasources;
 
-import io.kestros.cms.components.basic.api.KestrosBasicComponentElement;
-import io.kestros.cms.components.basic.api.content.KestrosButtonGroup;
-import io.kestros.cms.components.basic.api.content.KestrosCard;
-import io.kestros.cms.components.basic.api.content.KestrosHeading;
-import io.kestros.cms.components.basic.api.content.KestrosImage;
 import io.kestros.cms.components.basic.api.exceptions.ComponentConfigurationException;
-import io.kestros.cms.components.basic.core.BaseContainerSyntheticResource;
 import io.kestros.cms.components.basic.core.BaseSlingModelDataSource;
-import io.kestros.samples.acpl.api.assets.AcplAssetPaths;
-import java.util.ArrayList;
-import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import org.apache.commons.lang3.StringUtils;
 
 /**
- * A club-directory card for the /teams index, rendered by the {@code club-card} card layout. All
- * values are display-ready strings serialized into the synthetic resource value map
- * ({@code properties.clubName} etc.). The title and button-group elements are for frameworks with
- * no club-card layout, which fall through to the stock card layout.
+ * A club in the club directory: crest, name, one line on its season and ground, and a link to the
+ * club's page. Which card layout shows it is the author's choice on the list ({@code cardLayout}); in
+ * the club's own look, {@code club-card}, the line has the city and the manager too.
+ *
+ * <p>The separate club values ({@code clubName}, {@code city} and the rest) stay in the resource for
+ * the card layouts of the released framework versions.
  */
-public class SyntheticClubCard extends BaseContainerSyntheticResource implements KestrosCard {
+public class SyntheticClubCard extends AbstractLeagueCard {
 
-  /** Path of the data source rendering this card; decides its image root. */
-  private final String renderPath;
+  /** Its first name; framework 0.3.0 has it as {@code logo}. */
+  private static final String OWN_LOOK = "club-card";
 
   private final String slug;
   private final String clubName;
@@ -34,7 +28,6 @@ public class SyntheticClubCard extends BaseContainerSyntheticResource implements
   private final String record;
   private final String base;
   private final String href;
-  private final BaseSlingModelDataSource cardDataSource;
 
   public SyntheticClubCard(@Nonnull final String slug, @Nonnull final String clubName,
       @Nonnull final String city, @Nonnull final String stadium, @Nonnull final String mgr,
@@ -43,7 +36,6 @@ public class SyntheticClubCard extends BaseContainerSyntheticResource implements
       @Nonnull final String resourcePrefix, @Nullable final String forcedResourceName)
       throws ComponentConfigurationException {
     super(dataSource, resourcePrefix, forcedResourceName);
-    this.renderPath = dataSource.getResource().getPath();
     this.slug = slug;
     this.clubName = clubName;
     this.city = city;
@@ -53,12 +45,6 @@ public class SyntheticClubCard extends BaseContainerSyntheticResource implements
     this.record = record;
     this.base = base;
     this.href = href;
-    this.cardDataSource = dataSource;
-  }
-
-  @Override
-  public String getLayout() {
-    return "club-card";
   }
 
   public String getSlug() {
@@ -93,60 +79,51 @@ public class SyntheticClubCard extends BaseContainerSyntheticResource implements
     return base;
   }
 
-  /**
-   * Image root for this card's render, read by the card layouts as {@code properties.assetRoot}:
-   * the asset library, or its published copy when the card renders under {@code /public/} (#1623).
-   *
-   * @return Image root path.
-   */
-  @Nonnull
-  public String getAssetRoot() {
-    return AcplAssetPaths.root(renderPath);
-  }
-
   public String getHref() {
     return href;
   }
 
   @Nullable
   @Override
-  public KestrosHeading getTitleElement() {
-    return LeagueCardElements.heading(clubName, cardDataSource);
+  protected String getOwnLayout() {
+    return OWN_LOOK;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardTitleText() {
+    return clubName;
   }
 
   @Nullable
   @Override
   public String getDescription() {
-    return null;
+    final String season = StringUtils.isBlank(record) ? pos : pos + " (" + record + ")";
+    return LeagueCardElements.line(season, city, stadium,
+        StringUtils.isBlank(mgr) ? null : "Manager: " + mgr);
   }
 
   @Nullable
   @Override
-  public KestrosImage getImageElement() {
-    return null;
+  protected String getCardImageSrc() {
+    return crestOf(slug);
   }
 
   @Nullable
   @Override
-  public KestrosButtonGroup getButtonGroupElement() {
-    return LeagueCardElements.buttonGroup("Club page", href, cardDataSource);
+  protected String getCardImageAlt() {
+    return clubName + " crest";
   }
 
-  @Nonnull
+  @Nullable
   @Override
-  public List<KestrosBasicComponentElement> getChildElements() {
-    // The stock card layout - all a framework without a club-card layout has, such as ACPL
-    // Framework 0.0.1 on p3 - reads the title and button group back as child resources. With no
-    // children every club rendered as an empty card-body.
-    final List<KestrosBasicComponentElement> children = new ArrayList<>();
-    final KestrosHeading title = getTitleElement();
-    if (title != null) {
-      children.add(title);
-    }
-    final KestrosButtonGroup buttonGroup = getButtonGroupElement();
-    if (buttonGroup != null) {
-      children.add(buttonGroup);
-    }
-    return children;
+  protected String getCardHref() {
+    return href;
+  }
+
+  @Nullable
+  @Override
+  protected String getCardLinkText() {
+    return "Club page";
   }
 }

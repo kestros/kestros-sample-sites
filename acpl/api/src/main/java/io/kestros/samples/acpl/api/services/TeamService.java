@@ -22,7 +22,10 @@ public interface TeamService {
   /** Last-5 form badges: {@code result} (W/D/L), {@code badgeClass}, {@code tip}. */
   List<Map<String, String>> getFormBadges(String club);
 
-  /** Next fixture card: oppSlug, oppName, meta (Home/Away · date · kickoff). Empty map if none. */
+  /**
+   * Next fixture card: oppSlug (empty when that club has no page), oppName, meta (Home/Away · date ·
+   * kickoff). Empty map if none.
+   */
   Map<String, String> getNextFixtureCard(String club, String contextPath);
 
   /** Top scorers (max 5): name, goals, href. */

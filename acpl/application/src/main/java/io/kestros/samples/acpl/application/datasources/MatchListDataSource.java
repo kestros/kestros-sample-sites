@@ -18,7 +18,8 @@ import org.slf4j.LoggerFactory;
  * Compact match list for the home widgets: recent results or upcoming fixtures, as the picked data
  * source's {@code mode} says ("ACPL Recent Results" or "ACPL Upcoming Fixtures"), with an optional
  * {@code limit} on the component. Thin adapter over {@link ScheduleService}; rows are
- * {@link SyntheticMatchCard}s rendered by the {@code result-row} / {@code fixture-row} card layouts.
+ * {@link SyntheticMatchCard}s rendered by the {@code result-row} / {@code fixture-row} card layouts,
+ * or with {@code chip} by {@code score-chip}, which the framework versions up to 0.2.11 have.
  */
 @Model(adaptables = {SlingHttpServletRequest.class, Resource.class})
 public class MatchListDataSource extends AbstractLeagueCardListDataSource {
