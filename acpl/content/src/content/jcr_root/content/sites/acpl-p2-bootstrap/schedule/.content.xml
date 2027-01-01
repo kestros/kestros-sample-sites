@@ -21,7 +21,9 @@
                             <t href="/content/sites/acpl-p2-bootstrap/teams/harborside.html" text="Harborside United" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             <rec variations="[small,text-body-secondary,mb-0]" text="(12-4-1)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                         </c1>
-                        <c2 text="14:00" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell"/>
+                        <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="14:00"/>
+                        </c2>
                         <c3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/albion.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/albion.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/albion.html" text="Albion FC" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -37,7 +39,9 @@
                             <t href="/content/sites/acpl-p2-bootstrap/teams/westmoreland.html" text="Westmoreland Athletic" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             <rec variations="[small,text-body-secondary,mb-0]" text="(7-6-4)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                         </c1>
-                        <c2 text="14:00" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell"/>
+                        <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="14:00"/>
+                        </c2>
                         <c3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/marshall.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/marshall.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/marshall.html" text="Marshall Town" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -53,7 +57,9 @@
                             <t href="/content/sites/acpl-p2-bootstrap/teams/saint-marys.html" text="Saint Mary's FC" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             <rec variations="[small,text-body-secondary,mb-0]" text="(9-5-3)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                         </c1>
-                        <c2 text="16:30" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell"/>
+                        <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="16:30"/>
+                        </c2>
                         <c3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/highland.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/highland.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/highland.html" text="Highland Park" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -76,7 +82,9 @@
                             <t href="/content/sites/acpl-p2-bootstrap/teams/cape-rangers.html" text="Cape Rangers" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             <rec variations="[small,text-body-secondary,mb-0]" text="(10-4-3)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                         </c1>
-                        <c2 text="13:00" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell"/>
+                        <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="13:00"/>
+                        </c2>
                         <c3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/northgate.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/northgate.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/northgate.html" text="Northgate Rovers" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -92,7 +100,9 @@
                             <t href="/content/sites/acpl-p2-bootstrap/teams/bayview.html" text="Bayview United" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             <rec variations="[small,text-body-secondary,mb-0]" text="(7-4-6)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                         </c1>
-                        <c2 text="15:00" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell"/>
+                        <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="15:00"/>
+                        </c2>
                         <c3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/bridgeport.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/bridgeport.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/bridgeport.html" text="Bridgeport FC" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -108,7 +118,9 @@
                             <t href="/content/sites/acpl-p2-bootstrap/teams/riverside.html" text="Riverside City" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
                             <rec variations="[small,text-body-secondary,mb-0]" text="(8-5-4)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                         </c1>
-                        <c2 text="17:00" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell"/>
+                        <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17:00"/>
+                        </c2>
                         <c3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/oakvale.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/oakvale.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/oakvale.html" text="Oakvale Wanderers" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link"/>
@@ -129,7 +141,9 @@
                             <crest imagePath="/content/assets/acpl/crests/riverside.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/riverside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/riverside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Riverside FC"/>
                         </c0>
-                        <c1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="15:00"/>
+                        <c1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="15:00"/>
+                        </c1>
                         <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/bayview.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/bayview.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/bayview.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Bayport Athletic"/>
@@ -140,7 +154,9 @@
                             <crest imagePath="/content/assets/acpl/crests/cape-rangers.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/cape-rangers.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/cape-rangers.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Cape Rovers"/>
                         </c0>
-                        <c1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="15:00"/>
+                        <c1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="15:00"/>
+                        </c1>
                         <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/oakvale.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/oakvale.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/oakvale.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Tideway City"/>
@@ -151,7 +167,9 @@
                             <crest imagePath="/content/assets/acpl/crests/marshall.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/marshall.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/marshall.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Seacliff Rangers"/>
                         </c0>
-                        <c1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="17:30"/>
+                        <c1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17:30"/>
+                        </c1>
                         <c2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/harborside.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/harborside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/harborside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Harborside United"/>

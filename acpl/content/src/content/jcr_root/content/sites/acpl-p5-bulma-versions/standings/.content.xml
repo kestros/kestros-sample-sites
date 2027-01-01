@@ -20,7 +20,7 @@
             </page-header-section>
             <content-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                    <table kes:datasource="standings" imageVariations="[is-24x24]" clubDisplay="rich-name" zones="true" variations="[is-striped,is-hoverable,is-fullwidth]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                    <table kes:datasource="standings" imageVariations="[is-24x24]" clubDisplay="rich-name" zones="true" variations="[is-hoverable,is-striped,is-fullwidth]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                     <qualification text="Continental qualification (Top 3)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                     <relegation text="Relegation zone (Bottom 2)" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text"/>
                 </content>

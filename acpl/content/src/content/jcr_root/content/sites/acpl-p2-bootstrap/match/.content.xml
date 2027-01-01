@@ -34,39 +34,81 @@
                     <h2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-header" text="Stat"/>
                     <h3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-header" text="Away"/>
                     <r1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
-                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="58%"/>
-                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="Possession"/>
-                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="42%"/>
+                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="58%"/>
+                        </ch>
+                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Possession"/>
+                        </cm>
+                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="42%"/>
+                        </ca>
                     </r1>
                     <r2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
-                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="18"/>
-                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="Shots"/>
-                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="7"/>
+                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="18"/>
+                        </ch>
+                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Shots"/>
+                        </cm>
+                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="7"/>
+                        </ca>
                     </r2>
                     <r3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
-                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="9"/>
-                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="Shots on target"/>
-                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="2"/>
+                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="9"/>
+                        </ch>
+                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Shots on target"/>
+                        </cm>
+                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="2"/>
+                        </ca>
                     </r3>
                     <r4 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
-                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="8"/>
-                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="Corners"/>
-                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="3"/>
+                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="8"/>
+                        </ch>
+                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Corners"/>
+                        </cm>
+                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="3"/>
+                        </ca>
                     </r4>
                     <r5 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
-                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="9"/>
-                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="Fouls"/>
-                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="14"/>
+                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="9"/>
+                        </ch>
+                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Fouls"/>
+                        </cm>
+                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="14"/>
+                        </ca>
                     </r5>
                     <r6 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
-                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="84%"/>
-                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="Pass accuracy"/>
-                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="71%"/>
+                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="84%"/>
+                        </ch>
+                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="Pass accuracy"/>
+                        </cm>
+                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="71%"/>
+                        </ca>
                     </r6>
                     <r7 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
-                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="2.6"/>
-                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="xG"/>
-                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]" text="0.8"/>
+                        <ch jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="2.6"/>
+                        </ch>
+                        <cm jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="xG"/>
+                        </cm>
+                        <ca jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell" variations="[text-center]">
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="0.8"/>
+                        </ca>
                     </r7>
                 </table>
                 <lh headingText="Line-ups" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>

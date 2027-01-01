@@ -22,7 +22,7 @@
                 <stats-heading headingText="2025–26 Season" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                 <stats kes:datasource="player-stats" layout="four-columns" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 <matches-heading headingText="Last 5 Matches" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                <table layout="responsive" kes:datasource="player-last5" variations="[table-striped,table-hover]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
+                <table layout="responsive" kes:datasource="player-last5" variations="[table-hover,table-striped]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
                 <career-heading headingText="Career History" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
                 <table-2 layout="responsive" kes:datasource="player-career" variations="[table-hover]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table"/>
             </content>

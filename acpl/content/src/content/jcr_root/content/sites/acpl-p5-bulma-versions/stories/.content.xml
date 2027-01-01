@@ -21,8 +21,8 @@
             </page-header-section>
             <content-section jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/section">
                 <content jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                    <featured kes:datasource="featured-story" layout="one-column" headingType="h2" buttonVariations="[is-small,is-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
-                    <stories kes:datasource="stories" excludeFeatured="true" headingType="h3" buttonVariations="[is-small,is-link]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                    <featured kes:datasource="featured-story" layout="one-column" headingType="h2" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
+                    <stories kes:datasource="stories" excludeFeatured="true" headingType="h3" buttonVariations="[is-link,is-small]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/lists/card-list"/>
                 </content>
             </content-section>
         </main>

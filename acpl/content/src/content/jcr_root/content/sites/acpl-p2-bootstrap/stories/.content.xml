@@ -8,60 +8,24 @@
                 <heading headingText="News &amp; Stories" headingType="h1" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
             </page-header>
             <wrap variations="[py-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/container">
-                <featured layout="horizontal" variations="[mb-4]" description="Featured · Sasha Quinn · 9 February 2026 · Mateo Reyes has been on pace for the season of his career — and Saturday's masterclass vs Northgate Rovers might have been the proof." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card">
-                    <imageElement imagePath="/content/assets/acpl/story-1.jpg" altText="Reyes the Reason: Harborside's playmaker is making the leap" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
-                    <titleElement headingText="Reyes the Reason: Harborside's playmaker is making the leap" headingType="h2" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                    <buttonGroupElement jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button-group">
-                        <b href="/content/sites/acpl-p2-bootstrap/stories.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="Read story" variations="[btn-primary,btn-sm]"/>
-                    </buttonGroupElement>
-                </featured>
+                <featured layout="horizontal" variations="[mb-4]" description="Featured · Sasha Quinn · 9 February 2026 · Mateo Reyes has been on pace for the season of his career — and Saturday's masterclass vs Northgate Rovers might have been the proof." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card" headingText="Reyes the Reason: Harborside's playmaker is making the leap" headingType="h2" imagePath="/content/assets/acpl/story-1.jpg" text="Read story" href="/content/sites/acpl-p2-bootstrap/stories.html" buttonVariations="[btn-primary,btn-sm]"/>
                 <grid layout="33-33-33" variations="[mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <card variations="[h-100]" description="Matt Crain · 8 February 2026 · A 95th-minute equaliser at the Bayview Arena leaves the chasing pack with mountains to climb." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card">
-                            <imageElement imagePath="/content/assets/acpl/story-2.jpg" altText="Title race blown open as Bayview hold Riverside" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
-                            <titleElement headingText="Title race blown open as Bayview hold Riverside" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                            <buttonGroupElement jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button-group">
-                                <b href="/content/sites/acpl-p2-bootstrap/stories.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="Read story →" variations="[btn-primary,btn-sm]"/>
-                            </buttonGroupElement>
-                        </card>
+                        <card variations="[h-100]" description="Matt Crain · 8 February 2026 · A 95th-minute equaliser at the Bayview Arena leaves the chasing pack with mountains to climb." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card" headingText="Title race blown open as Bayview hold Riverside" headingType="h3" imagePath="/content/assets/acpl/story-2.jpg" text="Read story →" href="/content/sites/acpl-p2-bootstrap/stories.html" buttonVariations="[btn-primary,btn-sm]"/>
                     </column-1>
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <card variations="[h-100]" description="Sasha Quinn · 8 February 2026 · Yilmaz tweaks, Marshall struggles, and the academy product nobody is talking about." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card">
-                            <imageElement imagePath="/content/assets/acpl/story-3.jpg" altText="Five things we learned from Matchweek 17" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
-                            <titleElement headingText="Five things we learned from Matchweek 17" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                            <buttonGroupElement jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button-group">
-                                <b href="/content/sites/acpl-p2-bootstrap/stories.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="Read story →" variations="[btn-primary,btn-sm]"/>
-                            </buttonGroupElement>
-                        </card>
+                        <card variations="[h-100]" description="Sasha Quinn · 8 February 2026 · Yilmaz tweaks, Marshall struggles, and the academy product nobody is talking about." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card" headingText="Five things we learned from Matchweek 17" headingType="h3" imagePath="/content/assets/acpl/story-3.jpg" text="Read story →" href="/content/sites/acpl-p2-bootstrap/stories.html" buttonVariations="[btn-primary,btn-sm]"/>
                     </column-2>
                     <column-3 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <card variations="[h-100]" description="J. Park · 7 February 2026 · D. Aaronson talks to ACPL about a rebuild that has gone slower than promised." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card">
-                            <imageElement imagePath="/content/assets/acpl/story-1.jpg" altText="Marshall Town's manager 'still believes' in survival fight" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
-                            <titleElement headingText="Marshall Town's manager 'still believes' in survival fight" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                            <buttonGroupElement jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button-group">
-                                <b href="/content/sites/acpl-p2-bootstrap/stories.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="Read story →" variations="[btn-primary,btn-sm]"/>
-                            </buttonGroupElement>
-                        </card>
+                        <card variations="[h-100]" description="J. Park · 7 February 2026 · D. Aaronson talks to ACPL about a rebuild that has gone slower than promised." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card" headingText="Marshall Town's manager 'still believes' in survival fight" headingType="h3" imagePath="/content/assets/acpl/story-1.jpg" text="Read story →" href="/content/sites/acpl-p2-bootstrap/stories.html" buttonVariations="[btn-primary,btn-sm]"/>
                     </column-3>
                 </grid>
                 <grid-2 layout="33-33-33" variations="[mb-3]" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/structure/grid">
                     <column-1 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <card variations="[h-100]" description="D. Lo · 6 February 2026 · A long read on the under-18 setup that produced the league's breakout star — and is queuing up two more." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card">
-                            <imageElement imagePath="/content/assets/acpl/story-2.jpg" altText="Inside Cape Rangers' academy: where the next Mateo Reyes might come from" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
-                            <titleElement headingText="Inside Cape Rangers' academy: where the next Mateo Reyes might come from" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                            <buttonGroupElement jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button-group">
-                                <b href="/content/sites/acpl-p2-bootstrap/stories.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="Read story →" variations="[btn-primary,btn-sm]"/>
-                            </buttonGroupElement>
-                        </card>
+                        <card variations="[h-100]" description="D. Lo · 6 February 2026 · A long read on the under-18 setup that produced the league's breakout star — and is queuing up two more." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card" headingText="Inside Cape Rangers' academy: where the next Mateo Reyes might come from" headingType="h3" imagePath="/content/assets/acpl/story-2.jpg" text="Read story →" href="/content/sites/acpl-p2-bootstrap/stories.html" buttonVariations="[btn-primary,btn-sm]"/>
                     </column-1>
                     <column-2 jcr:primaryType="nt:unstructured" sling:resourceType="kestros/commons/components/content-area">
-                        <card variations="[h-100]" description="Sasha Quinn · 5 February 2026 · Title deciders, relegation six-pointers, and one derby that is going to be ugly." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card">
-                            <imageElement imagePath="/content/assets/acpl/story-3.jpg" altText="Five fixtures to circle in the second half of the season" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
-                            <titleElement headingText="Five fixtures to circle in the second half of the season" headingType="h3" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/heading"/>
-                            <buttonGroupElement jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button-group">
-                                <b href="/content/sites/acpl-p2-bootstrap/stories.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/button" text="Read story →" variations="[btn-primary,btn-sm]"/>
-                            </buttonGroupElement>
-                        </card>
+                        <card variations="[h-100]" description="Sasha Quinn · 5 February 2026 · Title deciders, relegation six-pointers, and one derby that is going to be ugly." jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/card" headingText="Five fixtures to circle in the second half of the season" headingType="h3" imagePath="/content/assets/acpl/story-3.jpg" text="Read story →" href="/content/sites/acpl-p2-bootstrap/stories.html" buttonVariations="[btn-primary,btn-sm]"/>
                     </column-2>
                 </grid-2>
             </wrap>
