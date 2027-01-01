@@ -73,15 +73,11 @@
                         >
                             <card
                                     description="Northstar Financial Advisors 1200 Market Street, Suite 800 Philadelphia, PA 19107"
+                                    headingText="Address"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Address"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -94,15 +90,11 @@
                         >
                             <card
                                     description="(215) 555-0142"
+                                    headingText="Phone"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Phone"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -115,15 +107,11 @@
                         >
                             <card
                                     description="Monday – Friday: 9:00am – 6:00pm Weekends: by appointment"
+                                    headingText="Hours"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Hours"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"

@@ -67,15 +67,11 @@
                         >
                             <card
                                     description="A dual-income couple in their mid-fifties assumed they would work until 67. When we modelled their actual spending we found they could stop at 64 by reshaping two 401(k) withdrawals and delaying Social Security by three years. The plan saved them 28 months."
+                                    headingText="The Martins: Retiring Three Years Earlier"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="The Martins: Retiring Three Years Earlier"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -88,15 +84,11 @@
                         >
                             <card
                                     description="A founder selling her services firm for $4M came to us in the middle of the M&amp;A negotiation. We coordinated with her CPA and attorney on the deal structure, ran tax projections on three exit scenarios, and built a post-sale withdrawal schedule before the wire cleared."
+                                    headingText="A Business Owner's Exit"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="A Business Owner's Exit"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -109,15 +101,11 @@
                         >
                             <card
                                     description="A client inherited $1.2M across a taxable brokerage, an inherited IRA, and a small trust. We consolidated the portfolio, built a ten-year RMD schedule for the inherited account, and set up a donor-advised fund to handle a year of unusually high income."
+                                    headingText="Inheriting Complexity"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Inheriting Complexity"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"

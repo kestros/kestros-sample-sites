@@ -67,15 +67,11 @@
                         >
                             <card
                                     description="Yes. Northstar Financial Advisors is a Registered Investment Advisor legally bound to act in the client's best interest on every recommendation."
+                                    headingText="Are you a fiduciary?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Are you a fiduciary?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -88,15 +84,11 @@
                         >
                             <card
                                     description="We are paid only by our clients. We do not earn commissions from mutual funds, insurance products, or anyone else. The fee you pay us is the only money we make from our work with you."
+                                    headingText="What does &quot;fee-only&quot; mean?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="What does &quot;fee-only&quot; mean?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -109,15 +101,11 @@
                         >
                             <card
                                     description="Yes. The firm is 100 percent employee-owned. There is no parent company, no revenue-sharing with a broker-dealer, and no product shelf anyone is pushing us to sell."
+                                    headingText="Are you independent?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Are you independent?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -151,15 +139,11 @@
                         >
                             <card
                                     description="$500,000 in investable assets for a standard AUM relationship. Planning-only engagements have no minimum."
+                                    headingText="Do you have an account minimum?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Do you have an account minimum?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -172,15 +156,11 @@
                         >
                             <card
                                     description="Formal reviews happen quarterly and annually. Outside those, as often as you need. Clients tend to call a few extra times a year when life does something unexpected."
+                                    headingText="How often will we meet?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="How often will we meet?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -193,15 +173,11 @@
                         >
                             <card
                                     description="At Charles Schwab or Fidelity, in your own name. We never take custody. You can see your accounts on the custodian's own app any time you want."
+                                    headingText="Where are my assets held?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Where are my assets held?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -235,15 +211,11 @@
                         >
                             <card
                                     description="We offer second-opinion engagements for a flat fee. No pressure to switch firms at the end of it."
+                                    headingText="What if I already have an advisor?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="What if I already have an advisor?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -256,15 +228,11 @@
                         >
                             <card
                                     description="We have a succession plan in place with a neighbouring Philadelphia RIA. If something happens to your advisor the relationship continues uninterrupted."
+                                    headingText="What if something happens to my advisor?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="What if something happens to my advisor?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -277,15 +245,11 @@
                         >
                             <card
                                     description="A 30-minute call, free, from the contact page. It is the best way to find out whether the firm is a fit for your situation, and the only way we start any engagement."
+                                    headingText="How do I get started?"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="How do I get started?"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"

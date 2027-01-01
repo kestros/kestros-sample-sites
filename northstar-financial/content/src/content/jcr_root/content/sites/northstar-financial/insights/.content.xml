@@ -67,15 +67,11 @@
                         >
                             <card
                                     description="Published March 2026. How we structure withdrawals across taxable, tax-deferred, and Roth accounts to minimize lifetime taxes."
+                                    headingText="The Retirement Paycheck: Building Income from a Portfolio"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="The Retirement Paycheck: Building Income from a Portfolio"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -88,15 +84,11 @@
                         >
                             <card
                                     description="Published February 2026. Exchange funds, charitable remainder trusts, direct indexing, 10b5-1 plans, and plain old selling."
+                                    headingText="Concentrated Stock: Five Ways to Diversify Without a Tax Bill"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Concentrated Stock: Five Ways to Diversify Without a Tax Bill"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -109,15 +101,11 @@
                         >
                             <card
                                     description="Published January 2026. A look at the historical accuracy of market forecasts and what we focus on instead."
+                                    headingText="Why We Don't Forecast the Market"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Why We Don't Forecast the Market"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -151,15 +139,11 @@
                         >
                             <card
                                     description="Published December 2025. How spousal benefits, longevity, and tax brackets change the math."
+                                    headingText="Social Security Timing: It's Not Just About the Break-Even"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="Social Security Timing: It's Not Just About the Break-Even"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -172,15 +156,11 @@
                         >
                             <card
                                     description="Published November 2025. Duration risk, reinvestment risk, and why we still hold bonds."
+                                    headingText="What a Rising-Rate Environment Means for Bond Allocations"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="What a Rising-Rate Environment Means for Bond Allocations"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
@@ -193,15 +173,11 @@
                         >
                             <card
                                     description="Published October 2025. The years between retirement and Social Security are often the best window for conversions."
+                                    headingText="The Roth Conversion Window: Timing and Tax Brackets"
+                                    headingType="h3"
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="/libs/kestros/commons/components/content/card"
                             >
-                                <titleElement
-                                        headingText="The Roth Conversion Window: Timing and Tax Brackets"
-                                        headingType="h3"
-                                        jcr:primaryType="nt:unstructured"
-                                        sling:resourceType="/libs/kestros/commons/components/content/heading"
-                                />
                                 <image
                                         jcr:primaryType="nt:unstructured"
                                         sling:resourceType="kestros/commons/components/content/image"
