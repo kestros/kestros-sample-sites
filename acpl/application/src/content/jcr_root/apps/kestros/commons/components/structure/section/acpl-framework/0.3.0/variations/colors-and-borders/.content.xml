@@ -17,6 +17,10 @@
             jcr:title="Dark background"
             jcr:description="Fills the background dark."
             inline="true"/>
+    <dark-overlay jcr:primaryType="kes:ComponentVariation"
+                 jcr:title="Dark overlay"
+                 jcr:description="Fills the area with the image, darkened, under white text."
+                 inline="true"/>
     <text-dark jcr:primaryType="kes:ComponentVariation"
               jcr:title="Dark text"
               jcr:description="Colours the text dark."
