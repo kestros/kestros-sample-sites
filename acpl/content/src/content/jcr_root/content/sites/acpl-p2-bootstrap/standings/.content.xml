@@ -21,398 +21,398 @@
                     <h10 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-header" text="Pts"/>
                     <r1 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row" variations="[table-success]">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="1"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="1"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/harborside.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/harborside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/harborside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Harborside United"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="12"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="12"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="1"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="1"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="38"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="38"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="14"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="14"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="+24"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="+24"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="40"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="40"/>
                         </cpts>
                     </r1>
                     <r2 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row" variations="[table-success]">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="2"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="2"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/albion.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/albion.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/albion.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Albion FC"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="11"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="11"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="3"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="3"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="3"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="3"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="32"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="32"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="16"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="16"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="+16"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="+16"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="36"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="36"/>
                         </cpts>
                     </r2>
                     <r3 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row" variations="[table-success]">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="3"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="3"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/cape-rangers.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/cape-rangers.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/cape-rangers.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Cape Rangers"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="10"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="10"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="3"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="3"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="29"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="29"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="18"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="18"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="+11"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="+11"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="34"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="34"/>
                         </cpts>
                     </r3>
                     <r4 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/saint-marys.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/saint-marys.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/saint-marys.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Saint Mary's FC"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="9"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="9"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="5"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="3"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="3"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="28"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="28"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="19"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="19"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="+9"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="+9"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="32"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="32"/>
                         </cpts>
                     </r4>
                     <r5 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="5"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/riverside.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/riverside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/riverside.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Riverside City"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="8"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="8"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="5"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="26"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="26"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="21"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="21"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="+5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="+5"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="29"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="29"/>
                         </cpts>
                     </r5>
                     <r6 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="6"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="6"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/westmoreland.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/westmoreland.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/westmoreland.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Westmoreland Athletic"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="7"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="7"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="6"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="6"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="22"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="22"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="18"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="18"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="+4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="+4"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="27"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="27"/>
                         </cpts>
                     </r6>
                     <r7 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="7"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="7"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/bayview.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/bayview.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/bayview.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Bayview United"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="7"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="7"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="6"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="6"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="24"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="24"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="23"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="23"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="+1"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="+1"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="25"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="25"/>
                         </cpts>
                     </r7>
                     <r8 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="8"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="8"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/highland.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/highland.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/highland.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Highland Park"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="6"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="6"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="5"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="6"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="6"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="21"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="21"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="22"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="22"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="-1"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="-1"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="23"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="23"/>
                         </cpts>
                     </r8>
                     <r9 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="9"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="9"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/bridgeport.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/bridgeport.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/bridgeport.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Bridgeport FC"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="5"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="5"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="7"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="7"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="19"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="19"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="24"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="24"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="-5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="-5"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="20"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="20"/>
                         </cpts>
                     </r9>
                     <r10 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="10"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="10"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/northgate.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/northgate.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/northgate.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Northgate Rovers"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="5"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="5"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="8"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="8"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="26"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="26"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="-9"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="-9"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cpts>
                     </r10>
                     <r11 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row" variations="[table-danger]">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="11"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="11"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/oakvale.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/oakvale.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/oakvale.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Oakvale Wanderers"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="3"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="3"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="10"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="10"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="14"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="14"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="28"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="28"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="-14"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="-14"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="13"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="13"/>
                         </cpts>
                     </r11>
                     <r12 jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-row" variations="[table-danger]">
                         <cpos jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="12"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="12"/>
                         </cpos>
                         <cclub jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
                             <crest imagePath="/content/assets/acpl/crests/marshall.svg" altText="crest" href="/content/sites/acpl-p2-bootstrap/teams/marshall.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/image"/>
                             <t href="/content/sites/acpl-p2-bootstrap/teams/marshall.html" jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/link" text="Marshall Town"/>
                         </cclub>
                         <cp jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="17"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="17"/>
                         </cp>
                         <cw jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="2"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="2"/>
                         </cw>
                         <cd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="4"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="4"/>
                         </cd>
                         <cl jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="11"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="11"/>
                         </cl>
                         <cgf jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="11"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="11"/>
                         </cgf>
                         <cga jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="32"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="32"/>
                         </cga>
                         <cgd jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="-21"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="-21"/>
                         </cgd>
                         <cpts jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/table-cell">
-                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" text="10"/>
+                            <text jcr:primaryType="nt:unstructured" sling:resourceType="/libs/kestros/commons/components/content/text" variations="[mb-0]" text="10"/>
                         </cpts>
                     </r12>
                 </table>
